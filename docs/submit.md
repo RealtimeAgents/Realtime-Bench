@@ -43,7 +43,7 @@ leaderboard yet, so `tide upload` refuses the runs; until it does, email us (bel
    ```
 
 3. **Reply with the submission ID** the command prints, plus the model's `provider/model-id` or
-   [preset](https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/evaluation.md#write-a-preset)
+   [preset](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md#write-a-preset)
    YAML, its deployment revision and reasoning effort, and the name and organization to show on
    the leaderboard.
 
@@ -54,7 +54,7 @@ We review the runs and add the model to the leaderboard.
 We run the private tasks for you with the same harness, settings and three runs:
 
 1. **Integrate your model and run the public tasks.** Set up your model as described in
-   [connect a model](https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/evaluation.md#connect-a-model),
+   [connect a model](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md#connect-a-model),
    then [run the public tasks](#run-the-public-tasks)
    and [submit the results](#submit-to-the-leaderboard). Continue once these look right.
 2. **Open a pull request with your model integration** to

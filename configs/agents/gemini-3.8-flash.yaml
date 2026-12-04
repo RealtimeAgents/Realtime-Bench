@@ -5,7 +5,7 @@ models:
   revision: null
   reasoning_effort: low
   role: main
-observation: som
+observation: screenshot
 reports_output_tokens: true
 tools: []
 settings:
@@ -37,7 +37,7 @@ settings:
       turns_kept: 50
       turn_archive_block: 10
       execution_feedback: separate_message
-      observation: som_screenshot
+      observation: screenshot
       reasoning_replay: false
       archive_over_window: true
       tool_call_history: native_tools
@@ -53,8 +53,7 @@ settings:
     execution_feedback: separate_message
     ledger_role: input
     texts:
-      folded_visual: '[Earlier screenshot and its interactables were folded from active
-        visual context.]'
+      folded_visual: '[Earlier screenshot was folded from active visual context.]'
       ledger_header: 'ARCHIVED EXECUTED ACTIONS (older than the verbatim detailed-history
         window):'
       ledger_omission: '[{count} earlier archived actions were omitted to fit the
@@ -82,12 +81,13 @@ settings:
     prompts:
       realtime: standard_vlm
       browser_game: standard_vlm
-    observation: som_screenshot
+    observation: screenshot
   frame_encoding:
-    max_dimension: 768
+    max_dimension: 1280
     jpeg_quality: 85
     image_detail: auto
-  environment: {}
+  environment:
+    ANTHROPIC_BASE_URL: https://api.anthropic.com
   history_som_policy: retained
   history_som_transport: provider_retained_v1
   history_window_policy: independent_visual_20_10_text_50_10_plus_ledger_v4

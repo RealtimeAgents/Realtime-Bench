@@ -190,7 +190,7 @@ Push to your fork and open a pull request. In the description:
 ## Other contributions
 
 - **Model APIs and presets** belong to [realtime-agent](https://github.com/RealtimeAgents/realtime-agent)
-  ([custom drivers](https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/custom_drivers.md)).
+  ([custom drivers](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/custom_drivers.md)).
 - **Harness code** (sandbox, runner, clock referee, records) belongs to
   [Tide](https://github.com/RealtimeAgents/tide).
 - **The task adapters** (`realtime_tasks/*/adapter.py`) and the Web tasks' server

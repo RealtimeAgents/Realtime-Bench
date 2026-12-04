@@ -1983,7 +1983,7 @@ wheels = [
 [[package]]
 name = "realtime-agent"
 version = "0.1.0"
-source = { git = "https://github.com/RealtimeAgents/realtime-agent.git?rev=647bb0336ee9023dfa472aee23a5267e56f0e75e#647bb0336ee9023dfa472aee23a5267e56f0e75e" }
+source = { git = "https://github.com/RealtimeAgents/realtime-agent.git?rev=e7e7129570de4c693da7e8958b17fad8ad0f9fbd#e7e7129570de4c693da7e8958b17fad8ad0f9fbd" }
 dependencies = [
     { name = "google-genai" },
     { name = "httpx" },
@@ -2022,7 +2022,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "flask", specifier = "==3.1.1" },
-    { name = "realtime-agent", marker = "extra == 'agent'", git = "https://github.com/RealtimeAgents/realtime-agent.git?rev=647bb0336ee9023dfa472aee23a5267e56f0e75e" },
+    { name = "realtime-agent", marker = "extra == 'agent'", git = "https://github.com/RealtimeAgents/realtime-agent.git?rev=e7e7129570de4c693da7e8958b17fad8ad0f9fbd" },
     { name = "realtime-tide", git = "https://github.com/RealtimeAgents/tide.git?rev=c7e12cdcccbf0f6e658b52ebb6ac9f3f7b922115" },
     { name = "requests", specifier = ">=2.31" },
 ]

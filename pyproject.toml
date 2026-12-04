@@ -16,7 +16,7 @@ dependencies = [
 [project.optional-dependencies]
 # The agent the run plans in configs/ launch: `uv sync --extra agent`.
 agent = [
-    "realtime-agent @ git+https://github.com/RealtimeAgents/realtime-agent.git@647bb0336ee9023dfa472aee23a5267e56f0e75e",
+    "realtime-agent @ git+https://github.com/RealtimeAgents/realtime-agent.git@e7e7129570de4c693da7e8958b17fad8ad0f9fbd",
 ]
 
 # The task catalog and the adapters that run its tasks, which tide finds through these entry
