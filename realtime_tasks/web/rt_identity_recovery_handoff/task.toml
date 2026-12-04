@@ -12,7 +12,6 @@ network_mode = "public"
 
 [metadata]
 task_id = "rt_identity_recovery_handoff"
-category = "realtime"
 scenario = "rt_identity_recovery_handoff"
 description = "A researched Duo-style account recovery and mobile-factor handover with government-ID completion, base-status lockout, independent device confirmation, activation delivery, remembered browser authentication, and personal versus shared device retirement."
 instruction = "instruction.md"
@@ -20,3 +19,7 @@ evaluation = "tests/evaluation.py"
 entry = "environment/index.html"
 backend = "product"
 engine = "environment/engine.py"
+
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"

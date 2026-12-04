@@ -12,7 +12,6 @@ network_mode = "public"
 
 [metadata]
 task_id = "rt_return_receipt_exchange"
-category = "realtime"
 scenario = "rt_return_receipt_exchange"
 description = "ParcelTurn split return receipt, per-unit rejection, inventory location and paid exchange release; researched from ReturnZap Web RMA processing."
 instruction = "instruction.md"
@@ -20,3 +19,7 @@ evaluation = "tests/evaluation.py"
 entry = "environment/index.html"
 backend = "product"
 engine = "environment/engine.py"
+
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"

@@ -1,96 +1,58 @@
 [project]
-name = "streaming-agent-eval"
-version = "0.1.0"
-description = "Realtime-Bench framework for evaluating multimodal models on interactive tasks"
+name = "realtime-bench"
+version = "1.0"
+description = "Realtime-Bench's tasks: real-time web and game environments, run on the Tide harness"
 requires-python = ">=3.12"
 dependencies = [
-    "harbor==0.23.0",
-    # Validated together: raw provider usage auditing and native Realtime serialization.
-    "openai[realtime]==2.54.0",
-    "litellm==1.106.1",
-    "pydantic>=2.0",
-    "pyyaml>=6.0",
-    "pillow>=10.0",
-    "requests>=2.31",
-    "websockets>=11.0",
-    "uptime-kuma-api",
+    # The harness: sandbox, runner, clock referee and records, and the `tide` command.
+    "realtime-tide @ git+https://github.com/RealtimeAgents/tide.git@c7e12cdcccbf0f6e658b52ebb6ac9f3f7b922115",
+    # The web tasks' server (realtime_tasks/web/app.py), which realtime_tasks/preview.py also
+    # starts on the host; its image pins its own (realtime_tasks/web/image/).
     "Flask==3.1.1",
-    "google-genai>=2.22.0",
+    # The web adapter's requests to the task server.
+    "requests>=2.31",
 ]
 
-[project.scripts]
-rtbench = "realtime_framework.evaluation.harbor.cli:main"
+[project.optional-dependencies]
+# The agent the run plans in configs/ launch: `uv sync --extra agent`.
+agent = [
+    "realtime-agent @ git+https://github.com/RealtimeAgents/realtime-agent.git@647bb0336ee9023dfa472aee23a5267e56f0e75e",
+]
+
+# The task catalog and the adapters that run its tasks, which tide finds through these entry
+# points (tide/tasks/catalog.py, tide/tasks/adapters.py).
+[project.entry-points."tide.task_catalogs"]
+realtime-bench = "realtime_tasks.catalog:CATALOG"
+
+[project.entry-points."tide.task_adapters"]
+realtime = "realtime_tasks.web.adapter:RealtimeAdapter"
+game = "realtime_tasks.game.adapter:GameAdapter"
 
 [dependency-groups]
-dev = ["pytest", "pytest-asyncio", "ruff", "mypy"]
+dev = ["ruff"]
 
 [build-system]
 requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["realtime_framework*", "realtime_tasks*"]
+include = ["realtime_tasks*"]
 
-# Released harness identity; refresh hash from `uv run rtbench suites` when releasing.
-# A checkout whose framework sources or runtime dependencies differ reports "<version>+dev".
-[tool.rtbench.harness]
-version = "1.0"
-hash = "64127ec9aa30de94227cfe1641538487008897fab2d7cecb9d389094ef746041"
+[tool.setuptools.package-data]
+"realtime_tasks" = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["**/__pycache__/*", "**/*.pyc", "**/*.pyo"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-
-# Framework code reads the time and waits only through the episode clocks
-# (realtime_framework/clock.py), so a fake clock can run an episode.
-[tool.ruff.lint]
-extend-select = ["TID251"]
-
-[tool.ruff.lint.flake8-tidy-imports.banned-api]
-"time.time".msg = "read the time from the episode clock (realtime_framework/clock.py)"
-"time.time_ns".msg = "read the time from the episode clock (realtime_framework/clock.py)"
-"time.monotonic".msg = "read the time from the episode clock (realtime_framework/clock.py)"
-"time.monotonic_ns".msg = "read the time from the episode clock (realtime_framework/clock.py)"
-"time.perf_counter".msg = "read the time from the episode clock (realtime_framework/clock.py)"
-"time.perf_counter_ns".msg = "read the time from the episode clock (realtime_framework/clock.py)"
-"datetime.datetime.now".msg = "read the time from the episode clock (realtime_framework/clock.py)"
-"datetime.datetime.utcnow".msg = "read the time from the episode clock (realtime_framework/clock.py)"
-"time.sleep".msg = "wait with Clock.sleep"
-"threading.Timer".msg = "start timers with Clock.timer"
-"asyncio.sleep".msg = "record the wait, then await asyncio.to_thread(clock.wait, cancel, seconds) (providers/session_lifecycle.py _wait)"
-"asyncio.wait_for".msg = "bound waits with Clock.wait_for"
-"asyncio.timeout".msg = "bound waits with Clock.wait_for"
-"asyncio.timeout_at".msg = "bound waits with Clock.wait_for"
-"asyncio.new_event_loop".msg = "make loops with Clock.new_event_loop, so loop.time() is the clock's"
-"asyncio.run".msg = "make loops with Clock.new_event_loop, so loop.time() is the clock's"
-
-[tool.ruff.lint.per-file-ignores]
-# The clock module makes these calls for everyone else.
-"realtime_framework/clock.py" = ["TID251"]
-# Task code does not change in phase 2.
-"realtime_tasks/**" = ["TID251"]
-# Outside an episode or outside the runner process: image and container setup, the guest server
-# inside the sandbox, Harbor trials and results, and submission.
-"realtime_framework/sandbox/apptainer.py" = ["TID251"]
-"realtime_framework/sandbox/guest_server/server.py" = ["TID251"]
-"realtime_framework/evaluation/_trial.py" = ["TID251"]
-"realtime_framework/evaluation/harbor/integration.py" = ["TID251"]
-"realtime_framework/evaluation/harbor/results.py" = ["TID251"]
-"realtime_framework/evaluation/submission.py" = ["TID251"]
-# The desktop: Chrome's start before the episode, and the screen recording, whose timing
-# (recording-timing.json) is written in real time during the episode to line up with ffmpeg's
-# frame times. It times the recording only and is not scored.
-"realtime_framework/sandbox/desktop.py" = ["TID251"]
-# The browser clock's frame waits (cdp_advance_rendered_frame, cdp_sync_realtime_frame), which the
-# task runtimes call (realtime_tasks/game/runtime.py, realtime_tasks/web/runtime.py) without an
-# episode clock.
-"realtime_framework/sandbox/browser/clock.py" = ["TID251"]
-
-[tool.setuptools.package-data]
-"realtime_tasks" = ["**/*"]
-"realtime_framework" = ["context_defaults.yaml"]
-"realtime_framework.sandbox" = ["images/**/*", "guest_server/requirements.txt"]
-"realtime_framework.evaluation.harbor" = ["viewer_assets/*.js"]
-
-[tool.setuptools.exclude-package-data]
-"*" = ["**/__pycache__/*", "**/*.pyc", "**/*.pyo"]
+# The task packages and the task server are kept as they were written; ruff checks the code that
+# connects them to tide.
+extend-exclude = [
+    "realtime_tasks/game/*/",
+    "realtime_tasks/web/rt_*/",
+    "realtime_tasks/web/engines/",
+    "realtime_tasks/web/app.py",
+    "realtime_tasks/preview.py",
+]

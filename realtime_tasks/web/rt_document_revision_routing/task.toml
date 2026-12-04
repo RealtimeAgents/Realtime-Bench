@@ -12,7 +12,6 @@ network_mode = "public"
 
 [metadata]
 task_id = "rt_document_revision_routing"
-category = "realtime"
 scenario = "rt_document_revision_routing"
 description = "Withdraw an obsolete training agreement, reconcile live colleague facts, and route fresh signatures before the accounts copy."
 instruction = "instruction.md"
@@ -20,3 +19,7 @@ evaluation = "tests/evaluation.py"
 entry = "environment/index.html"
 backend = "product"
 engine = "environment/engine.py"
+
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"
