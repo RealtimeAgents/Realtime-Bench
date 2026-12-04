@@ -13,10 +13,13 @@ network_mode = "public"
 [metadata]
 task_id = "rt_waitlist_fit"
 scenario = "rt_waitlist_fit"
-category = "realtime"
 description = "Square Appointments-derived staff calendar, waitlist and Messages drawer. Independent online booking and a client's narrowed availability require resource-fit reassessment or a confirmed fallback before appointment creation."
 instruction = "instruction.md"
 evaluation = "tests/evaluation.py"
 entry = "environment/index.html"
 backend = "product"
 engine = "environment/engine.py"
+
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"

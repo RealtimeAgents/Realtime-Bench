@@ -1,0 +1,30 @@
+Bootstrap: docker
+From: python@sha256:e88e9763f943ec1834f992a4b51e0f24500486803e8bc534e5767af9ea65f6ce
+
+# The base is python:3.11-slim, named by its digest alone: Apptainer refuses a reference with both
+# a tag and a digest.
+
+# The web tasks' server (realtime_tasks/web/app.py), which the web adapter starts as the lane's
+# task container (realtime_tasks/web/adapter.py). It builds in the directory holding
+# realtime_tasks, which the %files paths start from.
+%files
+    realtime_tasks /app/realtime_tasks
+    realtime_tasks/web/image/requirements.txt /app/requirements.txt
+
+%post
+    umask 022
+    chmod -R a+rX /app
+    pip install --no-cache-dir --require-hashes -r /app/requirements.txt
+
+%environment
+    export PYTHONDONTWRITEBYTECODE=1
+    export PYTHONUNBUFFERED=1
+    export PYTHONPATH=/app
+
+%startscript
+    cd /app
+    exec python -m realtime_tasks.web.app
+
+%runscript
+    cd /app
+    exec python -m realtime_tasks.web.app

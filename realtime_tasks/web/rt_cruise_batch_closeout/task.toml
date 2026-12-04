@@ -13,10 +13,13 @@ network_mode = "public"
 [metadata]
 task_id = "rt_cruise_batch_closeout"
 scenario = "rt_cruise_batch_closeout"
-category = "realtime"
 description = "Close weather-cancelled cruise sales and settle separately consented booking cohorts without reopening cancelled inventory."
 instruction = "instruction.md"
 evaluation = "tests/evaluation.py"
 entry = "environment/index.html"
 backend = "product"
 engine = "environment/engine.py"
+
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"
