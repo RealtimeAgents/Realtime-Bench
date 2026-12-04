@@ -67,11 +67,11 @@ uv run tide run --agent-card examples/waiting_agent/card.yaml \
 [tide-eval]: https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/evaluation.md
 [tide-ref]: https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/reference.md
 [tide-clocks]: https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/evaluation.md#choose-a-clock
-[agent]: https://github.com/RealtimeAgents/realtime-agent/tree/647bb03
-[agent-eval]: https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/evaluation.md
-[agent-preset]: https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/evaluation.md#write-a-preset
-[agent-drivers]: https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/custom_drivers.md
-[agent-cli]: https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/command_line_agents.md
+[agent]: https://github.com/RealtimeAgents/realtime-agent/tree/e7e7129
+[agent-eval]: https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md
+[agent-preset]: https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md#write-a-preset
+[agent-drivers]: https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/custom_drivers.md
+[agent-cli]: https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/command_line_agents.md
 
 ## Citation
 
