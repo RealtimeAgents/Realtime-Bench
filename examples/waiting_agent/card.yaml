@@ -1,0 +1,9 @@
+# The card of examples/waiting_agent/agent.py: no model, the default page structure, no tools.
+name: waiting-agent
+version: "1.0"
+models: []
+observation: som
+reports_output_tokens: false
+tools: []
+settings:
+  action: wait 1 s at every decision
