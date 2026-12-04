@@ -1,8 +1,9 @@
 # Contributing to Realtime-Bench
 
 Thanks for your interest in contributing. This guide walks you through creating, testing, and
-submitting a task. Model API and framework contributions are covered at the
-[end](#other-contributions).
+submitting a task. This repository holds the tasks; the harness is [Tide](https://github.com/RealtimeAgents/tide)
+and the model agent [realtime-agent](https://github.com/RealtimeAgents/realtime-agent) (see
+[other contributions](#other-contributions)).
 
 **How to contribute a task:**
 
@@ -71,11 +72,12 @@ Requires Linux, [uv](https://docs.astral.sh/uv/) and Apptainer with fakeroot.
    ```bash
    git clone https://github.com/<YOUR_GITHUB_USERNAME>/Realtime-Bench.git
    cd Realtime-Bench
-   uv sync
+   uv sync --extra agent
+   uv run tide setup      # build the sandbox and the web tasks' server images
    cp .env.example .env   # add a provider key for test runs
    ```
 
-2. Check that the suites load: `uv run rtbench suites`.
+2. Check that the suites load: `uv run tide suites`.
 
 ## Create your task
 
@@ -92,7 +94,7 @@ Starting from a similar task is the quickest way to get a working skeleton. A ta
 ```text
 realtime_tasks/<web|game>/<task-id>/
 ├── instruction.md       # the model's goal
-├── task.toml            # Harbor sections + [metadata]
+├── task.toml            # Harbor sections + [metadata] + [metadata.tide]
 ├── environment/         # your Web app or game
 └── tests/
     ├── evaluation.py    # success criterion
@@ -102,8 +104,23 @@ realtime_tasks/<web|game>/<task-id>/
 ### 2. task.toml
 
 Keep the copied `[agent]`, `[verifier]` and `[environment]` sections. In `[metadata]`, set
-`task_id` to the directory name and write a one-paragraph `description` for reviewers. The loader
-reports any missing or invalid field.
+`task_id` to the directory name and write a one-paragraph `description` for reviewers.
+
+`[metadata.tide]` is what Tide reads of the task (`uv run python -m tide.tasks.task_format` prints
+its schema):
+
+- `adapter`: `realtime` for a Web task (`realtime_tasks/web/adapter.py`), `game` for a game
+  (`realtime_tasks/game/adapter.py`);
+- `category`: `realtime` or `browser_game`;
+- `keys`: a game's controls, `[]` for the mouse alone; a Web task leaves it out and takes any key;
+- `observations`: only if the page structure would give away what the agent must read from the
+  pixels, `["screenshot"]`;
+- `[metadata.tide.browser_game]`: a game's `score_field`, `target`, `http_port` (8940 + `idx`),
+  `dbg_port` (9240 + `idx`) and `deferred_start`;
+- `[metadata.tide.interactables]`: rules naming the page's controls and canvas targets, where the
+  generic scan does not find them.
+
+The adapter and Tide report any missing or invalid field when the suite loads.
 
 ### 3. instruction.md
 
@@ -134,11 +151,24 @@ Add it to `realtime_tasks/sets/public.yaml`, updating the counts, and to [docs/p
 
 2. **Try another seed** (`uv run python -m realtime_tasks.preview --seed 123`) and check that
    the content changes.
-3. **Run a strong model** and read its trajectory in the viewer ([running](docs/evaluation.md)):
+3. **Run the [waiting agent](examples/waiting_agent)**, which costs nothing: the task should
+   end unsolved without a setup or verifier error.
 
    ```bash
-   uv run rtbench run -m "provider/model-id" -i <task-id>
-   uv run rtbench view ./temp/harbor-jobs --port 18081
+   uv run tide run --agent-card examples/waiting_agent/card.yaml \
+     --agent-command "python examples/waiting_agent/agent.py --env {address} --token {token}" \
+     -i <task-id>
+   ```
+
+4. **Run a strong model** and read its trajectory in the viewer
+   ([running evaluations](https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/evaluation.md)):
+
+   ```bash
+   uv run realtime-agent card --model "provider/model-id" --output configs/agents/strong.yaml
+   uv run tide run --agent-card configs/agents/strong.yaml \
+     --agent-command "realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}" \
+     -i <task-id>
+   uv run tide view ./temp/harbor-jobs --port 18081
    ```
 
 ## Submit your task
@@ -159,9 +189,14 @@ Push to your fork and open a pull request. In the description:
 
 ## Other contributions
 
-- **Model APIs:** see [adding a model API](docs/custom_drivers.md#add-a-model-api).
-- **Framework code** lives in `realtime_framework/`. Keep pull requests focused, describe how you
-  validated them, and say so explicitly if they change task objectives, timing or scoring.
+- **Model APIs and presets** belong to [realtime-agent](https://github.com/RealtimeAgents/realtime-agent)
+  ([custom drivers](https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/custom_drivers.md)).
+- **Harness code** (sandbox, runner, clock referee, records) belongs to
+  [Tide](https://github.com/RealtimeAgents/tide).
+- **The task adapters** (`realtime_tasks/*/adapter.py`) and the Web tasks' server
+  (`realtime_tasks/web/app.py`, `engines/`, `static/`, `image/`) live here. Keep pull requests
+  focused, describe how you validated them, and say so explicitly if they change task objectives,
+  timing or scoring.
 
 ## Contact
 

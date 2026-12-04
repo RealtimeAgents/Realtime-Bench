@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] No change to task content, scoring, timing or harness behavior, **or** `uv run rtbench suites`
+- [ ] No change to task content, scoring, timing or harness behavior, **or** `uv run tide suites`
       output is attached.
 
 New or changed task (delete otherwise):
