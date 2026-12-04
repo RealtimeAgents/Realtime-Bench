@@ -1,5 +1,5 @@
-# Harbor job configuration: `uv run rtbench run -c configs/jobs/smoke.yaml -m MODEL`.
-# rtbench supplies the benchmark agent, environment and results directory when omitted.
+# Harbor job configuration: `uv run tide run -c configs/jobs/smoke.yaml --agent-card CARD`.
+# tide supplies the agent, environment and results directory when omitted.
 datasets:
   - path: realtime_tasks/game
     task_names: [gh_javascript_pong]
@@ -9,3 +9,5 @@ agents:
   - kwargs:
       suite: public
       duration_minutes: 5
+      agent_card: configs/agents/my-model.yaml
+      agent_command: realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}
