@@ -7,8 +7,13 @@ keeps changing while the agent reasons, so success depends on both the action an
 when it arrives.
 
 Realtime-Bench 1.0 publishes [20 tasks](docs/public_tasks.md) (12 Web, 8 Game) and keeps a held-out
-set private for official evaluation. Every task runs on the [wall clock](docs/evaluation.md#choose-a-clock)
-at 1 FPS for five minutes.
+set private for official evaluation. Every task runs on the [wall clock][tide-clocks] at 1 FPS for
+five minutes.
+
+This repository holds the tasks. They run on [Tide][tide], the harness (sandbox, runner, clock
+referee and records), which finds them through the task catalog and adapters this package
+registers. An agent plays them through each episode's interface; [realtime-agent][agent] is the one
+that plays models, from its presets or your own.
 
 ## Quickstart
 
@@ -17,38 +22,56 @@ Requires Linux, [uv](https://docs.astral.sh/uv/), and Apptainer with fakeroot.
 ```bash
 git clone https://github.com/RealtimeAgents/Realtime-Bench.git realtime-bench
 cd realtime-bench
-uv sync
+uv sync --extra agent  # Tide, and realtime-agent for the run plans in configs/
+uv run tide setup      # build the sandbox and the web tasks' server images; takes a while
 cp .env.example .env   # then add your provider's API key
 ```
 
 Run it from this checkout with `uv`. Installing it as a package, for example with `pip install .`,
 is not supported.
 
-Run a model by its file name in [`configs/models/`](configs/models), then view the results. The
-first run builds the task images, which takes a while:
+Make the card of a model, run the public suite with it, then view the results:
 
 ```bash
-uv run rtbench run -m gemini-3.8-flash
-uv run rtbench view ./temp/harbor-jobs --port 18081
+uv run realtime-agent card --model gemini-3.8-flash --output configs/agents/gemini-3.8-flash.yaml
+uv run tide run --agent-card configs/agents/gemini-3.8-flash.yaml \
+  --agent-command "realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}"
+uv run tide view ./temp/harbor-jobs --port 18081
 ```
 
-To add a model, copy `configs/models/my-model.yaml`, fill in its connection and run it by its new
-name. A model file fixes the route and settings, so use one for real experiments and new models.
+`--model` takes one of realtime-agent's presets, your own model in `configs/models/<name>.yaml`
+([write a preset][agent-preset]), or a LiteLLM `provider/model-id`. The run plans in
+[`configs/runs/`](configs/runs) name the suite, the run settings and the agents
+(`uv run tide run -c configs/runs/default.yaml`).
 
-`-m "provider/model-id"` also runs a LiteLLM model, on LiteLLM's defaults. It cannot set a file's
-route, output limit or provider options, so its results can differ from the file's.
+To check the setup without a model, run the scripted [waiting agent](examples/waiting_agent): it
+waits at every decision, so each task ends unsolved (reward 0) at no cost.
+
+```bash
+uv run tide run --agent-card examples/waiting_agent/card.yaml \
+  --agent-command "python examples/waiting_agent/agent.py --env {address} --token {token}" \
+  -i gh_javascript_pong -i rt_accessible_trip_dispatch
+```
 
 ## Documentation
 
 | Page | For |
 | --- | --- |
-| [Evaluation](docs/evaluation.md) | Connecting a model, running it, viewing results |
-| [Reference](docs/reference.md) | Every run option, model setting and result field |
-| [Custom drivers](docs/custom_drivers.md) | Adding a new model API or an external driver |
 | [Public tasks](docs/public_tasks.md) | The 20 public tasks |
 | [Submit](docs/submit.md) | Submitting to the leaderboard and evaluating on the private tasks |
+| [CONTRIBUTING](CONTRIBUTING.md) | Writing a task: its package, `[metadata.tide]` and tests |
+| Tide: [running evaluations][tide-eval], [reference][tide-ref] | Running an agent, run options, clocks, lanes, results |
+| realtime-agent: [evaluation][agent-eval], [custom drivers][agent-drivers], [command-line agents][agent-cli] | Presets and cards, model APIs, Claude Code and other command-line agents |
 
-To contribute a task, see [CONTRIBUTING](CONTRIBUTING.md).
+[tide]: https://github.com/RealtimeAgents/tide/tree/c7e12cd
+[tide-eval]: https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/evaluation.md
+[tide-ref]: https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/reference.md
+[tide-clocks]: https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/evaluation.md#choose-a-clock
+[agent]: https://github.com/RealtimeAgents/realtime-agent/tree/647bb03
+[agent-eval]: https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/evaluation.md
+[agent-preset]: https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/evaluation.md#write-a-preset
+[agent-drivers]: https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/custom_drivers.md
+[agent-cli]: https://github.com/RealtimeAgents/realtime-agent/blob/647bb03/docs/command_line_agents.md
 
 ## Citation
 
