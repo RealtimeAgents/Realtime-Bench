@@ -27,6 +27,7 @@ realtime-bench = "realtime_tasks.catalog:CATALOG"
 [project.entry-points."tide.task_adapters"]
 realtime = "realtime_tasks.web.adapter:RealtimeAdapter"
 game = "realtime_tasks.game.adapter:GameAdapter"
+desktop = "realtime_tasks.desktop.adapter:DesktopAdapter"
 
 [dependency-groups]
 dev = ["ruff"]

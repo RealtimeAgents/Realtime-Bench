@@ -1,0 +1,78 @@
+Bootstrap: docker
+From: python@sha256:e88e9763f943ec1834f992a4b51e0f24500486803e8bc534e5767af9ea65f6ce
+
+# The base is realtime.def's, python:3.11-slim named by its digest alone.
+
+# The desktop tasks' container (realtime_tasks/desktop/adapter.py): the same task server as the web
+# tasks (realtime_tasks/web/app.py, started by %startscript), plus Qt for the task's desktop client.
+# The adapter starts the client in this container with `apptainer exec`, which sets the lane's
+# DISPLAY; it draws on the sandbox's X server, which the two instances reach through the host's
+# network namespace (X11's abstract socket). Each instance has its own IPC namespace, so the
+# client must not use MIT-SHM (QT_X11_NO_MITSHM below).
+#
+# Every Debian package comes from one dated snapshot and every Python package from a hashed lock
+# (requirements.in says how to relock), so a rebuild resolves the same versions.
+%arguments
+    APT_SNAPSHOT=20261119T000000Z
+
+%files
+    realtime_tasks /app/realtime_tasks
+    realtime_tasks/desktop/image/requirements.txt /app/requirements.txt
+
+%post
+    set -eu
+    umask 022
+    chmod -R a+rX /app
+    export DEBIAN_FRONTEND=noninteractive
+    # Without /etc/subuid entries --fakeroot maps one uid only; apt cannot drop to _apt.
+    echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99sandbox
+    . /etc/os-release
+    rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*
+    {
+        echo 'Acquire::Check-Valid-Until "false";'
+        echo 'Acquire::Retries "10";'
+    } > /etc/apt/apt.conf.d/99snapshot
+    {
+        echo "deb http://snapshot.debian.org/archive/debian/{{ APT_SNAPSHOT }} $VERSION_CODENAME $VERSION_CODENAME-updates main"
+        echo "deb http://snapshot.debian.org/archive/debian-security/{{ APT_SNAPSHOT }} $VERSION_CODENAME-security main"
+    } > /etc/apt/sources.list
+    apt-get update
+    # What Qt's xcb platform plugin loads, and the fonts the sandbox desktop has; Xvfb and xdotool
+    # for the toolchain's checks of a client on a display of its own (not used in a trial).
+    apt-get install -y --no-install-recommends \
+        libgl1 libegl1 libglib2.0-0 libfontconfig1 libfreetype6 libdbus-1-3 \
+        libx11-6 libx11-xcb1 libxext6 libxrender1 libxi6 libsm6 libice6 \
+        libxkbcommon0 libxkbcommon-x11-0 \
+        libxcb1 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 \
+        libxcb-render0 libxcb-render-util0 libxcb-shape0 libxcb-shm0 libxcb-sync1 \
+        libxcb-xfixes0 libxcb-xinerama0 libxcb-xkb1 \
+        fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji \
+        xvfb xdotool
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+    pip install --no-cache-dir --require-hashes -r /app/requirements.txt
+    pip check
+    python -c "import PySide6.QtWidgets"
+    cat >> "$APPTAINER_LABELS" <<EOF
+org.realtime.apt_snapshot {{ APT_SNAPSHOT }}
+org.realtime.os $PRETTY_NAME
+org.realtime.qt $(python -c 'import PySide6; print(PySide6.__version__)')
+org.realtime.dpkg_sha256 $(dpkg-query -W -f '${Package}=${Version}\n' | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+org.realtime.pip_sha256 $(pip freeze --all | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+EOF
+
+%environment
+    export PYTHONDONTWRITEBYTECODE=1
+    export PYTHONUNBUFFERED=1
+    export PYTHONPATH=/app
+    export QT_QPA_PLATFORM=xcb
+    export QT_X11_NO_MITSHM=1
+    export QT_ACCESSIBILITY=0
+    export XDG_RUNTIME_DIR=/tmp/runtime-user
+
+%startscript
+    cd /app
+    exec python -m realtime_tasks.web.app
+
+%runscript
+    cd /app
+    exec python -m realtime_tasks.web.app

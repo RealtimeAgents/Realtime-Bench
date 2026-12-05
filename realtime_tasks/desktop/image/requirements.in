@@ -1,0 +1,8 @@
+# The web task server's packages at the versions of its lock (realtime_tasks/web/image/
+# requirements.txt), and Qt for the desktop client, which runs in the same container.
+# Lock: uv pip compile --generate-hashes --python-version 3.11 \
+#   --python-platform x86_64-manylinux_2_34 requirements.in -o requirements.txt
+Flask==3.1.1
+pyyaml==6.0.3
+click==8.5.0
+PySide6-Essentials==6.12.1

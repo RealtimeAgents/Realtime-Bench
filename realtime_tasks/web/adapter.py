@@ -75,9 +75,10 @@ def host_app() -> str:
     return f"http://localhost:{host_port()}"
 
 
-def boot() -> bool:
-    """Start the task server in a fresh container; whether it answers within 30 s."""
-    image = apptainer.build_image(IMAGE)
+def boot(image_spec: ImageSpec = IMAGE) -> bool:
+    """Start the task server in a fresh container of ``image_spec`` (the web tasks' image unless
+    an adapter that shares the server names its own); whether it answers within 30 s."""
+    image = apptainer.build_image(image_spec)
     apptainer.start_instance(container(), image, environment={"RT_SUITE_PORT": str(host_port())})
     for _ in range(60):
         try:
@@ -273,6 +274,8 @@ class RealtimeTask(Task):
     """One web task: a scenario of the task server, shown in the sandbox's Chrome."""
 
     source_id = "local stateful realtime SaaS simulation"
+    # The task container's image; the desktop adapter's tasks name theirs.
+    image = IMAGE
 
     def __init__(self, task_id: str, scenario: str, prompt: str):
         self.task_id = task_id
@@ -295,7 +298,7 @@ class RealtimeTask(Task):
         return self.prompt
 
     def provision(self):
-        if not boot():
+        if not boot(self.image):
             raise RuntimeError("The realtime task service did not become ready")
         opened = reset(self.scenario, self.seed)
         if opened.get("seed") != self.seed:
