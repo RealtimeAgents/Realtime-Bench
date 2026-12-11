@@ -4,7 +4,7 @@ Realtime-Bench has two task sets:
 
 | Set | Tasks | Run by | Purpose |
 | --- | --- | --- | --- |
-| [Public](public_tasks.md) | 20 (12 Web, 8 Game) | You | The public benchmark; results go on the [leaderboard](https://realtimeagents.org) |
+| [Public](public_tasks.md) | 15 (5 Work, 5 Life, 5 Play) | You | The public benchmark; results go on the [leaderboard](https://realtimeagents.org) |
 | Private | 30 (18 Web, 12 Game) | Us | A held-out set that is never released, so models cannot be tuned on it |
 
 You run the public tasks and submit the results; we then run the private tasks for your model.
@@ -18,7 +18,7 @@ times with the default settings:
 CARD=configs/agents/my-model.yaml
 AGENT="realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}"
 for run in 1 2 3; do
-  uv run tide run --suite public@1.0 --agent-card $CARD --agent-command "$AGENT" --job-name my-model-run$run
+  uv run tide run --suite public@2.0 --agent-card $CARD --agent-command "$AGENT" --job-name my-model-run$run
 done
 ```
 

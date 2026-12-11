@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labelcrest</title>
+  <link rel="stylesheet" href="/assets/{{ scenario }}/style.css">
+</head>
+<body>
+<div id="overlays"></div>
+<div id="desktop">
+  <header id="topbar" class="topbar"></header>
+  <div id="announcement" class="announcement" role="status" hidden></div>
+  <div id="session-ended" class="ended" role="status" hidden></div>
+  <div class="desk">
+    <aside id="navigation" class="navigation" aria-label="Workspace navigation"></aside>
+    <main id="workspace" aria-label="Shipping workspace"><p class="loading">Loading orders…</p></main>
+  </div>
+  <div id="feedback" role="status" hidden></div>
+</div>
+<script src="/static/realtime-runtime.js"></script>
+<script>window.__taskBootstrap={"v0":{{ scenario|tojson }},"v1":{{ episode|tojson }}};</script>
+<script src="/assets/{{ scenario }}/common.js"></script>
+<script src="/assets/{{ scenario }}/grids.js"></script>
+<script src="/assets/{{ scenario }}/details.js"></script>
+<script src="/assets/{{ scenario }}/documents.js"></script>
+<script src="/assets/{{ scenario }}/operations.js"></script>
+<script src="/assets/{{ scenario }}/app.js"></script>
+</body>
+</html>

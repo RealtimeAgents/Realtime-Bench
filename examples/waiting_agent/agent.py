@@ -5,7 +5,7 @@ one (reward 0).
 
     uv run tide run --agent-card examples/waiting_agent/card.yaml \
       --agent-command "python examples/waiting_agent/agent.py --env {address} --token {token}" \
-      -i gh_javascript_pong
+      -i nibbles_level1_eat3
 
 It uses only the standard library and speaks Tide's environment protocol (tide/protocol,
 tide/interface/server.py) over HTTP.

@@ -1,6 +1,6 @@
 [project]
 name = "realtime-bench"
-version = "1.0"
+version = "2.0"
 description = "Realtime-Bench's tasks: real-time web and game environments, run on the Tide harness"
 requires-python = ">=3.12"
 dependencies = [
@@ -27,6 +27,7 @@ realtime-bench = "realtime_tasks.catalog:CATALOG"
 [project.entry-points."tide.task_adapters"]
 realtime = "realtime_tasks.web.adapter:RealtimeAdapter"
 game = "realtime_tasks.game.adapter:GameAdapter"
+desktop_game = "realtime_tasks.game.desktop_bridge.adapter:DesktopGameAdapter"
 
 [dependency-groups]
 dev = ["ruff"]

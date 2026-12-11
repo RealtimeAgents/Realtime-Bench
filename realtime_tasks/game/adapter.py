@@ -78,6 +78,7 @@ class CatalogGame(BrowserGame):
 class GameAdapter(TaskAdapter):
     """Builds a CatalogGame from a game package."""
 
+    task_class = CatalogGame  # a subclass may play the game another way (desktop_bridge/adapter.py)
     categories = frozenset({"browser_game"})
     capabilities = Capabilities(
         # reset_episode() restarts the game held (deferred_start) or at its floor, and
@@ -121,7 +122,7 @@ class GameAdapter(TaskAdapter):
                 f"dbg={_DBG_PORT_BASE + idx} for idx={idx}"
             )
 
-        task = CatalogGame()
+        task = self.task_class()
         task.task_id = source.task_id
         task.game_key = game_key
         task.source_id = definition.get("source")

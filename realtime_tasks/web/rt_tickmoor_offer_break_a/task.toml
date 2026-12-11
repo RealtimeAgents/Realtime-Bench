@@ -1,0 +1,29 @@
+schema_version = "1.4"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+network_mode = "public"
+
+[metadata]
+task_id = "rt_tickmoor_offer_break_a"
+scenario = "rt_tickmoor_offer_break_a"
+description = "A momentum trader wants an entry after the breakout while the regular session is still open. The inside offer steps higher within the cap."
+instruction = "instruction.md"
+evaluation = "tests/evaluation.py"
+entry = "environment/index.html"
+backend = "product"
+engine = "environment/task_engine.py"
+source_environment = "tickmoor"
+source_scenario = "offer_break_a"
+
+# What Tide reads (Realtime-Bench 1.5): the adapter that runs the task, realtime_tasks/web/adapter.py
+# for a page, realtime_tasks/desktop/adapter.py for a desktop client.
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"

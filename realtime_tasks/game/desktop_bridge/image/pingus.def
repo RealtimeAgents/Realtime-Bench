@@ -1,0 +1,36 @@
+Bootstrap: docker
+From: debian:trixie
+
+# Pingus 0.7.6 from Debian trixie, under Xvfb, with the desktop bridge and its SDL 1.2 step clock.
+# Built by `tide setup` from the repository root (the desktop_game adapter's image for this game);
+# the %files paths are relative to it. RT_GAME_PINGUS_IMAGE may name a prebuilt SIF.
+# Set APPTAINER_CACHEDIR and APPTAINER_TMPDIR if home or /tmp is small.
+
+%files
+    realtime_tasks/game/desktop_bridge/bridge.py /opt/desktop-bridge/bridge.py
+    realtime_tasks/game/desktop_bridge/profiles/pingus /opt/desktop-bridge/profiles/pingus
+    realtime_tasks/game/desktop_bridge/stepclock/stepclock_sdl12.c /opt/desktop-bridge/stepclock/stepclock_sdl12.c
+
+%post
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        pingus=0.7.6-6+b1 pingus-data xvfb x11-utils python3 python3-numpy \
+        gcc libc6-dev libsdl1.2-dev ca-certificates
+    gcc -O2 -shared -fPIC -Wall -o /opt/desktop-bridge/stepclock/stepclock_sdl12.so \
+        /opt/desktop-bridge/stepclock/stepclock_sdl12.c -ldl
+    apt-get purge -y gcc libc6-dev libsdl1.2-dev
+    apt-get autoremove -y
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+    dpkg-query -W -f='${Package} ${Version}\n' pingus pingus-data libsdl1.2debian libsdl2-2.0-0 \
+        xvfb python3 python3-numpy > /opt/desktop-bridge/packages.txt
+
+%environment
+    export LANG=C.UTF-8
+
+%labels
+    org.realtime.game pingus
+    org.realtime.game.version 0.7.6-6+b1
+    org.realtime.game.licence GPL-3.0-or-later

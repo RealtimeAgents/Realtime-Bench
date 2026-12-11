@@ -2,9 +2,9 @@
 # tide supplies the agent, environment and results directory when omitted.
 datasets:
   - path: realtime_tasks/game
-    task_names: [gh_javascript_pong]
+    task_names: [nibbles_level1_eat3]
   - path: realtime_tasks/web
-    task_names: [rt_accessible_trip_dispatch]
+    task_names: [rt_campfinch_fernbar_cue_split_a]
 agents:
   - kwargs:
       suite: public

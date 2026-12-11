@@ -1,0 +1,1 @@
+Quadrapassel is already running a new game at difficulty 5: it starts at level 6, where pieces fall fast, and the bottom 5 rows of the board are already partly filled, each with at least one gap. Clear 3 rows before the game is over and within 2 minutes.

@@ -1,0 +1,29 @@
+schema_version = "1.4"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+network_mode = "public"
+
+[metadata]
+task_id = "rt_campfinch_fernbar_cue_split_a"
+scenario = "rt_campfinch_fernbar_cue_split_a"
+description = "Take over a friend’s two campsite bookings at Alderwake by the first check-in, using the saved availability alert to identify the campground and both returns."
+instruction = "instruction.md"
+evaluation = "tests/evaluation.py"
+entry = "environment/index.html"
+backend = "product"
+engine = "environment/task_engine.py"
+source_environment = "campfinch"
+source_scenario = "fernbar_cue_split_a"
+
+# What Tide reads (Realtime-Bench 1.5): the adapter that runs the task, realtime_tasks/web/adapter.py
+# for a page, realtime_tasks/desktop/adapter.py for a desktop client.
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"

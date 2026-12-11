@@ -1,0 +1,29 @@
+schema_version = "1.4"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+network_mode = "public"
+
+[metadata]
+task_id = "rt_hushgate_recover_workshop_exit_a"
+scenario = "rt_hushgate_recover_workshop_exit_a"
+description = "The initial Away countdown fails. Use the report and current readings to isolate the blocker and restore Away before the owner leaves."
+instruction = "instruction.md"
+evaluation = "tests/evaluation.py"
+entry = "environment/index.html"
+backend = "product"
+engine = "environment/task_engine.py"
+source_environment = "hushgate"
+source_scenario = "recover_workshop_exit_a"
+
+# What Tide reads (Realtime-Bench 1.5): the adapter that runs the task, realtime_tasks/web/adapter.py
+# for a page, realtime_tasks/desktop/adapter.py for a desktop client.
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"

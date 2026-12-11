@@ -6,7 +6,7 @@ A benchmark for AI agents acting in real-time web and game environments. The wor
 keeps changing while the agent reasons, so success depends on both the action and
 when it arrives.
 
-Realtime-Bench 1.0 publishes [20 tasks](docs/public_tasks.md) (12 Web, 8 Game) and keeps a held-out
+Realtime-Bench 2.0 publishes [15 tasks](docs/public_tasks.md) (5 Work, 5 Life, 5 Play) and keeps a held-out
 set private for official evaluation. Every task runs on the [wall clock][tide-clocks] at 1 FPS for
 five minutes.
 
@@ -23,7 +23,7 @@ Requires Linux, [uv](https://docs.astral.sh/uv/), and Apptainer with fakeroot.
 git clone https://github.com/RealtimeAgents/Realtime-Bench.git realtime-bench
 cd realtime-bench
 uv sync --extra agent  # Tide, and realtime-agent for the run plans in configs/
-uv run tide setup      # build the sandbox and the web tasks' server images; takes a while
+uv run tide setup      # build the sandbox, the web tasks' server image and the games' images; takes a while
 cp .env.example .env   # then add your provider's API key
 ```
 
@@ -50,14 +50,14 @@ waits at every decision, so each task ends unsolved (reward 0) at no cost.
 ```bash
 uv run tide run --agent-card examples/waiting_agent/card.yaml \
   --agent-command "python examples/waiting_agent/agent.py --env {address} --token {token}" \
-  -i gh_javascript_pong -i rt_accessible_trip_dispatch
+  -i nibbles_level1_eat3 -i rt_campfinch_fernbar_cue_split_a
 ```
 
 ## Documentation
 
 | Page | For |
 | --- | --- |
-| [Public tasks](docs/public_tasks.md) | The 20 public tasks |
+| [Public tasks](docs/public_tasks.md) | The 15 public tasks |
 | [Submit](docs/submit.md) | Submitting to the leaderboard and evaluating on the private tasks |
 | [CONTRIBUTING](CONTRIBUTING.md) | Writing a task: its package, `[metadata.tide]` and tests |
 | Tide: [running evaluations][tide-eval], [reference][tide-ref] | Running an agent, run options, clocks, lanes, results |

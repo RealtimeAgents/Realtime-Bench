@@ -1,0 +1,40 @@
+Bootstrap: docker
+From: debian:trixie-20261123-slim
+
+# GNOME Nibbles 4.2.2 from Debian trixie (a dated snapshot, so every package is pinned), under
+# Xvfb, with the desktop bridge and its GLib step clock.
+# Built by `tide setup` from the repository root (the desktop_game adapter's image for this game);
+# the %files paths are relative to it. RT_GAME_NIBBLES_IMAGE may name a prebuilt SIF.
+# Set APPTAINER_CACHEDIR and APPTAINER_TMPDIR if home or /tmp is small.
+
+%files
+    realtime_tasks/game/desktop_bridge/bridge.py /opt/desktop-bridge/bridge.py
+    realtime_tasks/game/desktop_bridge/profiles/nibbles /opt/desktop-bridge/profiles/nibbles
+    realtime_tasks/game/desktop_bridge/stepclock/stepclock_glib.c /opt/desktop-bridge/stepclock/stepclock_glib.c
+
+%post
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    echo 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261209T000000Z trixie main' > /etc/apt/sources.list
+    rm -f /etc/apt/sources.list.d/*
+    apt-get -o Acquire::Check-Valid-Until=false update
+    apt-get install -y --no-install-recommends \
+        gnome-nibbles=1:4.2.2-1 xvfb x11-utils dbus python3 python3-numpy \
+        gcc libc6-dev libglib2.0-dev libx11-dev libxtst-dev libxtst6 pkgconf ca-certificates \
+        fonts-cantarell adwaita-icon-theme
+    gcc -O2 -shared -fPIC -Wall -o /opt/desktop-bridge/stepclock/stepclock_glib.so \
+        /opt/desktop-bridge/stepclock/stepclock_glib.c $(pkg-config --cflags --libs glib-2.0 gobject-2.0 x11 xtst) -ldl -lpthread
+    apt-get purge -y gcc libc6-dev libglib2.0-dev libx11-dev libxtst-dev pkgconf
+    apt-get autoremove -y
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+    dpkg-query -W -f='${Package} ${Version}\n' gnome-nibbles libgtk-4-1 libadwaita-1-0 libglib2.0-0t64 \
+        xvfb python3 python3-numpy > /opt/desktop-bridge/packages.txt
+
+%environment
+    export LANG=C.UTF-8
+
+%labels
+    org.realtime.game gnome-nibbles
+    org.realtime.game.version 1:4.2.2-1
+    org.realtime.game.licence GPL-3.0-or-later

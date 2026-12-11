@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+network_mode = "public"
+
+[metadata]
+desktop_game = "quadrapassel"
+bridge_base_port = 9650
+task_id = "quadrapassel_difficulty5_clear3"
+game_key = "85_quadrapassel-difficulty5-clear3"
+tier = "85_01"
+idx = 85
+player_mode = "single"
+source = "quadrapassel 1:51.1-1 (Debian forky, snapshot 2026-12-09); https://gitlab.gnome.org/GNOME/quadrapassel/-/tree/51.1"
+rules = '''
+Quadrapassel is a falling-blocks game on a board 10 cells wide and 20 high. Pieces of four blocks fall one at a time from the top; the panel on the right shows the next piece, the score, the rows cleared and the level. Left and Right arrows move the falling piece, Up (or Q and E) rotates it, Down makes it fall faster, Space drops it at once, and H holds it for later. A row filled from side to side is cleared and the rows above fall down. The game is over when a new piece has no room at the top. Pieces fall faster at each level. The game is played with the keyboard only: the mouse and the pause, new game and menu controls are disabled.'''
+description = "Play Quadrapassel 51.1 through the desktop bridge, a new game at difficulty 5 (seed 7), and clear 3 rows before the game is over and within 120 s. Success is measured when `game_state.rows` reaches 3."
+instruction = "instruction.md"
+evaluation = "tests/evaluation.py"
+entry = "environment/index.html"
+
+[metadata.tide]
+adapter = "desktop_game"
+category = "browser_game"
+keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space", "q", "e", "h"]
+
+[metadata.tide.browser_game]
+score_field = "game_state.rows"
+target = 3
+http_port = 9025
+dbg_port = 9325
+
+[metadata.tide.interactables]
+canvas_default_coverage = "not_applicable"
