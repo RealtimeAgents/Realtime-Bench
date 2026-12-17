@@ -27,9 +27,7 @@ runs (pass^k and pass@k).
 
 ## Submit to the leaderboard
 
-`rtbench upload` refuses the results of an
-[external driver](custom_drivers.md#use-an-external-driver); contribute the driver as a model
-API first. It also refuses runs off the standard
+`rtbench upload` refuses runs off the standard
 [context settings](reference.md#context-settings): each setting that applies to the model's API
 must have its value in `realtime_framework/context_defaults.yaml`, or one the file approves for
 the model.
@@ -48,6 +46,20 @@ the model.
 
 We review the runs and add the model to the leaderboard.
 
+### External drivers
+
+Runs of an [external driver](custom_drivers.md#use-an-external-driver) are accepted with the
+driver's source. Publish the package that holds the driver, then pass its repository URL pinned to
+the commit the runs used:
+
+```bash
+uv run rtbench upload temp/harbor-jobs/my-model-run{1,2,3} \
+  --driver-source https://github.com/your-org/your-driver@1a2b3c4
+```
+
+All three runs must use the same driver code. We check out that commit, compare it with the digest
+each run recorded, review the driver and run the private tasks with it.
+
 ## Run the private tasks
 
 We run the private tasks for you with the same harness, settings and three runs:
@@ -56,8 +68,9 @@ We run the private tasks for you with the same harness, settings and three runs:
    [model configuration](evaluation.md#connect-a-model), then [run the public tasks](#run-the-public-tasks)
    and [submit the results](#submit-to-the-leaderboard). Continue once these look right.
 2. **Open a pull request with your model integration:** a preset in `configs/models/<name>.yaml`,
-   or a new model API if your model needs one. Use the same integration that produced your public
-   results.
+   or a new model API if your model needs one. An external driver stays in its own package: send
+   its preset with the submission instead, and we install the driver from the source you uploaded
+   with. Use the same integration that produced your public results.
 3. **Email the API key or endpoint access** to **realtime-agents@utlists.utexas.edu**, with enough
    quota for 90 five-minute tasks. Keep keys out of the pull request.
 

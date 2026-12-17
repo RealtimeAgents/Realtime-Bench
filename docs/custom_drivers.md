@@ -9,7 +9,7 @@ where the driver lives:
 | Where | Results | Next |
 | --- | --- | --- |
 | In this repository, in `realtime_framework/providers/` | Official | [Write a driver](#write-a-driver), then [add a model API](#add-a-model-api) |
-| In your own package | Not official: `rtbench upload` refuses them | [Write a driver](#write-a-driver), then [use an external driver](#use-an-external-driver) |
+| In your own package | Accepted with the driver's published source ([submit](submit.md#external-drivers)) | [Write a driver](#write-a-driver), then [use an external driver](#use-an-external-driver) |
 
 ## Write a driver
 
@@ -128,8 +128,10 @@ Put the driver in `realtime_framework/providers/`, then register it:
 
 ## Use an external driver
 
-A driver can stay in your own package, outside this repository. To put the model on the leaderboard,
-contribute the driver as a [model API](#add-a-model-api) instead.
+A driver can stay in your own package, outside this repository. Its results can go on the
+leaderboard: publish the package at a commit and give it to `rtbench upload`, as
+[submit](submit.md#external-drivers) describes. Each run records the driver's module, class and a
+digest of its package's files, so every run of a submission must use the same code.
 
 ### 1. Write the driver class
 

@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import tarfile
 import time
 import urllib.error
@@ -31,8 +32,10 @@ REQUIRED = {
 # Fields every run of one submission must share.
 SAME = (
     "suite_version", "suite_hash", "harness_version", "harness_hash", "model", "model_revision",
-    "system_configuration_sha256", "integration_hash",
+    "system_configuration_sha256", "integration_hash", "external_driver",
 )
+# Where an external driver's code is published: a repository URL pinned to a commit.
+DRIVER_SOURCE = re.compile(r"^https?://\S+@[0-9a-f]{7,40}$")
 RETRIES = 5
 
 
@@ -40,18 +43,27 @@ class SubmissionError(RuntimeError):
     pass
 
 
-def check_registered_driver(job: Path, report: dict) -> None:
-    """Only drivers registered under a name in the repository produce official results.
-
-    A model YAML that names an external driver (``endpoint.api: package.module:Class``) marks
-    each run with the driver's code identity; the driver class has no say in it.
-    """
-    driver = report.get("external_driver")
-    if driver is not None:
+def check_driver_source(reports: list[dict], driver_source: str | None) -> dict | None:
+    """Results of an external driver (``endpoint.api: package.module:Class``) are accepted with
+    the driver's published source, which reviewers compare with the code identity each run
+    recorded (module, class and ``source_sha256``) and which runs the private tasks. Return the
+    record the submission carries, or None for a driver registered in the repository."""
+    driver = reports[0].get("external_driver")
+    if driver is None:
+        if driver_source:
+            raise SubmissionError("--driver-source applies only to runs of an external driver")
+        return None
+    if not driver_source:
         raise SubmissionError(
-            f"{job}: {driver['module']}:{driver['class']} is an external driver, so its results "
-            "are not official; drivers are registered by contributing them to the repository"
+            f"{driver['module']}:{driver['class']} is an external driver: give its source with "
+            "--driver-source https://<repository>@<commit>, the code these runs used"
         )
+    if not DRIVER_SOURCE.match(driver_source):
+        raise SubmissionError(
+            f"--driver-source {driver_source!r} must be a repository URL pinned to a commit, "
+            "such as https://github.com/org/driver@1a2b3c4"
+        )
+    return {**driver, "source": driver_source}
 
 
 def check_standard_context(job: Path, report: dict) -> None:
@@ -81,7 +93,6 @@ def check_runs(jobs: list[Path]) -> list[dict]:
             report = aggregate(job)
         except (OSError, ValueError, KeyError) as exc:
             raise SubmissionError(f"{job}: {exc}") from exc
-        check_registered_driver(job, report)
         check_standard_context(job, report)
         if not report["complete"]:
             raise SubmissionError(f"{job}: {report['scored']}/{report['expected']} tasks have a trial")
@@ -98,11 +109,13 @@ def check_runs(jobs: list[Path]) -> list[dict]:
     return reports
 
 
-def build_archive(jobs: list[Path], reports: list[dict], output: Path) -> dict:
+def build_archive(jobs: list[Path], reports: list[dict], output: Path,
+                  external_driver: dict | None = None) -> dict:
     """Write ``submission.json`` and every job directory into one gzip tarball."""
     manifest = {
         "schema": "realtime-bench-submission-v1",
         "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "external_driver": external_driver,
         "runs": [{"job": job.name, "report": report} for job, report in zip(jobs, reports)],
     }
     data = json.dumps(manifest, indent=2).encode()
@@ -158,6 +171,7 @@ def upload(archive: Path, manifest: dict, client: Client, log=print) -> dict:
             "size": size, "sha256": sha256, "model": first.get("model"),
             "suite": f"{first['suite_id']}@{first['suite_version']}",
             "harness": first.get("harness_version"),
+            "external_driver": manifest.get("external_driver"),
             "manifest_sha256": hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest(),
         }).encode(), **{"Content-Type": "application/json"},
     )
@@ -182,13 +196,17 @@ def upload(archive: Path, manifest: dict, client: Client, log=print) -> dict:
 
 
 def main(jobs: list[Path], *, url: str | None = None, token: str | None = None,
-         keep_archive: bool = False) -> dict:
+         keep_archive: bool = False, driver_source: str | None = None) -> dict:
     from realtime_framework.providers.registry import load_project_secrets
 
     load_project_secrets()
     url = url or os.environ.get("RTBENCH_SUBMIT_URL") or DEFAULT_URL
     token = token or os.environ.get("RTBENCH_SUBMIT_TOKEN")
     reports = check_runs(jobs)
+    external_driver = check_driver_source(reports, driver_source)
+    if external_driver:
+        print(f"External driver {external_driver['module']}:{external_driver['class']} "
+              f"from {external_driver['source']}")
     print(f"Checked {RUNS} runs of {reports[0]['model']}: "
           + ", ".join(f"{r['outcomes'].get('pass', 0)}/{r['expected']} passed" for r in reports))
     if not token:
@@ -207,11 +225,12 @@ def main(jobs: list[Path], *, url: str | None = None, token: str | None = None,
     runs = json.loads(json.dumps(
         [{"job": job.name, "report": report} for job, report in zip(jobs, reports)]
     ))
-    if archive.exists() and cached is not None and cached["runs"] == runs:
+    if (archive.exists() and cached is not None and cached["runs"] == runs
+            and cached.get("external_driver") == external_driver):
         manifest = cached
     else:
         print("Packing results...")
-        manifest = build_archive(jobs, reports, archive)
+        manifest = build_archive(jobs, reports, archive, external_driver)
         manifest_path.write_text(json.dumps(manifest))
     result = upload(archive, manifest, Client(url, token))
     if not keep_archive:
