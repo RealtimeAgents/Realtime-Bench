@@ -1,8 +1,7 @@
 # Public tasks
 
 [public.yaml](../realtime_tasks/sets/public.yaml) defines the suite's membership and order;
-`uv run tide run` selects it by default. The 30 private tasks are run by us; see
-[submit](submit.md#run-the-private-tasks).
+`uv run tide run` selects it by default.
 
 Realtime-Bench 2.0 has 15 tasks in three categories, five each. Work and Life tasks are web apps
 (`realtime_tasks/web/`, the `realtime` adapter), each modelled on a real product under a fictional

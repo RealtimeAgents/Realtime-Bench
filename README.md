@@ -6,8 +6,8 @@ A benchmark for AI agents acting in real-time web and game environments. The wor
 keeps changing while the agent reasons, so success depends on both the action and
 when it arrives.
 
-Realtime-Bench 2.0 publishes [15 tasks](docs/public_tasks.md) (5 Work, 5 Life, 5 Play) and keeps a held-out
-set private for official evaluation. Every task runs on the [wall clock][tide-clocks] at 1 FPS for
+Realtime-Bench 2.0 has [15 tasks](docs/public_tasks.md) (5 Work, 5 Life, 5 Play), all public.
+Every task runs on the [wall clock][tide-clocks] at 1 FPS for
 five minutes.
 
 This repository holds the tasks. They run on [Tide][tide], the harness (sandbox, runner, clock
@@ -58,7 +58,7 @@ uv run tide run --agent-card examples/waiting_agent/card.yaml \
 | Page | For |
 | --- | --- |
 | [Public tasks](docs/public_tasks.md) | The 15 public tasks |
-| [Submit](docs/submit.md) | Submitting to the leaderboard and evaluating on the private tasks |
+| [Submit](docs/submit.md) | Submitting to the leaderboard |
 | [CONTRIBUTING](CONTRIBUTING.md) | Writing a task: its package, `[metadata.tide]` and tests |
 | Tide: [running evaluations][tide-eval], [reference][tide-ref] | Running an agent, run options, clocks, lanes, results |
 | realtime-agent: [evaluation][agent-eval], [custom drivers][agent-drivers], [command-line agents][agent-cli] | Presets and cards, model APIs, Claude Code and other command-line agents |

@@ -1,13 +1,7 @@
 # Submit results
 
-Realtime-Bench has two task sets:
-
-| Set | Tasks | Run by | Purpose |
-| --- | --- | --- | --- |
-| [Public](public_tasks.md) | 15 (5 Work, 5 Life, 5 Play) | You | The public benchmark; results go on the [leaderboard](https://realtimeagents.org) |
-| Private | 30 (18 Web, 12 Game) | Us | A held-out set that is never released, so models cannot be tuned on it |
-
-You run the public tasks and submit the results; we then run the private tasks for your model.
+Realtime-Bench 2.0 has [15 public tasks](public_tasks.md) (5 Work, 5 Life, 5 Play). You run them and
+submit the results; they go on the [leaderboard](https://realtimeagents.org).
 
 ## Run the public tasks
 
@@ -48,23 +42,6 @@ leaderboard yet, so `tide upload` refuses the runs; until it does, email us (bel
    the leaderboard.
 
 We review the runs and add the model to the leaderboard.
-
-## Run the private tasks
-
-We run the private tasks for you with the same harness, settings and three runs:
-
-1. **Integrate your model and run the public tasks.** Set up your model as described in
-   [connect a model](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md#connect-a-model),
-   then [run the public tasks](#run-the-public-tasks)
-   and [submit the results](#submit-to-the-leaderboard). Continue once these look right.
-2. **Open a pull request with your model integration** to
-   [realtime-agent](https://github.com/RealtimeAgents/realtime-agent): a preset, or a new model
-   API if your model needs one. Use the same integration that produced your public
-   results.
-3. **Email the API key or endpoint access** to **realtime-agents@utlists.utexas.edu**, with enough
-   quota for 90 five-minute tasks. Keep keys out of the pull request.
-
-We merge the integration, run the private tasks and add the results to the leaderboard.
 
 ## Contact
 
