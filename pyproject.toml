@@ -1,6 +1,6 @@
 [project]
 name = "realtime-bench"
-version = "2.0"
+version = "1.5"
 description = "Realtime-Bench's tasks: real-time web and game environments, run on the Tide harness"
 requires-python = ">=3.12"
 dependencies = [

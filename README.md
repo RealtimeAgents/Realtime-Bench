@@ -7,7 +7,7 @@ time-sensitive, interactive tasks. Each task places a user request in an evolvin
 environment. To succeed, the agent must reason about the current state and act while it can still
 achieve the requested outcome.
 
-Version 2.0 is a growing benchmark. Its first release comprises [15 tasks](docs/public_tasks.md),
+Version 1.5 is a growing benchmark. Its first release comprises [15 tasks](docs/public_tasks.md),
 5 each in work, life, and play, across 13 domains such as air traffic control, IT operations, home
 security, personal finance, and falling-block puzzles. Its design follows three criteria:
 
@@ -31,7 +31,7 @@ There are two ways, depending on what you are testing:
 Requires Linux, [uv](https://docs.astral.sh/uv/), and Apptainer with fakeroot.
 
 ```bash
-git clone https://github.com/RealtimeAgents/Realtime-Bench-2.0.git realtime-bench
+git clone https://github.com/RealtimeAgents/Realtime-Bench-1.5.git realtime-bench
 cd realtime-bench
 uv sync --extra agent  # Tide, and realtime-agent for the run plans in configs/
 uv run tide setup      # build the sandbox, the web tasks' server image and the games' images; takes a while
