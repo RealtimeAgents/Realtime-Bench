@@ -15,6 +15,13 @@ security, personal finance, and falling-block puzzles. Its design follows three 
 2. Real user needs. Each task reflects a goal that arises in real use of the underlying application.
 3. Timing-dependent success. The same action can succeed or fail depending on when it takes effect.
 
+### Versions
+
+`main` is version 1.5; each release has a tag (`v1.5.0`). Version 1.0, with its own harness
+(`realtime_framework/`), is on the branch [`v1.0`](https://github.com/RealtimeAgents/Realtime-Bench/tree/v1.0)
+and the tag `rtbench-v1.0`. Version 1.5 was first published in a repository of its own,
+RealtimeAgents/Realtime-Bench-1.5, now archived; its history is here.
+
 ## Test your agent
 
 There are two ways, depending on what you are testing:
@@ -31,7 +38,7 @@ There are two ways, depending on what you are testing:
 Requires Linux, [uv](https://docs.astral.sh/uv/), and Apptainer with fakeroot.
 
 ```bash
-git clone https://github.com/RealtimeAgents/Realtime-Bench-1.5.git realtime-bench
+git clone https://github.com/RealtimeAgents/Realtime-Bench.git realtime-bench
 cd realtime-bench
 uv sync --extra agent  # Tide, and realtime-agent for the run plans in configs/
 uv run tide setup      # build the sandbox, the web tasks' server image and the games' images; takes a while
