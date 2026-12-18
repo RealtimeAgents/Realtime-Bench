@@ -7,7 +7,7 @@ time-sensitive, interactive tasks. Each task places a user request in an evolvin
 environment. To succeed, the agent must reason about the current state and act while it can still
 achieve the requested outcome.
 
-Version 1.5 is a growing benchmark. Its first release comprises [15 tasks](docs/public_tasks.md),
+Realtime-Bench is a growing benchmark. Realtime-Bench 1.5 comprises [15 tasks](https://github.com/RealtimeAgents/Realtime-Bench/blob/main/docs/public_tasks.md),
 5 each in work, life, and play, across 13 domains such as air traffic control, IT operations, home
 security, personal finance, and falling-block puzzles. Its design follows three criteria:
 
