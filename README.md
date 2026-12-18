@@ -81,6 +81,13 @@ uv run tide run --agent-card examples/waiting_agent/card.yaml \
 [agent-drivers]: https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/custom_drivers.md
 [agent-cli]: https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/command_line_agents.md
 
+## Licence
+
+MIT (`LICENSE`), except the files listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md): the
+desktop bridge's step clocks (GPL-2.0-or-later), one Pingus-derived profile file (GPL-3.0-or-later),
+the fonts and the Wikimedia Commons media in some web tasks. The four games are not in this
+repository: `tide setup` installs them from Debian, under their own GPL licences.
+
 ## Citation
 
 
