@@ -2,18 +2,18 @@
 
 [![Project Page](https://img.shields.io/badge/Project_Page-000000?style=for-the-badge&logo=googlechrome&logoColor=white)](https://realtimeagents.org/) [![Paper](https://img.shields.io/badge/arXiv-2610.22155-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.22155)
 
-A benchmark for AI agents acting in real-time web and game environments. The world
-keeps changing while the agent reasons, so success depends on both the action and
-when it arrives.
+Realtime-Bench, a benchmark for evaluating the end-to-end performance of deployed agents on
+time-sensitive, interactive tasks. Each task places a user request in an evolving application
+environment. To succeed, the agent must reason about the current state and act while it can still
+achieve the requested outcome.
 
-Realtime-Bench 2.0 has [15 tasks](docs/public_tasks.md) (5 Work, 5 Life, 5 Play), all public.
-Every task runs on the [wall clock][tide-clocks] at 1 FPS for
-five minutes.
+Version 2.0 is a growing benchmark. Its first release comprises [15 tasks](docs/public_tasks.md),
+5 each in work, life, and play, across 13 domains such as air traffic control, IT operations, home
+security, personal finance, and falling-block puzzles. Its design follows three criteria:
 
-This repository holds the tasks. They run on [Tide][tide], the harness (sandbox, runner, clock
-referee and records), which finds them through the task catalog and adapters this package
-registers. An agent plays them through each episode's interface; [realtime-agent][agent] is the one
-that plays models, from its presets or your own.
+1. Faithful environments. Each environment reproduces real-world interfaces and interactions.
+2. Real user needs. Each task reflects a goal that arises in real use of the underlying application.
+3. Timing-dependent success. The same action can succeed or fail depending on when it takes effect.
 
 ## Test your agent
 
@@ -74,11 +74,8 @@ uv run tide run --agent-card examples/waiting_agent/card.yaml \
 | Tide: [running evaluations][tide-eval], [reference][tide-ref] | Running an agent, run options, clocks, lanes, results |
 | realtime-agent: [evaluation][agent-eval], [custom drivers][agent-drivers], [command-line agents][agent-cli] | Presets and cards, model APIs, Claude Code and other command-line agents |
 
-[tide]: https://github.com/RealtimeAgents/tide/tree/c7e12cd
 [tide-eval]: https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/evaluation.md
 [tide-ref]: https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/reference.md
-[tide-clocks]: https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/evaluation.md#choose-a-clock
-[agent]: https://github.com/RealtimeAgents/realtime-agent/tree/e7e7129
 [agent-eval]: https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md
 [agent-preset]: https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md#write-a-preset
 [agent-drivers]: https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/custom_drivers.md
