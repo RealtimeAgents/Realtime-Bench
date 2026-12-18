@@ -47,4 +47,4 @@ So under tide's token clock the game advances only inside the harness's advance 
 
 ## Licences
 
-The bridge, the step clocks and the page files are GPL-3.0-or-later, because the step clock is loaded into the game's process. Each game is installed in its image from Debian under its own licence (the image's labels and `/opt/desktop-bridge/packages.txt` record the versions); no game file is copied into this repository or into a task package.
+The step clocks (`stepclock/*.c`) are loaded into the game's process, so they are GPL-2.0-or-later: that combines with Frozen Bubble (GPL-2.0-only) and with the GPL-3.0-or-later games. `profiles/pingus/controller.scm` is derived from Pingus and keeps Pingus's GPL-3.0-or-later. The bridge, the other profile files and the page files run apart from the game (a socket, HTTP) and are MIT, like the repository. Each game is installed in its image from Debian under its own licence (the image's labels and `/opt/desktop-bridge/packages.txt` record the versions). Apart from `controller.scm`, no game file is copied into this repository or into a task package. See `../../../THIRD_PARTY_NOTICES.md`.
