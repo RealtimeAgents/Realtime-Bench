@@ -15,12 +15,23 @@ referee and records), which finds them through the task catalog and adapters thi
 registers. An agent plays them through each episode's interface; [realtime-agent][agent] is the one
 that plays models, from its presets or your own.
 
+## Test your agent
+
+There are two ways, depending on what you are testing:
+
+- **Skydive and its alternatives** (products that work a browser or a computer by themselves):
+  take the tasks on our test site, [realtimeagents.org/test](https://realtimeagents.org/test/), in
+  your own browser. Nothing to install and nothing to submit: the site records and grades every
+  task, and we add the results to the leaderboard.
+- **A model, an API or an agent of your own:** run the 15 tasks once with this repository on Tide
+  (the [quickstart](#quickstart) below), then submit the run as [Submit](docs/submit.md) says.
+
 ## Quickstart
 
 Requires Linux, [uv](https://docs.astral.sh/uv/), and Apptainer with fakeroot.
 
 ```bash
-git clone https://github.com/RealtimeAgents/Realtime-Bench.git realtime-bench
+git clone https://github.com/RealtimeAgents/Realtime-Bench-2.0.git realtime-bench
 cd realtime-bench
 uv sync --extra agent  # Tide, and realtime-agent for the run plans in configs/
 uv run tide setup      # build the sandbox, the web tasks' server image and the games' images; takes a while
@@ -58,7 +69,7 @@ uv run tide run --agent-card examples/waiting_agent/card.yaml \
 | Page | For |
 | --- | --- |
 | [Public tasks](docs/public_tasks.md) | The 15 public tasks |
-| [Submit](docs/submit.md) | Submitting to the leaderboard |
+| [Submit](docs/submit.md) | Testing on our website (Skydive and its alternatives) or submitting a run (models and your own agents) |
 | [CONTRIBUTING](CONTRIBUTING.md) | Writing a task: its package, `[metadata.tide]` and tests |
 | Tide: [running evaluations][tide-eval], [reference][tide-ref] | Running an agent, run options, clocks, lanes, results |
 | realtime-agent: [evaluation][agent-eval], [custom drivers][agent-drivers], [command-line agents][agent-cli] | Presets and cards, model APIs, Claude Code and other command-line agents |
