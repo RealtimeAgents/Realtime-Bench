@@ -399,7 +399,10 @@ def _register_commands(app):
         except SubmissionError as exc:
             typer.echo(f"Not submitted: {exc}", err=True)
             raise typer.Exit(1) from exc
-        typer.echo(f"Submitted {result['id']}. Email realtime-agents@utlists.utexas.edu with this ID.")
+        typer.echo(
+            f"Submitted {result['id']}. Open a pull request with your preset and put this ID in its "
+            "description (docs/submit.md)."
+        )
 
     return app.registered_commands[registered:], hub_upload
 

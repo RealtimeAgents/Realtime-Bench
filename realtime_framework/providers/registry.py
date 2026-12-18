@@ -271,6 +271,23 @@ def bridge_definition(key):
     }
 
 
+# Presets whose external driver package is not installed here, by model name: the reason a run of
+# one is refused. Such a preset (a submitter's, merged for review) leaves every other model usable.
+NOT_INSTALLED: dict[str, str] = {}
+
+
+def _driver_not_installed(api) -> bool:
+    from importlib.util import find_spec
+
+    return is_external_driver(api) and find_spec(api.partition(":")[0].partition(".")[0]) is None
+
+
+def not_installed_hint(key: str) -> str:
+    """The reason a model name is unknown because its external driver is not installed, or ''."""
+    reason = NOT_INSTALLED.get(key)
+    return f" ({reason})" if reason else ""
+
+
 def load_definitions(directory):
     result = []
     seen = {"remote-vlm", "litellm-vlm"}
@@ -300,6 +317,12 @@ def load_definitions(directory):
         definition = bridge_definition("remote-vlm")
         definition.update(key=key)
         api = settings.get("api", "chat_completions")
+        if _driver_not_installed(api):
+            NOT_INSTALLED[key] = (
+                f"{filename}: its external driver {api!r} is not installed; install its package "
+                "into this environment (uv pip install -e /path/to/the-driver)"
+            )
+            continue
         try:
             driver = adapter_class(api)
         except ValueError as exc:  # an external driver that cannot be imported or is incomplete
@@ -671,6 +694,8 @@ def get(key: str) -> ModelEntry:
     """Look up a catalog entry by key. Raises KeyError with a 'did you mean' hint."""
     if key in CATALOG:
         return CATALOG[key]
+    if key in NOT_INSTALLED:
+        raise KeyError(NOT_INSTALLED[key])
     hint = difflib.get_close_matches(key, CATALOG.keys(), n=3)
     suffix = f" — did you mean {hint}?" if hint else f" — known keys: {sorted(CATALOG)}"
     raise KeyError(f"unknown model key {key!r}{suffix}")

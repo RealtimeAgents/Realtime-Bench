@@ -85,7 +85,12 @@ def _required_model_list(value, model_catalog: dict[str, dict], *, directory: Pa
             inferred = "litellm-vlm"
         key = _required_id(item.get("key", inferred), f"models[{index}].key")
         if key not in model_catalog:
-            raise ValueError(f"models[{index}].key is not present in configs/models: {key!r}")
+            from realtime_framework.providers.registry import not_installed_hint
+
+            raise ValueError(
+                f"models[{index}].key is not present in configs/models: {key!r}"
+                + not_installed_hint(key)
+            )
         effort = _required_id(
             item.get("reasoning_effort", model_catalog[key]["defaults"]["reasoning_effort"]),
             f"models[{index}].reasoning_effort",
@@ -144,7 +149,12 @@ def _required_cell_list(value, model_catalog: dict[str, dict], *, wall_clock=Fal
         cell_id = _required_id(item.get("id"), f"{field}.id")
         model = _required_id(item.get("model"), f"{field}.model")
         if model not in model_catalog:
-            raise ValueError(f"{field}.model is not present in configs/models: {model!r}")
+            from realtime_framework.providers.registry import not_installed_hint
+
+            raise ValueError(
+                f"{field}.model is not present in configs/models: {model!r}"
+                + not_installed_hint(model)
+            )
         effort = _required_reasoning_effort(
             item.get("reasoning_effort"),
             f"{field}.reasoning_effort",

@@ -181,6 +181,9 @@ uv pip install -e /path/to/your-driver
 
 `PYTHONPATH` is not enough: each Harbor trial runs with `PYTHONPATH` set to this repository.
 
+A preset whose driver package is not installed is left out of the model list, so the other
+models still run; running it reports that its driver is not installed.
+
 ### 3. Write a preset
 
 In `configs/models/<name>.yaml`, set `endpoint.api` to the class:
