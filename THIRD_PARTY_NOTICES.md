@@ -2,7 +2,7 @@
 
 This repository is MIT-licensed (`LICENSE`), except for the files listed below. The full texts of
 the other licences are in `LICENSES/`. Where a task package's `PROVENANCE.md` says otherwise about
-this project's own files, this notice applies: the packages of release 2.0 are kept byte for byte
+this project's own files, this notice applies: the packages of release 1.5 are kept byte for byte
 so that its `suite_hash` stays the same.
 
 ## This project's files under another licence
