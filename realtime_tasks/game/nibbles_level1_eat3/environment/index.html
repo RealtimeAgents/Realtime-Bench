@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNOME Nibbles</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1e1e1e; color: #eee; overflow: hidden;
+               font: 15px/1.2 "DejaVu Sans", Arial, sans-serif; }
+  #bar { height: 30px; display: flex; gap: 22px; align-items: center; padding: 0 12px;
+         background: #222; border-bottom: 1px solid #444; white-space: nowrap; }
+  #bar b { color: #9f9; }
+  #notice { color: #fc6; }
+  #stage { position: relative; margin: 0 auto; width: min(100vw, calc((100vh - 31px) * 16 / 9));
+           aspect-ratio: 16 / 9; }
+  #screen { display: block; width: 100%; height: 100%; image-rendering: auto; cursor: none;
+            background: #000; }
+  .blocked { position: absolute; pointer-events: none; box-sizing: border-box;
+             background: repeating-linear-gradient(45deg, rgba(0,0,0,.72) 0 6px, rgba(60,60,60,.72) 6px 12px);
+             border: 2px solid #c33; color: #f88; font-size: 12px; display: flex;
+             align-items: center; justify-content: center; text-align: center; }
+  #message { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+             font-size: 22px; color: #ccc; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <span id="title">GNOME Nibbles</span>
+  <span>Goal: eat <b id="goal">-</b> apples</span>
+  <span>Eaten: <b id="eaten">0</b></span>
+  <span>Time left: <b id="left">-</b></span>
+  <span id="result"></span>
+  <span id="notice"></span>
+</div>
+<div id="stage">
+  <canvas id="screen" width="1280" height="720" aria-label="GNOME Nibbles game screen"></canvas>
+  <div id="message">Loading GNOME Nibbles...</div>
+</div>
+<script src="game_config.js"></script>
+<script src="bridge_client.js"></script>
+<script src="game_api.js"></script>
+</body>
+</html>

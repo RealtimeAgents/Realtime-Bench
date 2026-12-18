@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+network_mode = "public"
+
+[metadata]
+desktop_game = "nibbles"
+bridge_base_port = 9680
+task_id = "nibbles_level10_eat2"
+game_key = "88_nibbles-level10-eat2"
+tier = "88_01"
+idx = 88
+player_mode = "single"
+source = "gnome-nibbles 1:4.2.2-1 (Debian trixie, snapshot 2026-12-09); https://gitlab.gnome.org/GNOME/gnome-nibbles/-/tree/4.2.2"
+rules = '''
+GNOME Nibbles is a snake game. Your worm is the red one ("Worm 1"); it moves on its own, one cell at a time, and the arrow keys turn it up, down, left or right (it cannot turn back on itself). Eating a bonus makes it longer and scores points. The apple is the regular bonus; other bonuses appear for a while (some make the worm longer or shorter, give a life or reverse the worms). Running into a wall, into itself or into another worm costs a life, and the worm starts again; the hearts under the board are its lives. A level ends when all its regular bonuses are eaten, by any worm. Computer worms, when there are any, eat bonuses too. The game is played with the keyboard only: the mouse and the pause, new game and menu controls are disabled.'''
+description = "Play GNOME Nibbles 4.2.2 through the desktop bridge, level 10, alone, and eat 2 apples with the player's worm within 120 s. Success is measured when `game_state.eaten` reaches 2."
+instruction = "instruction.md"
+evaluation = "tests/evaluation.py"
+entry = "environment/index.html"
+
+[metadata.tide]
+adapter = "desktop_game"
+category = "browser_game"
+keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]
+
+[metadata.tide.browser_game]
+score_field = "game_state.eaten"
+target = 2
+http_port = 9028
+dbg_port = 9328
+
+[metadata.tide.interactables]
+canvas_default_coverage = "not_applicable"

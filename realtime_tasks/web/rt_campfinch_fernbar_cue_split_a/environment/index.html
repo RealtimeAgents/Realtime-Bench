@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campfinch</title>
+  <link rel="stylesheet" href="/assets/{{ scenario }}/style.css">
+</head>
+<body>
+  <div id="shell">
+    <div id="publisher"></div>
+    <header id="masthead">
+      <div class="container masthead-inner">
+        <button id="brand" class="brand" type="button" aria-label="Campfinch home"><span>Camp<span class="brand-accent">finch</span></span><i aria-hidden="true"></i></button>
+        <div id="header-clock"></div>
+        <form id="header-search-form" class="header-search">
+          <span class="icon" style="--icon:url('/assets/{{ scenario }}/assets/icons/search.svg')" aria-hidden="true"></span>
+          <input id="header-search" type="search" aria-label="Search Campfinch" placeholder="What are you looking for?" autocomplete="off">
+        </form>
+        <button type="button" class="link" id="help">Help</button>
+        <div id="header-account"></div>
+        <div id="nav-wrapper">
+          <button id="nav-menu" type="button" class="square plain" aria-label="Navigation Menu" aria-expanded="false"><span class="icon" style="--icon:url('/assets/{{ scenario }}/assets/icons/menu.svg')" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </header>
+    <section id="session-ended" role="status" hidden></section>
+    <section id="announcement" role="status" hidden></section>
+    <main id="app"></main>
+    <div id="page-scrollbar" aria-hidden="true" hidden><div class="scroll-thumb"></div></div>
+  </div>
+  <div id="overlay" hidden></div>
+  <div id="inline-feedback" role="status" hidden></div>
+  <script src="/static/realtime-runtime.js"></script>
+  <script>window.__taskBootstrap={"v0":{{ scenario|tojson }},"v1":{{ episode|tojson }}};</script>
+  <script type="module" src="/assets/{{ scenario }}/app.js"></script>
+</body>
+</html>

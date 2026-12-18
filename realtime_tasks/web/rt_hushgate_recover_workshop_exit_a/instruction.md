@@ -1,0 +1,1 @@
+Away is counting down. If it drops back to Disarmed, check the failure and get Away armed. You can bypass the stuck Workshop Hatch if it's the one that blocked it. Keep the rest protected. I leave through the garden gate at 07:42:00, and Away has to be fully armed by then, not still counting down.

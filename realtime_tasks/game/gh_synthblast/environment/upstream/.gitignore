@@ -1,6 +1,0 @@
-# Modified by Realtime-Bench contributors: ignore local build dependencies.
-.DS_Store
-.idea/
-assets/fonts
-node_modules/
-lib

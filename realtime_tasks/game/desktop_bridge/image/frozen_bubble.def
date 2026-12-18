@@ -1,0 +1,39 @@
+Bootstrap: docker
+From: debian:trixie-20261123-slim
+
+# Frozen Bubble 2.212 from Debian trixie (a dated snapshot, so every package is pinned), under
+# Xvfb, with the desktop bridge and its SDL 1.2 step clock (in its SDL_Delay mode).
+# Built by `tide setup` from the repository root (the desktop_game adapter's image for this game);
+# the %files paths are relative to it. RT_GAME_FROZEN_BUBBLE_IMAGE may name a prebuilt SIF.
+# Set APPTAINER_CACHEDIR and APPTAINER_TMPDIR if home or /tmp is small.
+
+%files
+    realtime_tasks/game/desktop_bridge/bridge.py /opt/desktop-bridge/bridge.py
+    realtime_tasks/game/desktop_bridge/profiles/frozen_bubble /opt/desktop-bridge/profiles/frozen_bubble
+    realtime_tasks/game/desktop_bridge/stepclock/stepclock_sdl12.c /opt/desktop-bridge/stepclock/stepclock_sdl12.c
+
+%post
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    echo 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261209T000000Z trixie main' > /etc/apt/sources.list
+    rm -f /etc/apt/sources.list.d/*
+    apt-get -o Acquire::Check-Valid-Until=false update
+    apt-get install -y --no-install-recommends \
+        frozen-bubble=2.212-13+b1 frozen-bubble-data xvfb x11-utils python3 python3-numpy python3-pil \
+        gcc libc6-dev libsdl1.2-dev ca-certificates
+    gcc -O2 -shared -fPIC -Wall -o /opt/desktop-bridge/stepclock/stepclock_sdl12.so \
+        /opt/desktop-bridge/stepclock/stepclock_sdl12.c -ldl
+    apt-get purge -y gcc libc6-dev libsdl1.2-dev
+    apt-get autoremove -y
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+    dpkg-query -W -f='${Package} ${Version}\n' frozen-bubble frozen-bubble-data libsdl1.2debian libsdl1.2-compat \
+        libsdl2-2.0-0 libsdl-perl perl xvfb python3 python3-numpy python3-pil > /opt/desktop-bridge/packages.txt 2>/dev/null || true
+
+%environment
+    export LANG=C.UTF-8
+
+%labels
+    org.realtime.game frozen-bubble
+    org.realtime.game.version 2.212-13+b1
+    org.realtime.game.licence GPL-2.0-only

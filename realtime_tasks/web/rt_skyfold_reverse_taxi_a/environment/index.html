@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12262a">
+  <title>Skyfold ATC Simulator</title>
+  <link rel="stylesheet" href="/assets/{{ scenario }}/style.css">
+</head>
+<body>
+  <div id="dialogs" hidden>
+    <div id="dialog-backdrop"></div>
+    <section class="dialog framed" id="airport-dialog" role="dialog" aria-modal="true" aria-labelledby="airport-title" hidden>
+      <h1 id="airport-title">Select Airport</h1>
+      <input id="airport-search" aria-label="search airports" placeholder="search airports" autocomplete="off">
+      <div id="airport-list" class="inner-frame" aria-label="Airports"></div>
+    </section>
+    <section class="dialog framed" id="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+      <h1 id="settings-title">Settings</h1>
+      <div id="settings-list" class="inner-frame"></div>
+      <div class="version">Skyfold ATC Simulator v1.0</div>
+    </section>
+    <section class="framed" id="guide-dialog" role="dialog" aria-modal="true" aria-label="Airport Guide" tabindex="0" hidden>
+      <div id="guide-content"></div>
+    </section>
+    <section class="framed reference-dialog" id="command-reference" role="dialog" aria-modal="true" aria-labelledby="command-reference-title" tabindex="0" hidden>
+      <header>
+        <h1 id="command-reference-title">Command Reference</h1>
+        <button type="button" id="close-command-reference">Close</button>
+      </header>
+      <h2>Aircraft commands</h2>
+      <p>In aircraft mode, enter the callsign followed by the command and press Enter. Put multiple commands in the same transmission by separating them with spaces. Press Tab after a callsign to search by command name.</p>
+      <dl>
+        <dt>Altitude</dt>
+        <dd>Enter altitude in hundreds of feet, such as <code>d 60</code> for 6,000 feet. Put <code>ex</code> after the altitude to expedite. Climb Via SID and Descend via STAR use the filed altitude and the published final altitude respectively when no altitude is entered.</dd>
+        <dt>Heading</dt>
+        <dd>Use three digits for an absolute heading. Use <code>t r 15</code> for a 15-degree right turn from the current heading.</dd>
+        <dt>Route format</dt>
+        <dd>Use two dots (<code>..</code>) between legs. Use <code>ENTRY.AIRWAY.EXIT</code> for an airway segment, <code>@FIX</code> for a hold at a fix, and <code>#090</code> for a final heading of 090°.</dd>
+        <dt>Crossing restrictions</dt>
+        <dd>After the fix, use <code>a</code> followed by altitude in hundreds of feet and <code>s</code> followed by indicated airspeed in knots.</dd>
+      </dl>
+      <h2>Scope commands</h2>
+      <p>Click Scope mode or press the backquote key (`) to switch modes. Enter the scope command followed by a callsign or four-digit squawk. You can also enter the command and click the radar target to transmit.</p>
+      <dl>
+        <dt>Move data block</dt>
+        <dd><code>direction/length TARGET</code>. Use keypad directions 1–9 and lengths 0–6. Use <code>/length TARGET</code> to keep the current direction.</dd>
+        <dt>Set or clear scratchpad</dt>
+        <dd><code>TEXT TARGET</code> sets two or three letters or digits. Use <code>. TARGET</code> to clear the scratchpad.</dd>
+        <dt>Set or remove a halo</dt>
+        <dd><code>QP_J [radius] TARGET</code>. F7 enters <code>QP_J</code>. Radius defaults to 3 NM and can be 1–60 NM. Use the same radius again to remove the halo.</dd>
+      </dl>
+      <h2>Aircraft syntax</h2>
+      <table class="command-table">
+        <thead><tr><th scope="col">Command</th><th scope="col">Aliases</th><th scope="col">Arguments</th></tr></thead>
+        <tbody id="aircraft-syntax"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div id="paused-layer" hidden>
+    <button type="button" id="resume" aria-label="Resume simulation"><span class="play-disc" aria-hidden="true"></span></button>
+  </div>
+
+  <div id="workplace">
+    <div id="footer-menus">
+      <div class="popup" id="display-menu" hidden>
+        <button type="button" id="fixes-toggle" data-layer="fixes" aria-pressed="false">Fixes &amp; Runways</button>
+        <button type="button" id="star-toggle" data-layer="star" aria-pressed="false">STAR display</button>
+        <button type="button" id="sid-toggle" data-layer="sid" aria-pressed="false">SID display</button>
+      </div>
+      <div class="popup" id="gear-menu" hidden>
+        <button type="button" id="open-settings">Settings</button>
+      </div>
+      <div class="popup" id="help-menu" hidden>
+        <button type="button" id="open-guide">Airport Guide</button>
+        <button type="button" id="open-tutorial">Tutorial</button>
+        <button type="button" id="open-command-reference">Command Reference</button>
+      </div>
+    </div>
+
+    <main id="scope" aria-label="Radar scope">
+      <canvas id="map" aria-hidden="true"></canvas>
+      <canvas id="tracks" aria-hidden="true"></canvas>
+      <dl id="information">
+        <dt>TIME</dt><dd id="clock-value"></dd>
+        <dt>WIND</dt><dd id="wind-value"></dd>
+        <dt>ALTIM</dt><dd id="altim-value"></dd>
+        <dt>ELEV</dt><dd id="elevation-value"></dd>
+      </dl>
+      <div id="aircraft-targets" aria-label="Aircraft radar targets"></div>
+      <section id="tutorial" aria-label="Tutorial" hidden>
+        <button type="button" id="previous-tutorial" aria-label="Previous tutorial step"></button>
+        <div class="framed" id="tutorial-panel">
+          <h2 id="tutorial-title"></h2>
+          <p id="tutorial-text"></p>
+        </div>
+        <button type="button" id="next-tutorial" aria-label="Next tutorial step"></button>
+      </section>
+      <div id="message-area">
+        <div id="radio-log" aria-label="Pilot transmissions"></div>
+        <div id="command-feedback" role="status" hidden></div>
+      </div>
+      <div id="strip-area">
+        <button type="button" id="strip-tab" aria-label="Open flight strip bay" aria-expanded="false">|&lt;</button>
+        <aside id="strips" aria-label="Flight strip bay" hidden>
+          <section class="strip-group">
+            <h2>Arrivals / Overflights</h2>
+            <div class="strip-scroll" id="arrival-strips"><div class="strip-stack"></div></div>
+          </section>
+          <section class="strip-group">
+            <h2>Departures</h2>
+            <div class="strip-scroll" id="departure-strips"><div class="strip-stack"></div></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer id="footer">
+      <form id="command-form" autocomplete="off">
+        <button type="submit" hidden>Transmit</button>
+        <input id="command-bar" aria-label="Aircraft command" placeholder="enter aircraft command" spellcheck="false" maxlength="320" autocomplete="off">
+        <div id="autocomplete" hidden>
+          <div id="search-panel">
+            <div class="search-legend">Legend: <span>alias</span> | <u>argument</u> | <i>optional</i></div>
+            <div id="search-results"></div>
+            <div class="search-esc">[esc] to cancel</div>
+          </div>
+          <input id="command-search" type="text" placeholder="search commands" aria-label="search commands" autocomplete="off" spellcheck="false">
+        </div>
+      </form>
+      <button type="button" id="command-mode" title="Switch command mode (backquote)" aria-pressed="false">Scope mode</button>
+      <span id="warp-rate" aria-label="Scope clock rate"></span>
+      <nav id="footer-controls" aria-label="Scope controls">
+        <button type="button" id="warp-button" title="Time warp" aria-label="Time warp"><span class="warp-icon" aria-hidden="true">»</span></button>
+        <button type="button" id="pause-button" title="Pause" aria-label="Pause"><span class="pause-icon" aria-hidden="true"></span></button>
+        <button type="button" id="airport-button" title="Select Airport" aria-label="Select Airport"><span aria-hidden="true">⇄</span></button>
+        <button type="button" id="display-button" title="Scope display" aria-label="Scope display" aria-expanded="false"><canvas width="30" height="30" aria-hidden="true"></canvas></button>
+        <button type="button" id="gear-button" title="Settings menu" aria-label="Settings menu" aria-expanded="false"><span class="gear-icon" aria-hidden="true">⚙</span></button>
+        <button type="button" id="help-button" title="Help" aria-label="Help" aria-expanded="false"><span class="help-icon" aria-hidden="true">?</span></button>
+      </nav>
+      <div id="score" aria-label="Score">-</div>
+    </footer>
+  </div>
+
+  <div id="session-ended" role="status" hidden><strong>Session over</strong><span id="end-detail"></span></div>
+
+  <script src="/static/realtime-runtime.js"></script>
+  <script>window.__taskBootstrap={"v0":{{ scenario|tojson }},"v1":{{ episode|tojson }}};</script>
+  <script src="/assets/{{ scenario }}/radar.js"></script>
+  <script src="/assets/{{ scenario }}/app.js"></script>
+</body>
+</html>

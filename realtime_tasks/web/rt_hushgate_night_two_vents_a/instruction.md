@@ -1,0 +1,1 @@
+Night is counting down. I'm opening one window in the nursery and one in the loft. Once each window shows Open, give it an automatic bypass for Night. It needs to be in effect before the exit countdown ends or the window will block arming. Keep the closed windows protected and keep the other modes as they are.

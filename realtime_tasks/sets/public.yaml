@@ -1,34 +1,33 @@
 suite_id: public
-version: "1.0"
-suite_hash: 90080f44e5f78735d1dabca7961c5aeea7c6f2297be6a7961d2c30786ea7fc54
-expected_total: 20
+version: "1.5"
+suite_hash: 6ae4d9c41c5f94b979c561c521fc05179e037c383b5d91fcd9bd06a03cf4b335
+expected_total: 15
 expected_counts:
-  game: 8
-  web: 12
+  work: 5
+  life: 5
+  play: 5
 categories:
-- public_category: game
-  execution_kind: game
-  task_ids:
-  - gh_timed_chess
-  - gomoku
-  - gh_javascript_pong
-  - gh_synthblast
-  - gh_norman_necromancer
-  - gh_xx142_b2exe
-  - gh_evolve
-  - gh_highway_404
-- public_category: web
+- public_category: work
   execution_kind: web
   task_ids:
-  - rt_accessible_trip_dispatch
-  - rt_floorplan_party_handoff
-  - rt_waitlist_fit
-  - rt_pickup_driver_handoff
-  - rt_document_revision_routing
-  - rt_return_receipt_exchange
-  - rt_identity_recovery_handoff
-  - rt_bundle_catalog_rebind
-  - rt_cruise_batch_closeout
-  - rt_shipment_regroup_handoff
-  - rt_dispatch_address_hold
-  - rt_room_move_maintenance
+  - rt_cuewright_street_wash_at_the_door_a
+  - rt_labelcrest_pickup_shift_rebook_a
+  - rt_nightbell_origin_backup_help_a
+  - rt_skyfold_reverse_taxi_a
+  - rt_rushvale_blind_playthrough_spoiler_a
+- public_category: life
+  execution_kind: web
+  task_ids:
+  - rt_campfinch_fernbar_cue_split_a
+  - rt_wrenfield_two_camp_openings_a
+  - rt_hushgate_night_two_vents_a
+  - rt_hushgate_recover_workshop_exit_a
+  - rt_tickmoor_offer_break_a
+- public_category: play
+  execution_kind: game
+  task_ids:
+  - frozen_bubble_level50
+  - pingus_jungle1
+  - nibbles_level1_eat3
+  - nibbles_level10_eat2
+  - quadrapassel_difficulty5_clear3

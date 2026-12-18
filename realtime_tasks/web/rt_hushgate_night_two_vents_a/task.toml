@@ -1,0 +1,29 @@
+schema_version = "1.4"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+network_mode = "public"
+
+[metadata]
+task_id = "rt_hushgate_night_two_vents_a"
+scenario = "rt_hushgate_night_two_vents_a"
+description = "Two separate rooms each have a contact change during the same Night countdown. At completion, only the two actually opened windows are excluded."
+instruction = "instruction.md"
+evaluation = "tests/evaluation.py"
+entry = "environment/index.html"
+backend = "product"
+engine = "environment/task_engine.py"
+source_environment = "hushgate"
+source_scenario = "night_two_vents_a"
+
+# What Tide reads (Realtime-Bench 1.5): the adapter that runs the task, realtime_tasks/web/adapter.py
+# for a page, realtime_tasks/desktop/adapter.py for a desktop client.
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"

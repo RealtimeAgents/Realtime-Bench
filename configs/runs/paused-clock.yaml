@@ -1,6 +1,8 @@
+# The pause clock: the token clock with tokens_per_frame unlimited, a comparison setting.
 suite: public
-models:
-- claude-opus-5
+agents:
+  - card: configs/agents/claude-opus-5.yaml
+    command: realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}
 runtime:
   seed: 42
   mode: default

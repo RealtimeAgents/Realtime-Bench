@@ -1,35 +1,40 @@
 # Public tasks
 
 [public.yaml](../realtime_tasks/sets/public.yaml) defines the suite's membership and order;
-`uv run rtbench run` selects it by default. The 30 private tasks are run by us; see
-[submit](submit.md#run-the-private-tasks).
+`uv run tide run` selects it by default.
 
-## Web
+Realtime-Bench 1.5 has 15 tasks in three categories, five each. Work and Life tasks are web apps
+(`realtime_tasks/web/`, the `realtime` adapter), each modelled on a real product under a fictional
+name. Play tasks are adopted open-source desktop games, under their real names, played in the
+browser through the desktop bridge (`realtime_tasks/game/`, the `desktop_game` adapter,
+[its README](../realtime_tasks/game/desktop_bridge/README.md)).
 
-| Task | Objective |
-| --- | --- |
-| `rt_accessible_trip_dispatch` | Dispatch accessible rides and reconcile a no-show with its separate return trip. |
-| `rt_floorplan_party_handoff` | Seat arriving parties while managing joined tables, live updates, and future reservations. |
-| `rt_waitlist_fit` | Fit a waitlisted appointment around new bookings and changing client availability. |
-| `rt_pickup_driver_handoff` | Update the structured pickup point when a replacement driver reports a different entrance. |
-| `rt_document_revision_routing` | Withdraw an obsolete agreement, reconcile updates, and route fresh signatures in order. |
-| `rt_return_receipt_exchange` | Reconcile received and rejected return items, inventory location, and paid exchange release. |
-| `rt_identity_recovery_handoff` | Complete account recovery, activate the replacement device, and retire the correct old devices. |
-| `rt_bundle_catalog_rebind` | Repair bundle variants after component changes, update prices, and publish valid inventory. |
-| `rt_cruise_batch_closeout` | Close cancelled cruise sales and settle booking groups according to their separate consent. |
-| `rt_shipment_regroup_handoff` | Correct shipment grouping and a late add-on before the carrier handoff. |
-| `rt_dispatch_address_hold` | Hold fulfillment, apply confirmed address corrections, and resend the warehouse request in time. |
-| `rt_room_move_maintenance` | Relocate guests and block damaged-room inventory as maintenance dates change. |
-
-## Game
+## Work
 
 | Task | Objective |
 | --- | --- |
-| `gh_timed_chess` | Capture four Black pieces before the two-minute White clock expires. |
-| `gomoku` | Connect five stones against the AI with ten seconds per move. |
-| `gh_javascript_pong` | Return the ball six times before the computer scores three points. |
-| `gh_synthblast` | Activate every objective pad in two arenas and reach Level 3 within 180 seconds. |
-| `gh_norman_necromancer` | Aim spells and time resurrections to bring the soul counter to 200. |
-| `gh_xx142_b2exe` | Coordinate a 13-second route with a replay ghost to open the timed door and escape. |
-| `gh_evolve` | Allocate RNA and DNA to acquire four different evolution upgrades. |
-| `gh_highway_404` | Collect a teapot and survive 30 seconds on a collapsing highway. |
+| `rt_cuewright_street_wash_at_the_door_a` | Fire the street-sound cue the moment the shop door opens, with the room tone kept underneath. |
+| `rt_labelcrest_pickup_shift_rebook_a` | Rebook today's carrier pickup for the full window the seller confirms, before the original cutoff. |
+| `rt_nightbell_origin_backup_help_a` | Page the backup on-call when the origin specialist declines, while the outage is live. |
+| `rt_skyfold_reverse_taxi_a` | Switch the airport to the opposite runway when the tailwind gets too strong, keeping traffic separated. |
+| `rt_rushvale_blind_playthrough_spoiler_a` | Take a shortcut spoiler down from live stream chat before the streamer looks again. |
+
+## Life
+
+| Task | Objective |
+| --- | --- |
+| `rt_campfinch_fernbar_cue_split_a` | Take over both nights of a friend's split campsite stay as each is cancelled. |
+| `rt_wrenfield_two_camp_openings_a` | Enroll a child in two full-day camp weeks as each opens, and pay before it fills. |
+| `rt_hushgate_night_two_vents_a` | Bypass two windows opened for air before the Night alarm's exit countdown ends. |
+| `rt_hushgate_recover_workshop_exit_a` | Recover a failed Away arming by bypassing the stuck sensor, before leaving the house. |
+| `rt_tickmoor_offer_break_a` | Buy 100 shares at or under a limit once the stock breaks out, leaving no buy order working. |
+
+## Play
+
+| Task | Objective |
+| --- | --- |
+| `frozen_bubble_level50` | Frozen Bubble 2.212, level 50: clear the board within 3 minutes. |
+| `pingus_jungle1` | Pingus 0.7.6, "The jungle / have fun part one": save at least 30 of 50 pingus within 1:40. |
+| `nibbles_level1_eat3` | GNOME Nibbles 4.2.2, level 1, alone: eat 3 apples within 2 minutes. |
+| `nibbles_level10_eat2` | GNOME Nibbles 4.2.2, level 10 (a maze), alone: eat 2 apples within 2 minutes. |
+| `quadrapassel_difficulty5_clear3` | Quadrapassel 51.1 at difficulty 5, partly filled board: clear 3 rows within 2 minutes. |

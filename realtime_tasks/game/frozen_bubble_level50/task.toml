@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+network_mode = "public"
+
+[metadata]
+desktop_game = "frozen_bubble"
+bridge_base_port = 9710
+task_id = "frozen_bubble_level50"
+game_key = "77_frozen-bubble-level50"
+tier = "77_01"
+idx = 77
+player_mode = "single"
+source = "frozen-bubble 2.212-13+b1 (Debian trixie, snapshot 2026-12-09); https://metacpan.org/release/KTHAKORE/Games-FrozenBubble-2.212"
+rules = '''
+Frozen Bubble is a bubble shooter. Bubbles of several colours hang from the ceiling of the board. The launcher at the bottom shoots the bubble that sits on it; Left and Right turn the launcher (as long as they are held), Up shoots, and Down turns it back towards straight up. The next bubble is shown at the bottom left. A shot bubble flies in a straight line, bounces off the side walls and sticks where it touches the ceiling or another bubble. When it joins a group of 3 or more bubbles of its colour, the group bursts, and any bubbles no longer hanging from the ceiling fall. Every 9 shots the ceiling comes down by one row. If you wait too long, the launcher shoots by itself. The level is won when the board is empty and lost when the bubbles reach the bottom line. The game is played with the keyboard only: the mouse, pause and quit keys are disabled.'''
+description = "Play Frozen Bubble 2.212 through the desktop bridge, solo level 50, and clear the board within 180 s. Success is measured when `game_state.won` reaches 1 (Frozen Bubble's own win panel)."
+instruction = "instruction.md"
+evaluation = "tests/evaluation.py"
+entry = "environment/index.html"
+
+[metadata.tide]
+adapter = "desktop_game"
+category = "browser_game"
+keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"]
+
+[metadata.tide.browser_game]
+score_field = "game_state.won"
+target = 1
+http_port = 9017
+dbg_port = 9317
+
+[metadata.tide.interactables]
+canvas_default_coverage = "not_applicable"

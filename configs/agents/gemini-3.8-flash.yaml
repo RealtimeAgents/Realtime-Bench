@@ -1,0 +1,109 @@
+name: realtime-agent
+version: 0.1.0
+models:
+- model: google/gemini-3.8-flash
+  revision: null
+  reasoning_effort: low
+  role: main
+observation: screenshot
+reports_output_tokens: true
+tools: []
+settings:
+  catalog_key: gemini-3.8-flash
+  model_origin: preset
+  model_config:
+    adapter_type: openrouter
+    model_name: google/gemini-3.8-flash
+    api_base_url: null
+    api_key_env: OPENROUTER_API_KEY
+    model_revision: null
+    chat_stream: true
+    chat_include_usage: false
+    context_window_tokens: null
+    context_counter: estimate
+    context_image_tokens: 4096
+    context_reserve_tokens: 4096
+    native_output_limit: 65536
+    native_output_limit_source: endpoint
+    temperature_policy: provider_default
+    temperature: null
+    reasoning_effort: low
+    provider_options:
+      cache_breakpoint: true
+    upstream_provider: google-ai-studio
+    context:
+      screenshots_kept: 20
+      screenshot_fold_block: 10
+      turns_kept: 50
+      turn_archive_block: 10
+      execution_feedback: separate_message
+      observation: screenshot
+      reasoning_replay: false
+      archive_over_window: true
+      tool_call_history: native_tools
+      decision_history: turns
+  context_deviations: []
+  context_policy:
+    version: 6
+    api: openrouter
+    screenshots_kept: 20
+    screenshot_fold_block: 10
+    turns_kept: 50
+    turn_archive_block: 10
+    execution_feedback: separate_message
+    ledger_role: input
+    texts:
+      folded_visual: '[Earlier screenshot was folded from active visual context.]'
+      ledger_header: 'ARCHIVED EXECUTED ACTIONS (older than the verbatim detailed-history
+        window):'
+      ledger_omission: '[{count} earlier archived actions were omitted to fit the
+        context window.]'
+      jev_ledger_header: 'ARCHIVED EXECUTED ACTIONS (JEV lossless consecutive runs;
+        repeat_count and occurrences preserve every action; start/step/count expands
+        exact indices):'
+      jev_ledger_header_omitted: 'ARCHIVED EXECUTED ACTIONS (JEV lossless consecutive
+        runs; repeat_count and occurrences preserve every listed action; start/step/count
+        expands exact indices):'
+      jev_history_prefix: 'Recent action and feedback history: '
+      jev_current_prefix: 'Current observation: '
+      luna_action_label: 'Chosen action: '
+      luna_observation_label: 'Observation: '
+      gemini_tool_history_header: 'Historical GUI tool exchanges, already acknowledged
+        (current actions must use native functions):'
+      gemini_queued_tool_response:
+        status: queued_not_executed
+        instruction: End this turn silently. Await the next observation for the actual
+          execution result.
+    reasoning_replay: false
+    archive_over_window: true
+    decision_history: null
+    tool_call_history: null
+    prompts:
+      realtime: standard_vlm
+      browser_game: standard_vlm
+    observation: screenshot
+  frame_encoding:
+    max_dimension: 1280
+    jpeg_quality: 85
+    image_detail: auto
+  environment:
+    ANTHROPIC_BASE_URL: https://api.anthropic.com
+  history_som_policy: retained
+  history_som_transport: provider_retained_v1
+  history_window_policy: independent_visual_20_10_text_50_10_plus_ledger_v4
+  history_transport_compaction_policy: openai_in_place_else_native_tool_aware_block_replay_v2
+  stateless_execution_feedback_policy: chronological_turn_feedback_v1
+  archived_history_policy: actual_action_jsonl_v1
+  transport_retry_policy: harness_shared_3_retries_1_3_8s_jitter25_retry_after_30s_v2
+  gui_action_protocol: single_unambiguous_gui_action_transport_envelopes_quoted_shorthand_v7
+  request_context_policy: pending_multimodal_request_block_archive_with_ledger_v1
+  interactables_schema: inspect_interactables.v1
+  interactables_representation: observation_bound_hybrid_som_coordinate_with_region_center_v2
+  server_context: none
+  provider_transport: litellm_raw_provider_usage_v1
+  provider_sdk_versions:
+    litellm: 1.106.1
+    openai: 2.54.0
+  provider_output_limit:
+    parameter: max_tokens
+    uncapped_value: 65536

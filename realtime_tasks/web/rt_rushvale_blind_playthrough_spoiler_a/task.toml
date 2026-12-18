@@ -1,0 +1,29 @@
+schema_version = "1.4"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+network_mode = "public"
+
+[metadata]
+task_id = "rt_rushvale_blind_playthrough_spoiler_a"
+scenario = "rt_rushvale_blind_playthrough_spoiler_a"
+description = "The broadcaster has put chat aside for a blind kart run. A moderator removes a held shortcut spoiler before anyone sees it in chat."
+instruction = "instruction.md"
+evaluation = "tests/evaluation.py"
+entry = "environment/index.html"
+backend = "product"
+engine = "environment/task_engine.py"
+source_environment = "rushvale"
+source_scenario = "blind_playthrough_spoiler_a"
+
+# What Tide reads (Realtime-Bench 1.5): the adapter that runs the task, realtime_tasks/web/adapter.py
+# for a page, realtime_tasks/desktop/adapter.py for a desktop client.
+[metadata.tide]
+adapter = "realtime"
+category = "realtime"

@@ -1,0 +1,46 @@
+schema_version = "1.4"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+network_mode = "public"
+
+[metadata]
+desktop_game = "pingus"
+bridge_base_port = 9600
+task_id = "pingus_jungle1"
+game_key = "80_pingus-jungle1"
+tier = "80_01"
+idx = 80
+player_mode = "single"
+source = "pingus 0.7.6-6+b1, pingus-data 0.7.6-6 (Debian trixie); https://github.com/Pingus/pingus/tree/v0.7.6"
+rules = '''
+Pingus is a Lemmings-like puzzle game. Pingus drop from the entrance one after another and walk on their own; they turn at walls and die if they fall too far, walk off the level or are blown up. A pingu that reaches the exit is saved. To change what one does, choose an action in the panel on the left (click its button, press its number key 1 to 0, or Tab for the next one) and then click the pingu; each action has the limited count shown on its button. A blocker stands still and turns the others back, and does not go to the exit itself. A basher digs sideways and a digger digs straight down; neither can dig through metal. A bomber blows up after a few seconds. The arrow keys scroll the view; the small map at the bottom left shows the whole level. The counter at the top shows how many pingus were released, are out and are saved. The level ends when every pingu is saved or dead, or when its time runs out; the bar above the game shows the time left (the countdown in the game's top right corner is wrong in this version of Pingus). The pause, fast-forward and armageddon buttons at the bottom right are disabled, and so are their keys.'''
+description = "Play the Pingus 0.7.6 level \"The jungle / have fun part one\" through the desktop bridge and save at least 30 of its 50 pingus before its 100 s run out. Success is measured when `game_state.saved` reaches 30."
+instruction = "instruction.md"
+evaluation = "tests/evaluation.py"
+entry = "environment/index.html"
+
+[metadata.tide]
+adapter = "desktop_game"
+category = "browser_game"
+keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Tab", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+
+[metadata.tide.browser_game]
+score_field = "game_state.saved"
+target = 30
+http_port = 9020
+dbg_port = 9320
+
+[metadata.tide.interactables]
+canvas_default_coverage = "not_applicable"
+
+[[metadata.tide.interactables.canvases]]
+selector = "#screen"
+label = "Pingus game screen"
+actions = ["click"]

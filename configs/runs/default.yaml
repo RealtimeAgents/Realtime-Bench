@@ -1,11 +1,13 @@
-# Default evaluation plan; see docs/evaluation.md.
-# Select models from configs/models/ and tasks through the suite manifest.
+# Default evaluation plan: the public suite on the wall clock, the leaderboard's settings.
+# Each agent is its card and the command that starts it for each episode; make a card with
+# `realtime-agent card --model MODEL --output configs/agents/MODEL.yaml` (README.md).
 # See paused-clock.yaml and token-clock.yaml for comparison protocols.
 
 suite: public
 
-models:
-  - my-model
+agents:
+  - card: configs/agents/my-model.yaml
+    command: realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}
 
 runtime:
   seed: 42

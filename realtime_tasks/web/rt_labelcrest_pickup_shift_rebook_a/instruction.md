@@ -1,0 +1,1 @@
+Both Anchor Parcel boxes at Oak Street Studio are ready. Please rebook today’s pickup for the full window I confirm in the parcel notes, so the driver has as much time as possible while I’m there. Please cancel the old booking and get the new one confirmed before the cutoff on today’s original confirmation. Keep any pickups for other dates as booked.

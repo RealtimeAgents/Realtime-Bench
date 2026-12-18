@@ -1,0 +1,1 @@
+Pingus is already running the level "The jungle / have fun part one". 50 pingus will drop from the entrance; save at least 30 of them by getting them to the exit before the level's 1:40 runs out. You have 1 basher, 4 blockers, 2 bombers and 1 digger.
