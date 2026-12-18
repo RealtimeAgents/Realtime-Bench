@@ -1,6 +1,6 @@
 # Submit results
 
-Realtime-Bench 2.0 has [15 public tasks](public_tasks.md) (5 Work, 5 Life, 5 Play). Their results
+Realtime-Bench 1.5 has [15 public tasks](public_tasks.md) (5 Work, 5 Life, 5 Play). Their results
 go on the [leaderboard](https://realtimeagents.org). How you take them depends on what you are
 testing:
 
@@ -29,7 +29,7 @@ default settings:
 ```bash
 CARD=configs/agents/my-model.yaml
 AGENT="realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}"
-uv run tide run --suite public@2.0 --agent-card $CARD --agent-command "$AGENT" --job-name my-model
+uv run tide run --suite public@1.5 --agent-card $CARD --agent-command "$AGENT" --job-name my-model
 ```
 
 Submit the run as it is. A trial that ends in `error` counts as a failure. A trial that never

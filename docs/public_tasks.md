@@ -3,7 +3,7 @@
 [public.yaml](../realtime_tasks/sets/public.yaml) defines the suite's membership and order;
 `uv run tide run` selects it by default.
 
-Realtime-Bench 2.0 has 15 tasks in three categories, five each. Work and Life tasks are web apps
+Realtime-Bench 1.5 has 15 tasks in three categories, five each. Work and Life tasks are web apps
 (`realtime_tasks/web/`, the `realtime` adapter), each modelled on a real product under a fictional
 name. Play tasks are adopted open-source desktop games, under their real names, played in the
 browser through the desktop bridge (`realtime_tasks/game/`, the `desktop_game` adapter,
