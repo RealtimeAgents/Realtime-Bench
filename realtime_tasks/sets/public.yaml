@@ -1,5 +1,5 @@
 suite_id: public
-version: "2.0"
+version: "1.5"
 suite_hash: 6ae4d9c41c5f94b979c561c521fc05179e037c383b5d91fcd9bd06a03cf4b335
 expected_total: 15
 expected_counts:
