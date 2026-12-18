@@ -16,7 +16,7 @@ comparable. Pick the first case that fits:
 | Supported by [LiteLLM](https://docs.litellm.ai/docs/providers) | [Write a preset](#write-a-preset) with `api: litellm` |
 | Behind your own OpenAI-compatible endpoint | [Write a preset](#write-a-preset) with `api: chat_completions` |
 | Uses a new API protocol, such as a realtime session API | [Add a model API](custom_drivers.md#add-a-model-api) |
-| Uses a new API protocol, and you keep the driver in your own package | [Use an external driver](custom_drivers.md#use-an-external-driver) (results are not official) |
+| Uses a new API protocol, and you keep the driver in your own package | [Use an external driver](custom_drivers.md#use-an-external-driver), and publish its source to [submit](submit.md#external-drivers) |
 
 The harness sends screenshots, so the model needs image input. Keys stay in `.env`, never in a
 preset.

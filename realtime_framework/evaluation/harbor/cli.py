@@ -387,15 +387,22 @@ def _register_commands(app):
         jobs: list[Path] = typer.Argument(..., help="The three job directories, one per run."),
         url: str = typer.Option(None, "--url", help="Submission server (default: RTBENCH_SUBMIT_URL)."),
         keep_archive: bool = typer.Option(False, "--keep-archive", help="Keep the uploaded archive."),
+        driver_source: str = typer.Option(
+            None, "--driver-source",
+            help="An external driver's source: repository URL pinned to a commit (URL@COMMIT).",
+        ),
     ):
         from realtime_framework.evaluation.submission import SubmissionError, main as submit
 
         try:
-            result = submit(jobs, url=url, keep_archive=keep_archive)
+            result = submit(jobs, url=url, keep_archive=keep_archive, driver_source=driver_source)
         except SubmissionError as exc:
             typer.echo(f"Not submitted: {exc}", err=True)
             raise typer.Exit(1) from exc
-        typer.echo(f"Submitted {result['id']}. Email realtime-agents@utlists.utexas.edu with this ID.")
+        typer.echo(
+            f"Submitted {result['id']}. Open a pull request with your preset and put this ID in its "
+            "description (docs/submit.md)."
+        )
 
     return app.registered_commands[registered:], hub_upload
 
