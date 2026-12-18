@@ -31,7 +31,7 @@ There are two ways, depending on what you are testing:
 Requires Linux, [uv](https://docs.astral.sh/uv/), and Apptainer with fakeroot.
 
 ```bash
-git clone https://github.com/RealtimeAgents/Realtime-Bench-1.5.git realtime-bench
+git clone https://github.com/RealtimeAgents/Realtime-Bench.git realtime-bench
 cd realtime-bench
 uv sync --extra agent  # Tide, and realtime-agent for the run plans in configs/
 uv run tide setup      # build the sandbox, the web tasks' server image and the games' images; takes a while
