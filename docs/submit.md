@@ -51,12 +51,27 @@ leaderboard yet, so `tide upload` refuses the run; until it does, email us (belo
    uv run tide upload temp/harbor-jobs/my-model
    ```
 
-3. **Reply with the submission ID** the command prints, plus the model's `provider/model-id` or
-   [preset](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md#write-a-preset)
-   YAML, its deployment revision and reasoning effort, and the name and organization to show on
-   the leaderboard.
+3. **Open a pull request** to [realtime-agent](https://github.com/RealtimeAgents/realtime-agent)
+   that adds the [preset](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md#write-a-preset)
+   the run used, `configs/models/<name>.yaml`, and a
+   [new model API](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/custom_drivers.md#add-a-model-api)
+   if the model needs one. In its description give the submission ID the command printed, the
+   model's deployment revision and reasoning effort, and the name and organization to show on the
+   leaderboard. Keep keys out of it.
 
-We review the run and add the model to the leaderboard.
+We review the run and the pull request, merge it and add the model to the leaderboard.
+
+#### External drivers
+
+A run of an [external driver](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/custom_drivers.md#use-an-external-driver)
+(a driver kept in your own package) is accepted with the driver's source. Publish the package that
+holds the driver, and give its repository URL pinned to the commit the run used, for example
+`https://github.com/your-org/your-driver@1a2b3c4`.
+
+The driver stays in its own package: the pull request adds only the preset that names it
+(`endpoint.api: your_package.module:YourDriver`), with that URL in its description. We check out
+that commit, compare it with the digest of the driver's files that the run's agent card recorded,
+review the driver and add the result.
 
 ## Contact
 
