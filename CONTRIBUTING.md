@@ -1,9 +1,8 @@
 # Contributing to Realtime-Bench
 
 Thanks for your interest in contributing. This guide walks you through creating, testing, and
-submitting a task. This repository holds the tasks; the harness is [Tide](https://github.com/RealtimeAgents/tide)
-and the model agent [realtime-agent](https://github.com/RealtimeAgents/realtime-agent) (see
-[other contributions](#other-contributions)).
+submitting a task. This repository holds the tasks. The harness that runs them comes in the
+[package](README.md#quickstart).
 
 **How to contribute a task:**
 
@@ -65,26 +64,20 @@ what changes during the episode, what makes it hard, and how success is judged.
 
 ## Development environment setup
 
-Requires Linux, [uv](https://docs.astral.sh/uv/) and Apptainer with fakeroot.
+1. Install the [package](README.md#quickstart). Its folder has the tasks in `realtime_tasks/`, as this
+   repository does, and the harness to run them. Work on your task there: the commands below run in that folder.
+2. Fork [Realtime-Bench](https://github.com/RealtimeAgents/Realtime-Bench) and clone your fork. You
+   copy the finished task into it for the pull request.
+3. Check that the suites load: `uv run tide suites`.
 
-1. Fork [Realtime-Bench](https://github.com/RealtimeAgents/Realtime-Bench) and clone your fork:
-
-   ```bash
-   git clone https://github.com/<YOUR_GITHUB_USERNAME>/Realtime-Bench.git
-   cd Realtime-Bench
-   uv sync --extra agent
-   uv run tide setup      # build the sandbox and the web tasks' server images
-   cp .env.example .env   # add a provider key for test runs
-   ```
-
-2. Check that the suites load: `uv run tide suites`.
+After you add or change a Web task, run `uv run tide setup` again: it rebuilds the web tasks' image,
+which holds the tasks.
 
 ## Create your task
 
-### 1. Create a branch and a task directory
+### 1. Create a task directory
 
 ```bash
-git checkout -b <task-id>
 cp -r realtime_tasks/web/<similar-task> realtime_tasks/web/<task-id>   # or realtime_tasks/game/
 ```
 
@@ -106,8 +99,8 @@ realtime_tasks/<web|game>/<task-id>/
 Keep the copied `[agent]`, `[verifier]` and `[environment]` sections. In `[metadata]`, set
 `task_id` to the directory name and write a one-paragraph `description` for reviewers.
 
-`[metadata.tide]` is what Tide reads of the task (`uv run python -m tide.tasks.task_format` prints
-its schema):
+`[metadata.tide]` is what the harness reads of the task (`uv run python -m tide.tasks.task_format`
+prints its schema):
 
 - `adapter`: `realtime` for a Web task (`realtime_tasks/web/adapter.py`), `game` for a game
   (`realtime_tasks/game/adapter.py`);
@@ -120,7 +113,7 @@ its schema):
 - `[metadata.tide.interactables]`: rules naming the page's controls and canvas targets, where the
   generic scan does not find them.
 
-The adapter and Tide report any missing or invalid field when the suite loads.
+The adapter and the harness report any missing or invalid field when the suite loads.
 
 ### 3. instruction.md
 
@@ -151,29 +144,27 @@ Add it to `realtime_tasks/sets/public.yaml`, updating the counts, and to [docs/p
 
 2. **Try another seed** (`uv run python -m realtime_tasks.preview --seed 123`) and check that
    the content changes.
-3. **Run the [waiting agent](examples/waiting_agent)**, which costs nothing: the task should
+3. **Run the example agent**, which only looks at the screen and costs nothing: the task should
    end unsolved without a setup or verifier error.
 
    ```bash
-   uv run tide run --agent-card examples/waiting_agent/card.yaml \
-     --agent-command "python examples/waiting_agent/agent.py --env {address} --token {token}" \
-     -i <task-id>
+   uv run tide run -i <task-id> --agent-card examples/streaming_agent.yaml \
+     --agent-command "python $PWD/examples/streaming_agent.py --env {address} --token {token}" \
+     --ak interaction_mode=streaming
    ```
 
-4. **Run a strong model** and read its trajectory in the viewer
-   ([running evaluations](https://github.com/RealtimeAgents/tide/blob/c7e12cd/docs/evaluation.md)):
+4. **Run a strong model**, for example in Claude Code, and read its trajectory in the viewer:
 
    ```bash
-   uv run realtime-agent card --model "provider/model-id" --output configs/agents/strong.yaml
-   uv run tide run --agent-card configs/agents/strong.yaml \
-     --agent-command "realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}" \
-     -i <task-id>
-   uv run tide view ./temp/harbor-jobs --port 18081
+   uv run tide run -i <task-id> -n 1 --agent-card examples/claude_code.yaml \
+     --agent-command "sh $PWD/examples/claude_code.sh {address} {token} MODEL"
+   uv run tide view temp/harbor-jobs --port 18081
    ```
 
 ## Submit your task
 
-Push to your fork and open a pull request. In the description:
+Copy the task's folder and your changes to `public.yaml` and `docs/public_tasks.md` into a branch of
+your fork, push it and open a pull request. In the description:
 
 1. Fill out the checklist in the [pull request template](.github/pull_request_template.md).
 2. Summarize earlier feedback from the proposal issue.
@@ -189,10 +180,8 @@ Push to your fork and open a pull request. In the description:
 
 ## Other contributions
 
-- **Model APIs and presets** belong to [realtime-agent](https://github.com/RealtimeAgents/realtime-agent)
-  ([custom drivers](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/custom_drivers.md)).
-- **Harness code** (sandbox, runner, clock referee, records) belongs to
-  [Tide](https://github.com/RealtimeAgents/tide).
+- **The harness** (sandbox, runner, clock, records) does not take pull requests yet. Please
+  [open an issue](#contact) for a problem with it.
 - **The task adapters** (`realtime_tasks/*/adapter.py`) and the Web tasks' server
   (`realtime_tasks/web/app.py`, `engines/`, `static/`, `image/`) live here. Keep pull requests
   focused, describe how you validated them, and say so explicitly if they change task objectives,
