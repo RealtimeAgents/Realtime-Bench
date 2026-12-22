@@ -187,6 +187,24 @@ def evaluation(scenario: str, episode: str, generation: int | None = None) -> di
         return {"resolved": False, "error": str(exc)}
 
 
+def env_events(scenario: str, episode: str, control_token: str) -> dict:
+    """What happened in the task's world, by world second (``at``): messages, data changes, and the
+    commands the page sent (environment/rtcore.py). A log that cannot be read says so and never
+    fails the run: no score depends on it."""
+    try:
+        response = requests.post(
+            f"{host_app()}/api/events/{scenario}",
+            json={"episode": episode, "control_token": control_token},
+            timeout=8,
+        )
+        if response.status_code != 200:
+            return {"records": None, "error": f"events returned HTTP {response.status_code}"}
+        found = response.json()
+        return {key: found[key] for key in ("clock", "wall_started", "records")}
+    except (requests.RequestException, KeyError, ValueError) as exc:
+        return {"records": None, "error": repr(exc)}
+
+
 # ---- the page's runtime over CDP (web/static/realtime-runtime.js) ---------------------------
 
 
@@ -401,6 +419,7 @@ class RealtimeTask(Task):
             "episode": self._episode,
             "state": current,
             "evaluation": evaluation(self.scenario, self._episode, current.get("generation")),
+            "env_events": env_events(self.scenario, self._episode, self._control_token),
         }
 
     def episode_over(self):

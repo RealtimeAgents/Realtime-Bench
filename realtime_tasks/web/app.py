@@ -437,6 +437,38 @@ def api_start(name: str):
         )
 
 
+@app.post("/api/events/<name>")
+def api_events(name: str):
+    """The episode's environment log, for the harness alone: it needs the control token.
+
+    It tells what the page may not show, also of the scenario's hidden events. Reading it does not
+    move the world on.
+    """
+    if SCENARIO_ENGINES.get(name) is None:
+        return jsonify(ok=False, error="Unknown scenario."), 404
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify(ok=False, error="Events payload must be a JSON object."), 400
+    with LOCK:
+        episode, error = require_episode(name, body)
+        if error:
+            return error
+        token = episode.get("control_token")
+        if not token or body.get("control_token") != token:
+            return jsonify(ok=False, error="Events are not authorized for this session."), 403
+        world = episode.get("world")
+        records = world.get("log") if isinstance(world, dict) else None
+        token_clock = (episode.get("_benchmark_clock") or {}).get("mode") == "token"
+        return jsonify(
+            ok=True,
+            generation=episode["generation"],
+            clock="token" if token_clock else "wall",
+            # The Unix time of world second 0; the token clock's world has none.
+            wall_started=None if token_clock else episode["wall_started"],
+            records=records,  # None: this task's engine keeps no log
+        )
+
+
 @app.get("/api/evaluation/<name>")
 def api_evaluation(name: str):
     engine = SCENARIO_ENGINES.get(name)
