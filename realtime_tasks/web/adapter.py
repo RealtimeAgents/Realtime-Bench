@@ -12,7 +12,8 @@ episode id. Actions taken in the browser hit the server's API; verify only reads
 endpoint and never changes task state. Under the token clock the server's world advances by
 frames, and the page is polled until it renders the server's frame (cdp_sync_realtime_frame);
 a GUI action keeps logical time frozen until any business request it caused completes (the
-action barrier).
+action barrier). Under a world tempo tide advances the server alone, at the tempo's rate
+(pace_clock), and the page shows it at its own polls (cdp_pace_realtime_page).
 
 A task package is realtime_tasks/web/<task id>/: its definition in task.toml, the instruction, its
 environment (page, engine) and its success criterion in tests/evaluation.py.
@@ -24,6 +25,7 @@ import json
 import os
 import time
 from pathlib import Path
+from urllib.error import URLError
 
 import requests
 from tide.sandbox import apptainer
@@ -34,6 +36,7 @@ from tide.sandbox.browser.clock import (
     RENDER_FENCE_EXPRESSION,
     await_render_fence,
     captured_frame_has_render_fence,
+    cdp_install_document_script,
 )
 from tide.tasks.adapters import TaskAdapter, TaskSource
 from tide.tasks.contract import Capabilities, Task
@@ -208,9 +211,29 @@ def env_events(scenario: str, episode: str, control_token: str) -> dict:
 # ---- the page's runtime over CDP (web/static/realtime-runtime.js) ---------------------------
 
 
-def cdp_sync_realtime_frame(dbg_port, benchmark_frame, url_contains):
+def cdp_pace_realtime_page(dbg_port, tempo):
+    """Under a world tempo, have the task page poll its server as often in world time as it does
+    without one. The page reads its runtime's ``pollMs`` before every wait, so scaling it is all it
+    takes: on the runtime of the page open now, and on that of every page loaded later when it
+    publishes itself."""
+    source = f"""(() => {{
+      let runtime = globalThis.__realtimeRuntime;
+      const pace = value => {{ value.pollMs /= {tempo:g}; }};
+      if (runtime) pace(runtime);
+      Object.defineProperty(globalThis, '__realtimeRuntime', {{
+        configurable: true,
+        get: () => runtime,
+        set: value => {{ pace(value); runtime = value; }},
+      }});
+    }})()"""
+    cdp_install_document_script(dbg_port, source)
+    client_for(dbg_port).evaluate(source)
+
+
+def cdp_sync_realtime_frame(dbg_port, benchmark_frame, url_contains, fence=True):
     """Make the page poll the server, require it to show ``benchmark_frame``, and wait for the
-    compositor to publish a render fence drawn after it."""
+    compositor to publish a render fence drawn after it; without ``fence``, leave the page
+    unmarked and the browser to show it when it draws next."""
     client = client_for(dbg_port, target_hint=url_contains)
     expected = float(benchmark_frame)
     expression = """(async () => {
@@ -231,6 +254,8 @@ def cdp_sync_realtime_frame(dbg_port, benchmark_frame, url_contains):
             raise RuntimeError(
                 f"browser rendered benchmark frame {observed_frame!r}, expected {expected!r}"
             )
+        if not fence:
+            return {"ok": True, "benchmark_frame": expected, "observed": observed}
         fence = client.evaluate(RENDER_FENCE_EXPRESSION, await_promise=False)
         if not isinstance(fence, dict):
             raise RuntimeError("realtime render fence installation failed")  # noqa: TRY004
@@ -351,12 +376,17 @@ class RealtimeTask(Task):
         return {"clock_origin": origin, "start_hold": True}
 
     def _sync_browser_frame(self, benchmark_frame: float) -> dict:
-        """Poll/render the exact server frame, then wait for a compositor commit."""
+        """Poll/render the exact server frame, then wait for a compositor commit; under a world
+        tempo, whose captures wait for none, only the first."""
         last_error = None
         for _ in range(30):
             try:
-                return cdp_sync_realtime_frame(self.dbg_port, benchmark_frame, self._page())
-            except RuntimeError as exc:
+                return cdp_sync_realtime_frame(
+                    self.dbg_port, benchmark_frame, self._page(), fence=self.tempo is None
+                )
+            # A RuntimeError is a frame not rendered yet; a URLError, Chrome's debugging port
+            # refusing the target list (tide/sandbox/browser/cdp.py page_targets).
+            except (RuntimeError, URLError) as exc:
                 last_error = exc
                 time.sleep(0.1)
         raise RuntimeError(
@@ -377,6 +407,8 @@ class RealtimeTask(Task):
             configured = configure_clock(
                 self.scenario, self._episode, self._control_token, snapshot["fps"]
             )
+            if self.tempo is not None:
+                cdp_pace_realtime_page(self.dbg_port, self.tempo)
             self._last_clock_advance = {
                 **configured,
                 "browser": self._sync_browser_frame(configured["frame"]),
@@ -391,6 +423,13 @@ class RealtimeTask(Task):
                 **{key: value for key, value in advanced.items() if key != "state"},
                 "browser": self._sync_browser_frame(advanced["frame"]),
             }
+        return super().advance_clock(frames)
+
+    def pace_clock(self, frames: float):
+        """Advance the task server alone, under a world tempo: the page shows the new state at its
+        next poll, as on the wall clock."""
+        advanced = advance_clock(self.scenario, self._episode, self._control_token, frames)
+        self._last_clock_advance = {key: value for key, value in advanced.items() if key != "state"}
         return super().advance_clock(frames)
 
     def render_current_frame(self):
@@ -454,8 +493,9 @@ class RealtimeAdapter(TaskAdapter):
         reset_then_start=True,
         # The page renders the held, restarted state within this long.
         reset_render_wait_s=0.45,
-        # The server keeps the episode across a reload of the page.
-        reload_discards_episode=False,
+        # The server keeps the episode across a reload, but the page's action barrier
+        # (static/realtime-runtime.js) goes while the harness waits on it.
+        reload_discards_episode=True,
         # The server's world can be held and advanced by frames.
         pause=True,
         advance=True,

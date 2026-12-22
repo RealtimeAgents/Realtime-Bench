@@ -28,6 +28,9 @@ From: debian:trixie-20261123-slim
     apt-get autoremove -y
     apt-get clean
     rm -rf /var/lib/apt/lists/*
+    # The profile fixes the session bus's address at /work/user/bus (profile.py BUS); the bridge's
+    # work folder is /tmp/bridge-work (../adapter.py).
+    ln -s /tmp/bridge-work /work
     dpkg-query -W -f='${Package} ${Version}\n' gnome-nibbles libgtk-4-1 libadwaita-1-0 libglib2.0-0t64 \
         xvfb python3 python3-numpy > /opt/desktop-bridge/packages.txt
 

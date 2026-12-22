@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 import uuid
 
-PROTOCOL_VERSION = "0.2.0"
+PROTOCOL_VERSION = "0.3.0"
 
 
 class Interface:
