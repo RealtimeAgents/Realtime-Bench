@@ -25,14 +25,14 @@ the agent must reason about the current state and act while it can still achieve
 - **Real user needs.** Each task reflects a goal that arises in real use of the underlying application.
 - **Timing-dependent success.** The same action can succeed or fail depending on when it takes effect.
 
-## News
+## <a id="news"></a>🔥 News
 
 - **2026-12-22** · The [`env.zip` package](https://github.com/RealtimeAgents/Realtime-Bench/releases/latest) is out: run the 15 tasks on your own machine.
 - **2026-12-19** · [Realtime-Bench 1.5](https://realtimeagents.org/blog/introducing-realtime-bench-1-5/): 15 new tasks across work, life and play.
 - **2026-11-14** · [Comparing humans and agents](https://realtimeagents.org/blog/humans-and-agents/) on Realtime-Bench.
 - **2026-10-18** · [Realtime-Bench](https://realtimeagents.org/blog/realtime-bench/): can frontier models solve real-time interactive problems?
 
-## Tasks
+## <a id="tasks"></a>🎬 Tasks
 
 Realtime-Bench is a growing benchmark. Version 1.5 has [15 tasks](docs/public_tasks.md), 5 each in work,
 life, and play, across 13 domains. Nine of them are below, sped up. Click one for its details, or
@@ -59,35 +59,25 @@ life, and play, across 13 domains. Nine of them are below, sped up. Click one fo
 </tr>
 </table>
 
-## Leaderboard
+## <a id="leaderboard"></a>🏆 Leaderboard
 
 Realtime-Bench 1.5, three runs of each of the 15 tasks per agent, updated 2026-12-19. The
 [live leaderboard](https://realtimeagents.org/leaderboard/) has the per-task results.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme_assets/leaderboard-dark.svg">
-  <img src="docs/readme_assets/leaderboard-light.svg" width="100%" alt="Pass^3 against end-to-end latency for the seven agents in the table below">
+  <img src="docs/readme_assets/leaderboard-light.svg" width="100%" alt="Pass^3 against end-to-end latency. Skydive 33.3% at 2.16 s, GPT-6.3-Astra 13.3% at 4.10 s, Claude Opus 5.5 13.3% at 4.71 s. Gemini 4 Hydrogen (5.17 s), Claude Fable 5.2 (5.26 s), Gemini 4 Carbon (6.41 s) and Gemini 4 Neon (6.45 s) are at 0%.">
 </picture>
 
-| # | Agent | Pass@1 | Pass^3 | E2E latency |
-| ---: | --- | ---: | ---: | ---: |
-| 1 | Skydive | 46.7% | 33.3% | 2.16 s |
-| 2 | GPT-6.3-Astra | 42.2% | 13.3% | 4.10 s |
-| 3 | Claude Opus 5.5 | 24.4% | 13.3% | 4.71 s |
-| 4 | Claude Fable 5.2 | 22.2% | 0.0% | 5.26 s |
-| 5 | Gemini 4 Hydrogen | 4.4% | 0.0% | 5.17 s |
-| 6 | Gemini 4 Carbon | 4.4% | 0.0% | 6.41 s |
-| 7 | Gemini 4 Neon | 4.4% | 0.0% | 6.45 s |
+Pass^3 is the share of tasks an agent passes in all three runs.
 
-Pass@1 is the mean single-run success rate. Pass^3 is the share of tasks passed in all three runs.
-
-## Key takeaways
+## <a id="key-takeaways"></a>💡 Key takeaways
 
 From [Introducing Realtime-Bench 1.5](https://realtimeagents.org/blog/introducing-realtime-bench-1-5/):
 
-- **The best agents pass fewer than half of the tasks.** Skydive, a streaming agent, leads with 46.7%
-  Pass@1, and GPT-6.3-Astra, a turn-based agent, follows with 42.2%.
-- **Consistency separates them.** On Pass^3 Skydive still reaches 33.3%, while Astra drops to 13.3%.
+- **Even the best agent is reliable on only a third of the tasks.** Skydive, a streaming agent, reaches
+  33.3% Pass^3. GPT-6.3-Astra and Claude Opus 5.5, both turn-based, reach 13.3%, and the other four
+  agents 0%.
 - **Streaming and turn-based agents fail differently.** Skydive reacts quickly but sometimes acts too
   early. Astra is patient and precise but often misses changes outside its current view.
 - **A correct decision can come too late.** The Claude models understand the tasks best, but in games
@@ -108,7 +98,7 @@ From our earlier studies on the 50 tasks of version 1.0:
 - **Humans win at games, agents on the web.** Humans pass 72.0% of game runs against 31.7% for the best
   agent, but [7.3% of web runs against 52.2%](https://realtimeagents.org/blog/humans-and-agents/).
 
-## Test your agent
+## <a id="test-your-agent"></a>🧪 Test your agent
 
 There are two ways, depending on what you are testing:
 
@@ -120,7 +110,7 @@ There are two ways, depending on what you are testing:
   with the package below, then send us the run as [Submit](docs/submit.md) says. Any agent that can
   use an MCP server can connect.
 
-## Quickstart
+## <a id="quickstart"></a>🚀 Quickstart
 
 Requires Linux on x86-64, [uv](https://docs.astral.sh/uv/getting-started/installation/),
 [Apptainer](https://apptainer.org/docs/admin/main/installation.html) 1.4 and 5 GB of free disk space.
@@ -141,7 +131,7 @@ uv run tide run -i rt_cuewright_street_wash_at_the_door_a --agent-card examples/
   --ak interaction_mode=streaming --ak duration_minutes=0.5
 ```
 
-### Connect your agent
+### <a id="connect-your-agent"></a>🔌 Connect your agent
 
 Each task runs in a sandboxed Linux desktop, and your agent plays it through an MCP server with these
 tools. The world moves on while your agent thinks.
@@ -166,7 +156,7 @@ uv run tide view temp/harbor-jobs --port 18081     # the results, at http://loca
 For any other agent, see "Connect your agent through MCP" in the package's `README.md`. It also covers
 agents without MCP, streaming, and what to do when something goes wrong.
 
-## Documentation
+## <a id="documentation"></a>📚 Documentation
 
 | Page | For |
 | --- | --- |
@@ -174,7 +164,7 @@ agents without MCP, streaming, and what to do when something goes wrong.
 | [Submit](docs/submit.md) | Testing on our website (Skydive and its alternatives) or sending us a run (your own agents, Claude Code, Codex) |
 | [CONTRIBUTING](CONTRIBUTING.md) | Writing a task: its folder, settings and tests |
 
-## Community
+## <a id="community"></a>💬 Community
 
 Have an idea for a task, or one already in progress? Join us and help shape the next version.
 
@@ -193,7 +183,7 @@ Have an idea for a task, or one already in progress? Join us and help shape the 
 </tr>
 </table>
 
-## Citation
+## <a id="citation"></a>📝 Citation
 
 ```bibtex
 @misc{tang2026realtimebenchfrontiermodelssolve,
@@ -207,6 +197,6 @@ Have an idea for a task, or one already in progress? Join us and help shape the 
 }
 ```
 
-## Licence
+## <a id="licence"></a>📄 Licence
 
 [MIT](LICENSE), except the files listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
