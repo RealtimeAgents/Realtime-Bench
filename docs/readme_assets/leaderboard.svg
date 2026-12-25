@@ -1,17 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" role="img" aria-label="Pass^3 versus average E2E latency">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -10 868 368" role="img" aria-label="Pass^3 versus E2E latency">
+<rect x="-12" y="-10" width="868" height="368" fill="#fff"/>
 <style>
 text{font:12px Arial,Helvetica,sans-serif}
-.tick{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#8b949e}
-.title{font:700 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.6px;fill:#f0f6fc}
-.key{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.4px;fill:#b1bac4}
-.grid{stroke:#21262d}
-.shade{fill:#161b22}
-.line{fill:none;stroke:#f0f6fc;stroke-width:1.5;stroke-dasharray:5 4}
-.frame{fill:none;stroke:#f0f6fc;stroke-width:2}
-.mark{fill:#0d1117;stroke:#8b949e;stroke-width:1.5}
-.label{fill:#b1bac4;stroke:#161b22;stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
-.best .mark,.mark.best{fill:#f0f6fc;stroke:#f0f6fc}
-.best .label{fill:#f0f6fc;font-weight:700}
+.tick{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#6b7280}
+.title{font:700 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.6px;fill:#000}
+.key{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.4px;fill:#4b5563}
+.grid{stroke:#e5e7eb}
+.shade{fill:#f3f4f6}
+.line{fill:none;stroke:#000;stroke-width:1.5;stroke-dasharray:5 4}
+.frame{fill:none;stroke:#000;stroke-width:2}
+.mark{fill:#fff;stroke:#6b7280;stroke-width:1.5}
+.label{fill:#4b5563;stroke:#f3f4f6;stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+.best .mark,.mark.best{fill:#000;stroke:#000}
+.best .label{fill:#000;font-weight:700}
 </style>
 <rect class="mark best" x="618" y="7" width="8" height="8"/><text class="key" x="632" y="15">PARETO FRONTIER</text>
 <rect class="mark" x="756" y="7" width="8" height="8"/><text class="key" x="770" y="15">DOMINATED</text>

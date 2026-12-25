@@ -64,10 +64,7 @@ life, and play, across 13 domains. Nine of them are below, sped up. Click one fo
 Realtime-Bench 1.5, three runs of each of the 15 tasks per agent, updated 2026-12-19. The
 [live leaderboard](https://realtimeagents.org/leaderboard/) has the per-task results.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme_assets/leaderboard-dark.svg">
-  <img src="docs/readme_assets/leaderboard-light.svg" width="100%" alt="Pass^3 against end-to-end latency. Skydive 33.3% at 2.16 s, GPT-6.3-Astra 13.3% at 4.10 s, Claude Opus 5.5 13.3% at 4.71 s. Gemini 4 Hydrogen (5.17 s), Claude Fable 5.2 (5.26 s), Gemini 4 Carbon (6.41 s) and Gemini 4 Neon (6.45 s) are at 0%.">
-</picture>
+<img src="docs/readme_assets/leaderboard.svg" width="100%" alt="Pass^3 against end-to-end latency. Skydive 33.3% at 2.16 s, GPT-6.3-Astra 13.3% at 4.10 s, Claude Opus 5.5 13.3% at 4.71 s. Gemini 4 Hydrogen (5.17 s), Claude Fable 5.2 (5.26 s), Gemini 4 Carbon (6.41 s) and Gemini 4 Neon (6.45 s) are at 0%.">
 
 Pass^3 is the share of tasks an agent passes in all three runs.
 
