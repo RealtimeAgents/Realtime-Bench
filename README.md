@@ -15,6 +15,21 @@ security, personal finance, and falling-block puzzles. Its design follows three 
 2. Real user needs. Each task reflects a goal that arises in real use of the underlying application.
 3. Timing-dependent success. The same action can succeed or fail depending on when it takes effect.
 
+## Leaderboard
+
+Realtime-Bench 1.5, three runs of each of the 15 tasks per agent, updated 2026-12-19. The
+[live leaderboard](https://realtimeagents.org/leaderboard/) has the Pareto plot and the per-task results.
+
+| # | Agent | Pass@1 | Pass^3 | E2E latency |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Skydive | 46.7% | 33.3% | 2.16 s |
+| 2 | GPT-6.3-Astra | 42.2% | 13.3% | 4.10 s |
+| 3 | Claude Opus 5.5 | 24.4% | 13.3% | 4.71 s |
+| 4 | Claude Fable 5.2 | 22.2% | 0.0% | 5.26 s |
+| 5 | Gemini 4 Hydrogen | 4.4% | 0.0% | 5.17 s |
+| 6 | Gemini 4 Carbon | 4.4% | 0.0% | 6.41 s |
+| 7 | Gemini 4 Neon | 4.4% | 0.0% | 6.45 s |
+
 ## Test your agent
 
 There are two ways, depending on what you are testing:
