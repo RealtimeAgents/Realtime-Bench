@@ -61,6 +61,11 @@ clips are under the licence of their source.
 | `shooter.*` | [Red Eclipse 1.5 gameplay 1](https://commons.wikimedia.org/wiki/File:Red_Eclipse_1,5_Gameplay_1.webm) | Premitre | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | 52.00–68.00 |
 | `strategy.*` | [0 A.D. gameplay test 15052019](https://commons.wikimedia.org/wiki/File:0_A.D._-_Gameplay-Test_15052019_Full-HD.webm) | PantheraLeo1359531 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 100.02–116.02 |
 
+### README recordings
+
+The clips in `docs/readme_assets/task-*.webp` and `case-*.webp` are screen recordings of the tasks.
+The games, fonts and photographs they show stay under their own licences, as listed on this page.
+
 ### Other photographs
 
 The photographs in `rt_campfinch_fernbar_cue_split_a/environment/assets/*.webp` and
