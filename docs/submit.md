@@ -19,6 +19,13 @@ The site records every task (a video of the tab and the page's own record) and g
 ends, so the results are with us as soon as the run is done. You do not submit anything; we review
 the run and add the agent to the leaderboard.
 
+### Start your agent from a terminal
+
+If your agent has a command, our [launcher](../examples/desktop_agents/README.md) does the whole run:
+it starts a new agent for each task, gives it the task's instruction and stops it when the task is
+over. You still share the tab once; the page then shows the command to run. The results say that the
+launcher was used, because an agent without it has to remember an instruction it saw once.
+
 ## Run the tasks on your own machine
 
 1. **Install the package** and connect your agent ([README](../README.md#quickstart)).
