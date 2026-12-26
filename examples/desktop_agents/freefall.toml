@@ -1,0 +1,14 @@
+# Freefall (github.com/walidboulanouar/freefall) from its command line, on macOS.
+# It asks before it pays or signs in whatever its settings are; with nobody there it does not do it.
+command = [
+  "freefall", "run", "--live", "--yes-live", "--no-confirm",
+  "--provider", "openrouter:openai/gpt-6.3-astra",  # your model; its key comes from your environment
+  "--max-turns", "1000", "--runs-dir", "{run_dir}/log", "--text", "{prompt}",
+]
+focus = ["open", "-a", "Google Chrome"]
+stopped_by_user = "Esc pressed twice"
+
+[env]
+FREEFALL_MAX_SECONDS = "600"          # its own limit is 120 seconds
+FREEFALL_DATA_DIR = "{run_dir}/data"  # no notes from one task to the next
+FREEFALL_DISPLAY = "1"                # the main display

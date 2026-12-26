@@ -1,0 +1,14 @@
+# Open Skydive (github.com/Anil-matcha/open-skydive) from its command line, on macOS.
+# Through OpenRouter it (0.1.5) works only with models whose reasoning can be turned off.
+command = [
+  "openskydive", "run", "--live", "--yes-live", "--no-confirm",
+  "--provider", "openrouter:google/gemini-3.1-flash-lite",  # your model; its key comes from your environment
+  "--max-turns", "1000", "--runs-dir", "{run_dir}/log", "--text", "{prompt}",
+]
+focus = ["open", "-a", "Google Chrome"]
+stopped_by_user = "Esc pressed twice"
+
+[env]
+OPENSKYDIVE_MAX_SECONDS = "600"          # its own limit is 120 seconds
+OPENSKYDIVE_DATA_DIR = "{run_dir}/data"  # no notes from one task to the next
+OPENSKYDIVE_DISPLAY = "1"                # the main display
