@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -10 868 368" role="img" aria-label="Pass^3 versus time per step">
-<rect x="-12" y="-10" width="868" height="368" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -10 1119 566" role="img" aria-label="Pass^3 versus time per step">
+<rect x="-12" y="-10" width="1119" height="566" fill="#fff"/>
 <style>
 text{font:12px Arial,Helvetica,sans-serif}
 .tick{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#6b7280}
@@ -10,55 +10,72 @@ text{font:12px Arial,Helvetica,sans-serif}
 .line{fill:none;stroke:#000;stroke-width:1.5;stroke-dasharray:5 4}
 .frame{fill:none;stroke:#000;stroke-width:2}
 .mark{fill:#fff;stroke:#6b7280;stroke-width:1.5}
-.label{fill:#4b5563;stroke:#f3f4f6;stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+.plate{fill:#fff}
+.lead{fill:none;stroke:#6b7280}
+.label{fill:#4b5563}
 .best .mark,.mark.best{fill:#000;stroke:#000}
 .best .label{fill:#000;font-weight:700}
 </style>
-<rect class="mark best" x="618" y="7" width="8" height="8"/><text class="key" x="632" y="15">PARETO FRONTIER</text>
-<rect class="mark" x="756" y="7" width="8" height="8"/><text class="key" x="770" y="15">DOMINATED</text>
-<text class="tick" x="44" y="298.0" text-anchor="end">0%</text>
-<path class="grid" d="M52 241.6H839"/>
-<text class="tick" x="44" y="245.6" text-anchor="end">20%</text>
-<path class="grid" d="M52 189.2H839"/>
-<text class="tick" x="44" y="193.2" text-anchor="end">40%</text>
-<path class="grid" d="M52 136.8H839"/>
-<text class="tick" x="44" y="140.8" text-anchor="end">60%</text>
-<path class="grid" d="M52 84.4H839"/>
-<text class="tick" x="44" y="88.4" text-anchor="end">80%</text>
-<path class="grid" d="M52 32.0H839"/>
+<rect class="mark best" x="869" y="7" width="8" height="8"/><text class="key" x="883" y="15">PARETO FRONTIER</text>
+<rect class="mark" x="1007" y="7" width="8" height="8"/><text class="key" x="1021" y="15">DOMINATED</text>
+<text class="tick" x="44" y="496.0" text-anchor="end">0%</text>
+<path class="grid" d="M52 400.0H1090"/>
+<text class="tick" x="44" y="404.0" text-anchor="end">20%</text>
+<path class="grid" d="M52 308.0H1090"/>
+<text class="tick" x="44" y="312.0" text-anchor="end">40%</text>
+<path class="grid" d="M52 216.0H1090"/>
+<text class="tick" x="44" y="220.0" text-anchor="end">60%</text>
+<path class="grid" d="M52 124.0H1090"/>
+<text class="tick" x="44" y="128.0" text-anchor="end">80%</text>
+<path class="grid" d="M52 32.0H1090"/>
 <text class="tick" x="44" y="36.0" text-anchor="end">100%</text>
-<text class="tick" x="62.0" y="322" text-anchor="middle">0s</text>
-<path class="grid" d="M254.2 32V304"/>
-<text class="tick" x="254.2" y="322" text-anchor="middle">2s</text>
-<path class="grid" d="M446.5 32V304"/>
-<text class="tick" x="446.5" y="322" text-anchor="middle">4s</text>
-<path class="grid" d="M638.8 32V304"/>
-<text class="tick" x="638.8" y="322" text-anchor="middle">6s</text>
-<path class="grid" d="M831.0 32V304"/>
-<text class="tick" x="831.0" y="322" text-anchor="middle">8s</text>
-<path class="shade" d="M152.2 304V224.1H269.7V206.7H839V304Z"/>
-<path class="line" d="M152.2 304V224.1H269.7V206.7H839"/>
-<path class="frame" d="M52 32V304H839"/>
-<text class="title" transform="translate(11 168) rotate(-90)" text-anchor="middle">PASS^3</text>
-<text class="title" x="445.5" y="344" text-anchor="middle">TIME PER STEP</text>
-<g class="best"><text class="label" x="279.7" y="210.7" text-anchor="start">Skydive</text></g>
-<g class="best"><text class="label" x="162.2" y="228.1" text-anchor="start">FlashCUA</text></g>
-<g><text class="label" x="446.2" y="263.1" text-anchor="end">GPT-6.3-Astra</text></g>
-<g><text class="label" x="525.2" y="263.1" text-anchor="start">Claude Opus 5.5</text></g>
-<g><text class="label" x="275.4" y="280.5" text-anchor="start">Open Skydive</text></g>
-<g><text class="label" x="255.8" y="280.5" text-anchor="end">Freefall</text></g>
-<g><text class="label" x="549.0" y="298.0" text-anchor="end">Gemini 4 Hydrogen</text></g>
-<g><text class="label" x="567.7" y="283.0" text-anchor="middle">Claude Fable 5.2</text></g>
-<g><text class="label" x="677.8" y="283.0" text-anchor="middle">Gemini 4 Carbon</text></g>
-<g><text class="label" x="691.5" y="298.0" text-anchor="start">Gemini 4 Neon</text></g>
-<g class="best"><rect class="mark" x="265.7" y="202.7" width="8" height="8"/></g>
-<g class="best"><rect class="mark" x="148.2" y="220.1" width="8" height="8"/></g>
-<g><rect class="mark" x="452.2" y="255.1" width="8" height="8"/></g>
-<g><rect class="mark" x="511.2" y="255.1" width="8" height="8"/></g>
-<g><rect class="mark" x="261.4" y="272.5" width="8" height="8"/></g>
-<g><rect class="mark" x="261.8" y="272.5" width="8" height="8"/></g>
-<g><rect class="mark" x="555.0" y="290.0" width="8" height="8"/></g>
-<g><rect class="mark" x="563.7" y="290.0" width="8" height="8"/></g>
-<g><rect class="mark" x="673.8" y="290.0" width="8" height="8"/></g>
-<g><rect class="mark" x="677.5" y="290.0" width="8" height="8"/></g>
+<text class="tick" x="62.0" y="520" text-anchor="middle">0s</text>
+<path class="grid" d="M317.0 32V502"/>
+<text class="tick" x="317.0" y="520" text-anchor="middle">2s</text>
+<path class="grid" d="M572.0 32V502"/>
+<text class="tick" x="572.0" y="520" text-anchor="middle">4s</text>
+<path class="grid" d="M827.0 32V502"/>
+<text class="tick" x="827.0" y="520" text-anchor="middle">6s</text>
+<path class="grid" d="M1082.0 32V502"/>
+<text class="tick" x="1082.0" y="520" text-anchor="middle">8s</text>
+<path class="shade" d="M181.6 502V369.3H337.5V338.7H1090V502Z"/>
+<path class="line" d="M181.6 502V369.3H337.5V338.7H1090"/>
+<path class="frame" d="M52 32V502H1090"/>
+<text class="title" transform="translate(11 267) rotate(-90)" text-anchor="middle">PASS^3</text>
+<text class="title" x="571" y="544" text-anchor="middle">TIME PER STEP</text>
+<rect class="plate" x="344.5" y="331.7" width="51.4" height="14"/>
+<rect class="plate" x="188.6" y="362.3" width="63.3" height="14"/>
+<rect class="plate" x="591.9" y="408.7" width="188.3" height="14"/>
+<rect class="plate" x="670.2" y="423.7" width="201.7" height="14"/>
+<rect class="plate" x="338.8" y="454.3" width="80.7" height="14"/>
+<rect class="plate" x="339.3" y="439.3" width="46.0" height="14"/>
+<rect class="plate" x="728.2" y="440.0" width="215.0" height="14"/>
+<rect class="plate" x="739.8" y="455.0" width="203.0" height="14"/>
+<rect class="plate" x="885.8" y="470.0" width="202.3" height="14"/>
+<rect class="plate" x="890.7" y="485.0" width="191.6" height="14"/>
+<path class="lead" d="M584.9 426.7V415.7h7"/>
+<path class="lead" d="M332.3 457.3V446.3h7"/>
+<path class="lead" d="M721.2 488.0V447.0h7"/>
+<path class="lead" d="M732.8 488.0V462.0h7"/>
+<path class="lead" d="M878.8 488.0V477.0h7"/>
+<g class="best"><rect class="mark" x="333.5" y="334.7" width="8" height="8"/></g>
+<g class="best"><rect class="mark" x="177.6" y="365.3" width="8" height="8"/></g>
+<g><rect class="mark" x="580.9" y="426.7" width="8" height="8"/></g>
+<g><rect class="mark" x="659.2" y="426.7" width="8" height="8"/></g>
+<g><rect class="mark" x="327.8" y="457.3" width="8" height="8"/></g>
+<g><rect class="mark" x="328.3" y="457.3" width="8" height="8"/></g>
+<g><rect class="mark" x="717.2" y="488.0" width="8" height="8"/></g>
+<g><rect class="mark" x="728.8" y="488.0" width="8" height="8"/></g>
+<g><rect class="mark" x="874.8" y="488.0" width="8" height="8"/></g>
+<g><rect class="mark" x="879.7" y="488.0" width="8" height="8"/></g>
+<g class="best"><text class="label" x="347.5" y="342.7">Skydive</text></g>
+<g class="best"><text class="label" x="191.6" y="373.3">FlashCUA</text></g>
+<g><text class="label" x="594.9" y="419.7">GPT-6.3-Astra (Turn-based agent)</text></g>
+<g><text class="label" x="673.2" y="434.7">Claude Opus 5.5 (Turn-based agent)</text></g>
+<g><text class="label" x="341.8" y="465.3">Open Skydive</text></g>
+<g><text class="label" x="342.3" y="450.3">Freefall</text></g>
+<g><text class="label" x="731.2" y="451.0">Gemini 4 Hydrogen (Turn-based agent)</text></g>
+<g><text class="label" x="742.8" y="466.0">Claude Fable 5.2 (Turn-based agent)</text></g>
+<g><text class="label" x="888.8" y="481.0">Gemini 4 Carbon (Turn-based agent)</text></g>
+<g><text class="label" x="893.7" y="496.0">Gemini 4 Neon (Turn-based agent)</text></g>
 </svg>
