@@ -120,6 +120,10 @@ cd env
 ./setup.sh             # installs it into this folder and lists the 15 tasks
 ```
 
+Stay in the extracted `env/` directory for the remaining commands. If `uv sync` asks for GitHub
+credentials for `RealtimeAgents/tide`, check whether you're in a source checkout. The checkout
+references a private repository. The release package includes Tide as a local wheel.
+
 Check the setup without a model. This agent only looks at the screen, so its score is 0:
 
 ```bash

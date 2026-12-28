@@ -64,11 +64,11 @@ what changes during the episode, what makes it hard, and how success is judged.
 
 ## Development environment setup
 
-1. Install the [package](README.md#quickstart). Its folder has the tasks in `realtime_tasks/`, as this
-   repository does, and the harness to run them. Work on your task there: the commands below run in that folder.
-2. Fork [Realtime-Bench](https://github.com/RealtimeAgents/Realtime-Bench) and clone your fork. You
-   copy the finished task into it for the pull request.
-3. Check that the suites load: `uv run tide suites`.
+1. Install the [package](README.md#quickstart). Check that `./setup.sh` lists the tasks when it finishes.
+2. Work in the extracted `env/` directory. It contains both `realtime_tasks/` and the packaged
+   harness. Run the `uv` commands from this directory. To list the tasks again, run `uv run tide suites`.
+3. Fork [Realtime-Bench](https://github.com/RealtimeAgents/Realtime-Bench) and clone your fork in a
+   separate directory. Copy your finished changes there when you're ready to [submit](#submit-your-task).
 
 After you add or change a Web task, run `uv run tide setup` again: it rebuilds the web tasks' image,
 which holds the tasks.
