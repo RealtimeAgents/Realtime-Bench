@@ -27,6 +27,9 @@ the agent must reason about the current state and act while it can still achieve
 
 ## <a id="news"></a>🔥 News
 
+- **2026-12-28** · CMU's [FlashCUA](https://github.com/Pranjal2041/FlashCUA), running DeepSeek-V4.1-Flash-1214, is on
+  the [leaderboard](https://realtimeagents.org/leaderboard/) as the best open-source agent so far. It passes 46.7% of
+  its runs, the same as Skydive, and takes 0.94 s per step against Skydive's 2.16 s.
 - **2026-12-22** · The [`env.zip` package](https://github.com/RealtimeAgents/Realtime-Bench/releases/latest) is out: run the 15 tasks on your own machine.
 - **2026-12-19** · [Realtime-Bench 1.5](https://realtimeagents.org/blog/introducing-realtime-bench-1-5/): 15 new tasks across work, life and play.
 - **2026-11-14** · [Comparing humans and agents](https://realtimeagents.org/blog/humans-and-agents/) on Realtime-Bench.
@@ -61,16 +64,18 @@ life, and play, across 13 domains. Nine of them are below, sped up. Click one fo
 
 ## <a id="leaderboard"></a>🏆 Leaderboard
 
-Realtime-Bench 1.5, three runs of each of the 15 tasks per agent, updated 2026-12-19. The
+Realtime-Bench 1.5, three runs of each of the 15 tasks per agent, updated 2026-12-28. The
 [live leaderboard](https://realtimeagents.org/leaderboard/) has the per-task results.
 
-<img src="docs/readme_assets/leaderboard.svg" width="100%" alt="Pass^3 against end-to-end latency. Skydive 33.3% at 2.16 s, GPT-6.3-Astra 13.3% at 4.10 s, Claude Opus 5.5 13.3% at 4.71 s. Gemini 4 Hydrogen (5.17 s), Claude Fable 5.2 (5.26 s), Gemini 4 Carbon (6.41 s) and Gemini 4 Neon (6.45 s) are at 0%.">
+<img src="docs/readme_assets/leaderboard.svg" width="100%" alt="Pass^3 against time per step. Skydive 33.3% at 2.16 s, FlashCUA 26.7% at 0.94 s, GPT-6.3-Astra 13.3% at 4.10 s, Claude Opus 5.5 13.3% at 4.71 s, Open Skydive 6.7% at 2.12 s, Freefall 6.7% at 2.12 s. Gemini 4 Hydrogen (5.17 s), Claude Fable 5.2 (5.26 s), Gemini 4 Carbon (6.41 s) and Gemini 4 Neon (6.45 s) are at 0%.">
 
-Pass^3 is the share of tasks an agent passes in all three runs.
+Pass^3 is the share of tasks an agent passes in all three runs. Time per step is the mean time between
+two of its actions.
 
 ## <a id="key-takeaways"></a>💡 Key takeaways
 
-From [Introducing Realtime-Bench 1.5](https://realtimeagents.org/blog/introducing-realtime-bench-1-5/):
+From [Introducing Realtime-Bench 1.5](https://realtimeagents.org/blog/introducing-realtime-bench-1-5/),
+which compares the first seven agents on the leaderboard:
 
 - **Even the best agent is reliable on only a third of the tasks.** Skydive, a streaming agent, reaches
   33.3% Pass^3. GPT-6.3-Astra and Claude Opus 5.5, both turn-based, reach 13.3%, and the other four
