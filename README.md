@@ -106,11 +106,11 @@ There are two ways, depending on what you are testing:
 
 - **Skydive and its alternatives** (products that work a browser or a computer by themselves):
   take the tasks on our test site, [realtimeagents.org/test](https://realtimeagents.org/test/), in
-  your own browser. Nothing to install and nothing to submit: the site records and grades every
-  task, and we add the results to the leaderboard.
+  your own browser. Nothing to install: the site records and grades every task. The leaderboard needs
+  three runs of all 15 tasks; after the third, press "Submit for review" on the results page.
 - **An agent of your own, or a model in Claude Code or Codex:** run the 15 tasks on your own machine
-  with the package below, then send us the run as [Submit](docs/submit.md) says. Any agent that can
-  use an MCP server can connect.
+  three times with the package below, then send us the three runs as [Submit](docs/submit.md) says.
+  Any agent that can use an MCP server can connect.
 
 ## <a id="quickstart"></a>🚀 Quickstart
 
