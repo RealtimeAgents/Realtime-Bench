@@ -27,6 +27,10 @@ the agent must reason about the current state and act while it can still achieve
 
 ## <a id="news"></a>🔥 News
 
+- **2026-12-29** · The [test site's launcher](examples/desktop_agents/README.md) now tracks the tokens each task uses, and
+  the cost when the provider reports it. Testing an agent with it? Please update first: pull the latest
+  `launch.py` if you keep a copy, and add [`usage_proxy` or `usage_file`](examples/desktop_agents/README.md#tokens-and-cost)
+  to your agent's file.
 - **2026-12-28** · CMU's [FlashCUA](https://github.com/Pranjal2041/FlashCUA), running DeepSeek-V4.1-Flash-1214, is on
   the [leaderboard](https://realtimeagents.org/leaderboard/) as the best open-source agent so far. It passes 46.7% of
   its runs, the same as Skydive, and takes 0.94 s per step against Skydive's 2.16 s.
