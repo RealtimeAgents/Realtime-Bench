@@ -12,3 +12,7 @@ stopped_by_user = "Esc pressed twice"
 OPENSKYDIVE_MAX_SECONDS = "600"          # its own limit is 120 seconds
 OPENSKYDIVE_DATA_DIR = "{run_dir}/data"  # no notes from one task to the next
 OPENSKYDIVE_DISPLAY = "1"                # the main display
+
+# Counts the model's tokens: the agent sends its calls to the launcher, which passes them on.
+[usage_proxy]
+OPENSKYDIVE_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
