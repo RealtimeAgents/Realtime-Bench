@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 import uuid
 
-PROTOCOL_VERSION = "0.2.0"
+PROTOCOL_VERSION = "0.1.0"
 
 
 class Interface:
@@ -49,7 +49,8 @@ class Interface:
 
 def play(interface: Interface) -> int:
     sheet = interface.call("/sheet")
-    if sheet["protocol_version"] != PROTOCOL_VERSION:
+    # The same major.minor plays together.
+    if sheet["protocol_version"].split(".")[:2] != PROTOCOL_VERSION.split(".")[:2]:
         raise SystemExit(f"the environment speaks protocol {sheet['protocol_version']}")
     if sheet["rules"] != "turn_based":
         raise SystemExit(f"this agent plays turn-based episodes, not {sheet['rules']}")

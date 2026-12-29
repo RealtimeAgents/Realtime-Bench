@@ -36,6 +36,8 @@ The page (`environment/`: `index.html`, `game_api.js`, `game_config.js`, `bridge
 
 ### The clock
 
+The desktop games run on the wall clock only for now: the adapter declares that their world cannot be paused and advanced, so tide refuses a world tempo, the token clock and the pause clock before the episode. What follows is how the bridge keeps the page's clock.
+
 The step clock takes the game's clock away. For an SDL 1.2 game it replaces `SDL_GetTicks` with a virtual clock, makes `SDL_Delay` return at once, and at every frame boundary sends the frame's pixels to the bridge and blocks until the bridge grants the next frame: some input events, then the new clock value. Input is injected at `SDL_PollEvent`; the X server's own input is dropped. For a GLib/GTK game `stepclock_glib.c` does the same at GLib's main loop (a virtual `clock_gettime`, input through XTest, the game's labels and named GObject signals reported with each frame).
 
 So under tide's token clock the game advances only inside the harness's advance and by the same amount, and a paused page is a paused game. On the wall clock the page's frames are native and the game follows real time.

@@ -54,6 +54,9 @@
           this.lastInputEvent = type;
         }, true);
       }
+      // Chrome's own menu offers a reload, history and the developer tools, which the action policy
+      // refuses as shortcuts. A task's own menu opens all the same.
+      document.addEventListener("contextmenu", event => event.preventDefault(), true);
       // Harness-visible render barrier. This exposes no evaluator-only information: `state` is the
       // same public payload already rendered by the page. The harness calls poll() after advancing
       // logical time and waits until state.benchmark_frame matches before taking the next screenshot.

@@ -5,7 +5,6 @@ agents:
     command: realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}
 runtime:
   seed: 42
-  mode: default
   clock_mode: token
   fps: 1
   duration_minutes: 5
