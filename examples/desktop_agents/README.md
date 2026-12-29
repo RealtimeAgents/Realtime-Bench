@@ -30,6 +30,7 @@ computer or a user account with nothing private on it. Ctrl-C in the terminal st
 | `stopped_by_user` | Words in the agent's output that mean you stopped it with its own stop key: the launcher then stops too |
 | `usage_proxy` | Counts tokens: the environment variable your agent takes its model's address from, and the real address. See below |
 | `usage_file` | Counts tokens: a file your agent writes its own usage to |
+| `trajectory` | `"local"`: do not send the trajectory to the test site; `false`: do not keep it at all. See "The trajectory" |
 
 The command has to act without asking, work in the browser in front, and end when it is interrupted
 (Ctrl-C). An agent that reads its task from a file of its own needs a small script around it. Raise its
@@ -59,8 +60,40 @@ with the usage object the provider gave it, such as `{"model": "...", "usage": {
 "output_tokens": 40}}`. Write each call once. Lines that are something else are passed over, so
 `{run_dir}/output.log`, the agent's own output, works too. Do not use both ways for the same calls.
 
-Only the counts, the cost and the models' names go to the test site. Your key, the prompts and the answers
-do not, and the launcher does not keep them. Calls that gave no count are shown as such.
+Only the counts, the cost and the models' names go to the test site. The prompts
+and the answers are part of the trajectory, see below. Your key goes nowhere but to the provider. Calls that gave no count are shown as such.
+
+## The trajectory
+
+With `usage_proxy` set, the launcher also keeps what your agent saw and what its model answered, in each
+task's folder under `desktop-agent-runs`, and sends it to the test site after the task, also when you never
+submit the run. Only the Realtime-Bench team sees it, for the review; it is not on the results page.
+
+**The screenshots show whatever was on your screen.** Two settings, above `[env]` in your agent's file:
+
+- `trajectory = "local"` keeps the trajectory on your computer and sends nothing of it.
+- `trajectory = false` does not keep it at all.
+
+It is sent only between tasks, for up to a minute each time, so that it does not slow a task down. What is left
+goes after the last task: leave the terminal open until it says that all tasks are done. Keys sent with the
+calls are taken out wherever they appear, and your agent's own output (`output.log`) is not sent.
+
+In the folder:
+
+- `trajectory.jsonl` has a line for each model call: when it was sent, when the answer began and ended (Unix
+  seconds of your computer), the HTTP status, the request and the answer. A streamed answer is put together
+  into one. Failed calls are there too, and the launcher names them when the task is over.
+- `files/` has the screenshots. Each is written once, and its name stands in its place.
+- `timeline.jsonl` puts the model's calls and the clicks and keys the task's page saw in one order. `t` is in
+  seconds from "Start task". The first line says how exactly that moment is known, and how far the test site's
+  clock is ahead of yours. It is written after the task.
+
+An agent sends its whole conversation with every call, so each message is written once, in `new_parts` of the
+call that first had it, under a number. `"messages": {"parts": [[1, 41], [43, 43]]}` means parts 1 to 41, then 43.
+
+What the launcher cannot see is not there: calls over a WebSocket, calls to an address that is not in
+`usage_proxy`, and reasoning the provider does not return. A task taken again after a bad connection has clicks
+only for its last attempt.
 
 ## What it does not do
 
