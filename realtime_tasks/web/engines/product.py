@@ -59,8 +59,9 @@ class ProductEpisode:
         elapsed = self._advance(episode)
         public = self._projection(episode)
         evaluation = self.provider.evaluate(episode["world"])
-        terminal = self.provider.terminal_reason(episode["world"])
         resolved = evaluation["resolved"]
+        # A task's deadline or horizon can come at the very moment it is solved: success has no failure reason.
+        terminal = None if resolved else self.provider.terminal_reason(episode["world"])
         return {
             "ok": True,
             "episode": episode["episode"],
