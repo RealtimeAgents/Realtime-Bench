@@ -30,6 +30,10 @@ jobs:
           errors += [f"realtime_tasks/{k}/{t}: not in public.yaml" for k, t in sorted(packages - listed)]
           errors += [f"realtime_tasks/{k}/{t}: listed in public.yaml but missing" for k, t in sorted(listed - packages)]
 
+          folders = {tuple(f.split("/")[1:3]) for f in files if f.startswith("tasks/") and f.endswith("/task.toml")}
+          errors += [f"tasks/{k}/{t}: not in public.yaml" for k, t in sorted(folders - listed)]
+          errors += [f"tasks/{k}/{t}: listed in public.yaml but missing" for k, t in sorted(listed - folders)]
+
           for kind, task in sorted(packages & listed):
               metadata = tomllib.load(open(f"realtime_tasks/{kind}/{task}/task.toml", "rb")).get("metadata", {})
               for field in ("task_id", "instruction", "evaluation", "description"):

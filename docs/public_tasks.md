@@ -9,6 +9,9 @@ name. Play tasks are adopted open-source desktop games, under their real names, 
 browser through the desktop bridge (`realtime_tasks/game/`, the `desktop_game` adapter,
 [its README](../realtime_tasks/game/desktop_bridge/README.md)).
 
+[`tasks/`](../tasks/README.md) has the same 15 as task folders, for a finished product, a model by its
+name, or a person.
+
 ## Work
 
 | Task | Objective |
