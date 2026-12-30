@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tickmoor Workstation</title>
+  <link rel="stylesheet" href="/assets/{{ scenario }}/style.css">
+</head>
+<body>
+  <div id="overlay"></div>
+  <div id="menus"></div>
+  <div id="workspace">
+    <header id="anchor"></header>
+    <div id="bulletin" role="status" hidden></div>
+    <main id="window"></main>
+    <footer id="footer"></footer>
+  </div>
+  <div id="session-end" role="status" hidden>Session over</div>
+  <div id="feedback" role="alert" hidden></div>
+  <script src="/static/realtime-runtime.js"></script>
+  <script>window.__taskBootstrap={"v0":{{ scenario|tojson }},"v1":{{ episode|tojson }}};</script>
+  <script src="/assets/{{ scenario }}/common.js"></script>
+  <script src="/assets/{{ scenario }}/forms.js"></script>
+  <script src="/assets/{{ scenario }}/views.js"></script>
+  <script src="/assets/{{ scenario }}/app.js"></script>
+</body>
+</html>

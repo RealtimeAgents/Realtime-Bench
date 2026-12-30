@@ -1,0 +1,12 @@
+schema_version = "1.4"
+
+[metadata]
+category = "play"
+source = "pingus 0.7.6-6+b1, pingus-data 0.7.6-6 (Debian trixie); https://github.com/Pingus/pingus/tree/v0.7.6"
+
+[metadata.tide]
+grade = "../grade.py"
+keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Tab", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+# The level ends by itself after 100 s. Only then does the game say how many were saved.
+# The 30 s more are the longest it may stand still for a broken connection.
+say = [{id = "saved", limit_s = 130, goals = [5, 10, 15, 20, 25, 30]}]

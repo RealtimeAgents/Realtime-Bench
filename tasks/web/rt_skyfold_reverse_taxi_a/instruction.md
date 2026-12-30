@@ -1,0 +1,1 @@
+We're on 19R with one rolling and an arrival close in. Switch us to 1L if the 19R tailwind goes over five knots. Keep the close arrival off 19R for the changeover. Keep arrivals and departures separated through the changeover. Once we're switching, give the crew taxiing for 19R the new runway. Get the first arrival down on 1L before releasing any more departures.

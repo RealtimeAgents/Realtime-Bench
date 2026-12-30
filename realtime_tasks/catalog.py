@@ -15,4 +15,6 @@ CATALOG = TaskCatalog(
     suites=ROOT / "sets",
     release_tag="rtbench-v{version}",
     default_suite="public",
+    # The same tasks as folders, for a finished product; only a checkout has them.
+    desktop=ROOT.parent / "tasks",
 )

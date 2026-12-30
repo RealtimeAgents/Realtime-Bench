@@ -148,17 +148,14 @@ Add it to `realtime_tasks/sets/public.yaml`, updating the counts, and to [docs/p
    end unsolved without a setup or verifier error.
 
    ```bash
-   uv run tide run -i <task-id> --agent-card examples/streaming_agent.yaml \
-     --agent-command "python $PWD/examples/streaming_agent.py --env {address} --token {token}" \
-     --ak interaction_mode=streaming
+   uv run tide run --bench realtime-bench --task <task-id> --agent examples/waiting_agent
    ```
 
 4. **Run a strong model**, for example in Claude Code, and read its trajectory in the viewer:
 
    ```bash
-   uv run tide run -i <task-id> -n 1 --agent-card examples/claude_code.yaml \
-     --agent-command "sh $PWD/examples/claude_code.sh {address} {token} MODEL"
-   uv run tide view temp/harbor-jobs --port 18081
+   uv run tide run --bench realtime-bench --task <task-id> --agent ../tide/examples/claude_code.yaml --model MODEL
+   uv run tide view jobs --port 18081
    ```
 
 ## Submit your task

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wrenfield Parks &amp; Recreation</title>
+  <link rel="stylesheet" href="/assets/{{ scenario }}/style.css">
+</head>
+<body>
+<div id="shell">
+  <header id="topbar">
+    <div class="brand" aria-label="Wrenfield Parks and Recreation">
+      <span class="seal" aria-hidden="true"><i></i></span>
+      <span class="wordmark"><strong>Wrenfield</strong><span>Parks &amp; Recreation</span></span>
+    </div>
+    <nav class="topnav" id="topnav" aria-label="Main navigation">
+      <button class="top-button" id="header-home" type="button">HOME</button>
+      <div class="menu-wrap">
+        <div id="search-menu" class="menu top-menu" hidden>
+          <button id="header-activity-search" type="button">Activity Search</button>
+        </div>
+        <button class="top-button caret" id="header-search" type="button" aria-expanded="false" aria-controls="search-menu">SEARCH</button>
+      </div>
+      <button class="top-button" id="header-contact" type="button">CONTACT US</button>
+    </nav>
+    <div class="office-clock" aria-label="Registration office clock">
+      <span>Wrenfield time</span>
+      <strong id="office-time"></strong>
+    </div>
+    <nav class="account-nav" id="account-nav" aria-label="Household navigation">
+      <button class="top-button stacked" id="header-cart" type="button">
+        <span>CHECKOUT</span>
+        <strong><i class="basket" aria-hidden="true"></i><span id="cart-count">CART (0 ITEMS)</span></strong>
+      </button>
+      <div class="menu-wrap">
+        <div id="account-menu" class="menu top-menu account-menu" hidden>
+          <button id="account-registrations" type="button">Activity Registrations</button>
+          <button id="account-receipts" type="button">Receipt History</button>
+        </div>
+        <button class="top-button stacked caret" id="header-account" type="button" aria-expanded="false" aria-controls="account-menu">
+          <span id="household-contact">HOUSEHOLD</span>
+          <strong><i class="person-icon" aria-hidden="true"></i><span id="household-label"></span></strong>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <div id="session-ended" class="system-strip" role="status" hidden>Session over. Registration changes are closed.</div>
+  <div id="system-notice" class="system-strip warning" role="status" hidden></div>
+  <main id="view" aria-label="Registration"><p class="loading">Loading activities…</p></main>
+  <section id="selected-tray" aria-label="Selected Items" hidden></section>
+  <div id="feedback" class="system-strip feedback" role="status" hidden></div>
+</div>
+<div id="modal-root"></div>
+<script src="/static/realtime-runtime.js"></script>
+<script>window.__taskBootstrap={"v0":{{ scenario|tojson }},"v1":{{ episode|tojson }}};</script>
+<script src="/assets/{{ scenario }}/views.js"></script>
+<script src="/assets/{{ scenario }}/app.js"></script>
+</body>
+</html>

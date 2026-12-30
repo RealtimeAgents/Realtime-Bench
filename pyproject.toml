@@ -13,12 +13,6 @@ dependencies = [
     "requests>=2.31",
 ]
 
-[project.optional-dependencies]
-# The agent the run plans in configs/ launch: `uv sync --extra agent`.
-agent = [
-    "realtime-agent @ git+https://github.com/RealtimeAgents/realtime-agent.git@e7e7129570de4c693da7e8958b17fad8ad0f9fbd",
-]
-
 # The task catalog and the adapters that run its tasks, which tide finds through these entry
 # points (tide/tasks/catalog.py, tide/tasks/adapters.py).
 [project.entry-points."tide.task_catalogs"]
@@ -56,4 +50,8 @@ extend-exclude = [
     "realtime_tasks/web/engines/",
     "realtime_tasks/web/app.py",
     "realtime_tasks/preview.py",
+    "tasks/game/*/",
+    "tasks/web/rt_*/",
+    "tasks/web/engines/",
+    "tasks/web/app.py",
 ]

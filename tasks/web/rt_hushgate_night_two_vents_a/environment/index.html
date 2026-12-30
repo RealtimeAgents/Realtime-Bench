@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Alarm · Hushgate</title>
+  <link rel="stylesheet" href="/assets/{{ scenario }}/style.css">
+</head>
+<body>
+<div id="transients"><div id="floating-menu" hidden></div><div id="overlay" hidden></div></div>
+<div id="shell">
+  <aside id="sidebar" aria-label="Sidebar">
+    <div id="brand"></div>
+    <nav id="sidebar-top" aria-label="Main navigation"></nav>
+    <div id="sidebar-bottom"></div>
+  </aside>
+  <div id="workspace">
+    <header id="topbar"></header>
+    <nav id="tabs" aria-label="Alarm panel tabs" hidden></nav>
+    <div id="session-ended" role="status" hidden>Session over. The alarm state is now frozen.</div>
+    <main id="view" aria-label="Alarm dashboard"></main>
+  </div>
+</div>
+<script src="/static/realtime-runtime.js"></script>
+<script>window.__taskBootstrap={"v0":{{ scenario|tojson }},"v1":{{ episode|tojson }}};</script>
+<script src="/assets/{{ scenario }}/icons.js"></script>
+<script src="/assets/{{ scenario }}/app.js"></script>
+<script src="/assets/{{ scenario }}/editors.js"></script>
+<script src="/assets/{{ scenario }}/records.js"></script>
+<script src="/assets/{{ scenario }}/runtime.js"></script>
+</body>
+</html>
