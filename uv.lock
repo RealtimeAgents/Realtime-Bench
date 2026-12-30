@@ -2028,7 +2028,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "flask", specifier = "==3.1.1" },
-    { name = "realtime-tide", git = "https://github.com/RealtimeAgents/tide.git?rev=6f758cc3e8e456b878ce7d978182daf3c8c6b598" },
+    { name = "realtime-tide", git = "https://github.com/RealtimeAgents/tide.git?rev=ceed21fe15704e4e696418d64d819be8bc1e65d9" },
     { name = "requests", specifier = ">=2.31" },
 ]
 
@@ -2038,7 +2038,7 @@ dev = [{ name = "ruff" }]
 [[package]]
 name = "realtime-tide"
 version = "0.1.0"
-source = { git = "https://github.com/RealtimeAgents/tide.git?rev=6f758cc3e8e456b878ce7d978182daf3c8c6b598#6f758cc3e8e456b878ce7d978182daf3c8c6b598" }
+source = { git = "https://github.com/RealtimeAgents/tide.git?rev=ceed21fe15704e4e696418d64d819be8bc1e65d9#ceed21fe15704e4e696418d64d819be8bc1e65d9" }
 dependencies = [
     { name = "harbor" },
     { name = "litellm" },
