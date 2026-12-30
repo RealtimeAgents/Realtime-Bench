@@ -70,7 +70,7 @@ what changes during the episode, what makes it hard, and how success is judged.
 3. Fork [Realtime-Bench](https://github.com/RealtimeAgents/Realtime-Bench) and clone your fork in a
    separate directory. Copy your finished changes there when you're ready to [submit](#submit-your-task).
 
-After you add or change a Web task, run `uv run tide setup` again: it rebuilds the web tasks' image,
+After you add or change a Web task, run `uv run tide setup --env linux` again: it rebuilds the web tasks' image,
 which holds the tasks.
 
 ## Create your task

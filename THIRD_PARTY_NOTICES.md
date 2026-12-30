@@ -23,7 +23,7 @@ definitions are `realtime_tasks/game/desktop_bridge/image/<game>.def`.
 
 ## Games
 
-No file of these games is in this repository. `uv run tide setup` installs each game from Debian
+No file of these games is in this repository. `uv run tide setup --env linux` installs each game from Debian
 into the game's own image, under the game's own licence. The image's labels and
 `/opt/desktop-bridge/packages.txt` record the package versions. Debian's source packages give the
 corresponding source.
