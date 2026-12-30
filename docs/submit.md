@@ -31,31 +31,20 @@ uv run tide run --bench realtime-bench@1.5 --agent configs/agents/my-model.yaml 
 ```
 
 Submit the run as it is. A trial that ends in `error` counts as a failure. A trial that never
-started, for example because its sandbox failed, leaves the job incomplete. `tide upload` refuses
-such a job, so run it again under a new `--job-name`: the same name resumes the job and leaves
-that trial unstarted.
+started, for example because its sandbox failed, leaves the job incomplete, as `tide report` says.
+`tide resume` plays what is missing.
 
 ### Submit to the leaderboard
 
-`tide upload` checks the run against the rules of the leaderboard that takes the suite's runs,
-which the benchmark registers with its task catalog. This checkout does not register the
-leaderboard yet, so `tide upload` refuses the run; until it does, email us (below) to submit.
-
-1. **Get a submission token.** Email **realtime-agents@utlists.utexas.edu** with the model's name
-   and your organization. Put the token we send you in `.env` as `TIDE_SUBMIT_TOKEN`.
-2. **Upload the run:**
-
-   ```bash
-   uv run tide upload temp/harbor-jobs/my-model
-   ```
-
-3. **Open a pull request** to [realtime-agent](https://github.com/RealtimeAgents/realtime-agent)
+1. **Email the run** to **realtime-agents@utlists.utexas.edu**: the model's name, your organization and the job's
+   folder, `temp/harbor-jobs/my-model`, or a link to it. Look through it first: it holds the screen of every task
+   and what the agent wrote down.
+2. **Open a pull request** to [realtime-agent](https://github.com/RealtimeAgents/realtime-agent)
    that adds the [preset](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md#write-a-preset)
    the run used, `configs/models/<name>.yaml`, and a
    [new model API](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/custom_drivers.md#add-a-model-api)
-   if the model needs one. In its description give the submission ID the command printed, the
-   model's deployment revision and reasoning effort, and the name and organization to show on the
-   leaderboard. Keep keys out of it.
+   if the model needs one. In its description give the model's deployment revision and reasoning
+   effort, and the name and organization to show on the leaderboard. Keep keys out of it.
 
 We review the run and the pull request, merge it and add the model to the leaderboard.
 
