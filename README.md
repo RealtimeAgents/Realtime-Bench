@@ -112,15 +112,15 @@ From our earlier studies on the 50 tasks of version 1.0:
 
 ## <a id="test-your-agent"></a>🧪 Test your agent
 
-There are two ways, depending on what you are testing:
+There are two ways:
 
 - **Skydive and its alternatives** (products that work a browser or a computer by themselves):
   take the tasks on our test site, [realtimeagents.org/test](https://realtimeagents.org/test/), in
   your own browser. Nothing to install: the site records and grades every task. The leaderboard needs
   three runs of all 15 tasks; after the third, press "Submit for review" on the results page.
-- **An agent of your own, or a model in Claude Code or Codex:** run the 15 tasks on your own machine
-  three times with [Tide](https://github.com/RealtimeAgents/tide), then submit the three runs:
-  [five steps](https://realtimeagents.org/test/tide/). Tide also tests Skydive and its alternatives, on a desktop of their own.
+- **On your own machine, with [Tide](https://github.com/RealtimeAgents/tide):** test Freefall, Skydive, Agent S and
+  20 more agents as the apps they are, on a native macOS desktop, or on Windows and Linux. Claude Code, Codex and an
+  agent of your own can be tested, too. Run the 15 tasks three times and submit them, [in five steps](https://realtimeagents.org/test/tide/).
 
 ## <a id="quickstart"></a>🚀 Quickstart
 
