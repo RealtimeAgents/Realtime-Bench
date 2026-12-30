@@ -5,6 +5,9 @@ the other licences are in `LICENSES/`. Where a task package's `PROVENANCE.md` sa
 this project's own files, this notice applies: the packages of release 1.5 are kept byte for byte
 so that its `suite_hash` stays the same.
 
+`tasks/web/` and `tasks/game/` have the same tasks once more, as task folders. What is said here of a file
+under `realtime_tasks/web/` or `realtime_tasks/game/` holds for the one of the same name there, too.
+
 ## This project's files under another licence
 
 | Files | Licence | Why |
@@ -20,7 +23,7 @@ definitions are `realtime_tasks/game/desktop_bridge/image/<game>.def`.
 
 ## Games
 
-No file of these games is in this repository. `uv run tide setup` installs each game from Debian
+No file of these games is in this repository. `uv run tide setup --env linux` installs each game from Debian
 into the game's own image, under the game's own licence. The image's labels and
 `/opt/desktop-bridge/packages.txt` record the package versions. Debian's source packages give the
 corresponding source.

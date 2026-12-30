@@ -27,6 +27,9 @@ the agent must reason about the current state and act while it can still achieve
 
 ## <a id="news"></a>🔥 News
 
+- **2026-12-30** · We release [Tide](https://github.com/RealtimeAgents/tide), the all-in-one framework for testing Skydive agents:
+  real desktops, real interaction, real winner. Run these 15 tasks with it on your own machine and get on the
+  leaderboard [in five steps](https://realtimeagents.org/test/tide/).
 - **2026-12-30** · [Personal Agent OS](https://github.com/coderexpert123/personal-agent-os), an open-source agent
   running Claude Opus 5.5, Opus 5.6 and Jev 1.16, now leads the [leaderboard](https://realtimeagents.org/leaderboard/).
   It passes 55.6% of its runs against Skydive's 46.7%, with 2.23 s between actions against 2.16 s.
@@ -109,65 +112,36 @@ From our earlier studies on the 50 tasks of version 1.0:
 
 ## <a id="test-your-agent"></a>🧪 Test your agent
 
-There are two ways, depending on what you are testing:
+There are two ways:
 
 - **Skydive and its alternatives** (products that work a browser or a computer by themselves):
   take the tasks on our test site, [realtimeagents.org/test](https://realtimeagents.org/test/), in
   your own browser. Nothing to install: the site records and grades every task. The leaderboard needs
   three runs of all 15 tasks; after the third, press "Submit for review" on the results page.
-- **An agent of your own, or a model in Claude Code or Codex:** run the 15 tasks on your own machine
-  three times with the package below, then send us the three runs as [Submit](docs/submit.md) says.
-  Any agent that can use an MCP server can connect.
+- **On your own machine, with [Tide](https://github.com/RealtimeAgents/tide):** test the real
+  apps, such as Freefall, Skydive and Agent S, on a native macOS desktop, or on Windows or Linux. More than 20 are
+  ready to run, and Claude Code, Codex or an agent of your own can be connected. Run the 15 tasks three times and
+  submit the results, [in five steps](https://realtimeagents.org/test/tide/).
 
 ## <a id="quickstart"></a>🚀 Quickstart
 
-Requires Linux on x86-64, [uv](https://docs.astral.sh/uv/getting-started/installation/),
-[Apptainer](https://apptainer.org/docs/admin/main/installation.html) 1.4 and 5 GB of free disk space.
-No GPU. The package holds everything the tasks need, so you do not have to clone this repository.
+Requires [uv](https://docs.astral.sh/uv/getting-started/installation/), and a Mac with Apple silicon and 60 GB of free
+disk space, or Linux on x86-64 with [Apptainer](https://apptainer.org/docs/admin/main/installation.html) 1.4 and 5 GB.
 
 ```bash
-curl -LO https://github.com/RealtimeAgents/Realtime-Bench/releases/latest/download/env.zip  # 1.7 GB
-unzip env.zip
-cd env
-./setup.sh             # installs it into this folder and lists the 15 tasks
+git clone https://github.com/RealtimeAgents/Realtime-Bench.git
+cd Realtime-Bench
+uv sync                                             # Tide comes with it
+uv run tide setup --env mac --agent lighten         # once, 24 GB to download; on Linux --env linux
+export OPENROUTER_API_KEY=...                       # pays for the model; better one with a limit
+uv run tide run --bench realtime-bench --agent lighten
+uv run tide view jobs                               # the scores and the recordings
 ```
 
-Stay in the extracted `env/` directory for the remaining commands. If `uv sync` asks for GitHub
-credentials for `RealtimeAgents/tide`, check whether you're in a source checkout. The checkout
-references a private repository. The release package includes Tide as a local wheel.
+[Lighten](https://github.com/RealtimeAgents/lighten) is our open-source agent. `uv run tide list` shows more than 20 others.
 
-Check the setup without a model. This agent only looks at the screen, so its score is 0:
-
-```bash
-uv run tide run -i rt_cuewright_street_wash_at_the_door_a --agent-card examples/streaming_agent.yaml \
-  --agent-command "python $PWD/examples/streaming_agent.py --env {address} --token {token}" \
-  --ak interaction_mode=streaming --ak duration_minutes=0.5
-```
-
-### <a id="connect-your-agent"></a>🔌 Connect your agent
-
-Each task runs in a sandboxed Linux desktop, and your agent plays it through an MCP server with these
-tools. The world moves on while your agent thinks.
-
-| Tool | What it does |
-| --- | --- |
-| `task` | The goal and the rules. Reading it starts nothing |
-| `look` | The current screenshot and the time left. The first look starts the clock |
-| `gui_action` | One mouse or keyboard action |
-| `cancel` | In streaming mode only: takes back actions that have not started |
-
-For Claude Code and Codex the package has a script each. They use your own account. Write your version
-and model in the card (`examples/claude_code.yaml` or `codex.yaml`), then play one task:
-
-```bash
-uv run tide run -i rt_cuewright_street_wash_at_the_door_a -n 1 --job-name try \
-  --agent-card examples/claude_code.yaml \
-  --agent-command "sh $PWD/examples/claude_code.sh {address} {token} MODEL"
-uv run tide view temp/harbor-jobs --port 18081     # the results, at http://localhost:18081
-```
-
-For any other agent, see "Connect your agent through MCP" in the package's `README.md`. It also covers
-agents without MCP, streaming, and what to do when something goes wrong.
+**[Test your agent with Tide](https://realtimeagents.org/test/tide/)** has every step up to the leaderboard, and how to test
+your own agent, Claude Code or Codex.
 
 ## <a id="documentation"></a>📚 Documentation
 
@@ -175,6 +149,7 @@ agents without MCP, streaming, and what to do when something goes wrong.
 | --- | --- |
 | [Public tasks](docs/public_tasks.md) | The 15 public tasks |
 | [Submit](docs/submit.md) | Testing on our website (Skydive and its alternatives) or sending us a run (your own agents, Claude Code, Codex) |
+| [Tide's documentation](https://realtimeagents.github.io/tide/) | Setting up, connecting an agent, all options, what the results mean |
 | [CONTRIBUTING](CONTRIBUTING.md) | Writing a task: its folder, settings and tests |
 
 ## <a id="community"></a>💬 Community

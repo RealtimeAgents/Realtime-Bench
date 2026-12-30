@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuewright</title>
+  <link rel="stylesheet" href="/assets/{{ scenario }}/style.css">
+</head>
+<body>
+<div id="overlay" class="overlay" hidden>
+  <section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></section>
+</div>
+
+<div id="workspace" class="workspace">
+  <header class="titlebar">
+    <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button type="button" id="view-menu-button" class="title-button" aria-expanded="false" aria-controls="view-menu">View <i class="chevron"></i></button>
+    <div class="document-title"><i class="brand-icon" aria-hidden="true"></i><span id="workspace-title">Cuewright</span></div>
+    <div id="view-menu" class="menu view-menu" role="menu" hidden></div>
+  </header>
+
+  <div class="work-area" id="work-area">
+    <aside id="toolbox" class="toolbox" aria-label="Toolbox" hidden>
+      <h2>Toolbox</h2>
+      <div id="toolbox-types"></div>
+    </aside>
+
+    <main id="main-area" class="main-area" aria-label="Cue list">
+      <section id="masthead" class="masthead" aria-label="Masthead">
+        <div class="masthead-top">
+          <button type="button" id="go" class="go" aria-describedby="go-feedback">GO</button>
+          <div class="standby">
+            <div id="standby" aria-label="Standby cue"></div>
+            <textarea id="standby-notes" class="standby-notes" maxlength="320" rows="1" placeholder="Notes" aria-label="Standby cue notes"></textarea>
+            <div id="standby-notes-readonly" class="standby-notes" hidden></div>
+          </div>
+          <div id="go-feedback" class="go-feedback" role="status" hidden></div>
+        </div>
+        <div id="toolbar" class="toolbar" aria-label="Cue types"></div>
+      </section>
+
+      <div class="split-bar" id="masthead-divider"><i></i></div>
+      <div class="cue-head cue-grid" aria-hidden="true">
+        <span></span><span></span><span>Number</span><span>Name</span><span>Target</span>
+        <span>Pre-Wait <i class="wait-arrow"></i></span><span>Duration <i class="wait-arrow"></i></span><span>Post-Wait <i class="wait-arrow"></i></span><span class="center"><i class="flow-arrow"></i></span>
+      </div>
+      <div id="cue-scroll" class="cue-scroll" aria-label="Cue sheet"><div id="cue-rows"></div></div>
+
+      <section id="inspector" class="inspector" aria-label="Cue inspector" hidden>
+        <div class="split-bar"><i></i></div>
+        <div id="inspector-tabs" class="inspector-tabs" aria-label="Inspector tabs"></div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </section>
+    </main>
+
+    <aside id="sidebar" class="sidebar" aria-label="Lists and Active Cues">
+      <div class="global-controls" aria-label="Workspace transport">
+        <button type="button" id="reset" class="global icon-button" aria-label="Reset" title="Reset"><i class="transport-icon reset-icon" aria-hidden="true"></i></button>
+        <button type="button" id="pause-all" class="global icon-button" aria-label="Pause All" title="Pause All"><i class="transport-icon pause-icon" aria-hidden="true"></i></button>
+        <button type="button" id="resume-all" class="global icon-button" aria-label="Resume All" title="Resume All"><i class="transport-icon play-icon" aria-hidden="true"></i></button>
+        <button type="button" id="panic-all" class="global icon-button" aria-label="Panic" title="Panic"><i class="transport-icon panic-icon" aria-hidden="true"></i></button>
+      </div>
+      <div class="sidebar-tabs" aria-label="Sidebar tabs">
+        <button type="button" id="lists-tab" aria-pressed="false">Lists and Carts</button>
+        <button type="button" id="active-tab" aria-pressed="true">Active Cues</button>
+      </div>
+      <div id="active-scroll" class="active-scroll"><div id="active-rows"></div></div>
+      <div id="lists-scroll" class="lists-scroll" hidden><div id="list-rows"></div></div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <div class="segmented">
+        <button type="button" id="edit-mode" aria-pressed="true">Edit</button>
+        <button type="button" id="show-mode" aria-pressed="false">Show</button>
+      </div>
+      <button type="button" id="toggle-toolbox" class="footer-icon icon-button" aria-label="Toolbox" title="Toolbox"><i class="panel-icon toolbox-icon"></i></button>
+      <span id="toolbox-unavailable" class="footer-icon inactive-icon" title="Toolbox unavailable in Show" hidden><i class="panel-icon toolbox-icon"></i></span>
+      <button type="button" id="toggle-masthead" class="footer-icon icon-button" aria-label="Masthead" title="Masthead"><i class="panel-icon masthead-icon"></i></button>
+    </div>
+    <span class="cue-count" id="cue-count"></span>
+    <div class="footer-right">
+      <button type="button" id="warnings" class="footer-icon icon-button" aria-label="Warnings" title="Warnings" hidden><i class="warn-icon"></i></button>
+      <button type="button" id="toggle-inspector" class="footer-icon icon-button" aria-label="Inspector" title="Inspector"><i class="panel-icon inspector-icon"></i></button>
+      <span id="inspector-unavailable" class="footer-icon inactive-icon" title="Inspector unavailable in Show" hidden><i class="panel-icon inspector-icon"></i></span>
+      <button type="button" id="toggle-sidebar" class="footer-icon icon-button" aria-label="Lists and Carts & Active Cues" title="Lists and Carts & Active Cues"><i class="panel-icon sidebar-icon"></i></button>
+      <button type="button" id="settings" class="footer-icon icon-button" aria-label="Workspace Settings" title="Workspace Settings"><i class="gear-icon"></i></button>
+    </div>
+  </footer>
+</div>
+
+<aside class="relay" id="relay" aria-label="Booth relay" hidden>
+  <span class="relay-label"><i class="relay-lamp" aria-hidden="true"></i> Booth relay</span>
+  <strong id="relay-kind"></strong>
+  <span id="relay-text"></span>
+  <time id="relay-time"></time>
+</aside>
+<div id="session-ended" class="session-ended" role="status" hidden>Session over</div>
+
+<script src="/static/realtime-runtime.js"></script>
+<script>window.__taskBootstrap={"v0":{{ scenario|tojson }},"v1":{{ episode|tojson }}};</script>
+<script src="/assets/{{ scenario }}/app.js" type="module"></script>
+</body>
+</html>

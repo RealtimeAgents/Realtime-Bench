@@ -1,0 +1,1 @@
+Please get my younger child into Harbor Inventors Camp for the weeks starting July 26 and August 9. I need full days, 9 to 3 or longer, both weeks. The two weeks open separately. Get each paid for before it fills.

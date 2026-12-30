@@ -1,0 +1,1 @@
+I’m still on the Media Origin outage. If Samir Farah declines the repair request, page the Traffic Engineering primary on call for help with the origin repair while the outage is still live. Keep me assigned.

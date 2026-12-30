@@ -64,13 +64,13 @@ what changes during the episode, what makes it hard, and how success is judged.
 
 ## Development environment setup
 
-1. Install the [package](README.md#quickstart). Check that `./setup.sh` lists the tasks when it finishes.
-2. Work in the extracted `env/` directory. It contains both `realtime_tasks/` and the packaged
-   harness. Run the `uv` commands from this directory. To list the tasks again, run `uv run tide suites`.
-3. Fork [Realtime-Bench](https://github.com/RealtimeAgents/Realtime-Bench) and clone your fork in a
-   separate directory. Copy your finished changes there when you're ready to [submit](#submit-your-task).
+You need Linux on x86-64, with [what the tasks run in](README.md#quickstart).
 
-After you add or change a Web task, run `uv run tide setup` again: it rebuilds the web tasks' image,
+1. Fork [Realtime-Bench](https://github.com/RealtimeAgents/Realtime-Bench) and clone your fork.
+2. In it, run `uv sync` and then `uv run tide setup --env linux`, which builds the images of the tasks.
+   `uv run tide suites` lists what is installed. Run all `uv` commands from this directory.
+
+After you add or change a Web task, run `uv run tide setup --env linux` again: it rebuilds the web tasks' image,
 which holds the tasks.
 
 ## Create your task
@@ -148,17 +148,15 @@ Add it to `realtime_tasks/sets/public.yaml`, updating the counts, and to [docs/p
    end unsolved without a setup or verifier error.
 
    ```bash
-   uv run tide run -i <task-id> --agent-card examples/streaming_agent.yaml \
-     --agent-command "python $PWD/examples/streaming_agent.py --env {address} --token {token}" \
-     --ak interaction_mode=streaming
+   uv run tide run --bench realtime-bench --task <task-id> --agent examples/waiting_agent
    ```
 
-4. **Run a strong model**, for example in Claude Code, and read its trajectory in the viewer:
+4. **Run a strong model**, for example in Claude Code, with a checkout of
+   [Tide](https://github.com/RealtimeAgents/tide) beside this one, and read its trajectory in the viewer:
 
    ```bash
-   uv run tide run -i <task-id> -n 1 --agent-card examples/claude_code.yaml \
-     --agent-command "sh $PWD/examples/claude_code.sh {address} {token} MODEL"
-   uv run tide view temp/harbor-jobs --port 18081
+   uv run tide run --bench realtime-bench --task <task-id> --agent ../tide/examples/claude_code.yaml --model MODEL
+   uv run tide view jobs --port 18081
    ```
 
 ## Submit your task

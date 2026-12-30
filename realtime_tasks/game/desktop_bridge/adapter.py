@@ -19,6 +19,7 @@ import os
 import shlex
 import subprocess
 import time
+from dataclasses import replace
 from pathlib import Path
 
 import requests
@@ -111,6 +112,10 @@ class DesktopGameAdapter(GameAdapter):
     """Builds a BridgeGame from a game package that names its desktop game."""
 
     task_class = BridgeGame
+    # Normal speed only: moved on frame by frame, a game gets about 0.3 s in a real second, too
+    # slow for a world tempo. tide has one declaration for that, so the token and pause clocks go
+    # too.
+    capabilities = replace(GameAdapter.capabilities, pause=False, advance=False)
 
     def load_task(self, source: TaskSource) -> BridgeGame:
         task = super().load_task(source)

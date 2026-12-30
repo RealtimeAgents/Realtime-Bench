@@ -1,0 +1,4 @@
+# What the web tasks share: their page in Chrome. Its server runs on tide's computer, for one task at a time.
+serve:
+  command: [uv, run, serve.py]
+  begin: /begin

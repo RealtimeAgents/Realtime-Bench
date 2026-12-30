@@ -1,0 +1,26 @@
+# The model accounts that `tide run` lets products work on. Copy this file to accounts.yaml, which
+# Git ignores, and keep what you have. No key goes in here.
+default: codex
+accounts:
+  codex:
+    type: codex                  # a ChatGPT plan, through the Codex CLI signed in with it
+    home: ~/.codex               # that sign-in's CODEX_HOME
+    stop_at_percent: 90          # start no episode once this much of the plan is used
+  openrouter:
+    type: openrouter
+    api_key_name: OPENROUTER_API_KEY  # the variable that holds the key
+    # env_file: ~/keys.env       # optional: a file of NAME=value lines that sets it
+  # A model on a server of your own (vLLM, SGLang, Ollama), or of any service that answers as OpenAI's
+  # chat completions. Name it with --model.
+  # mine:
+  #   type: openai
+  #   base_url: http://localhost:8000/v1
+  #   api_key_name: MY_KEY       # left out when the server wants none; env_file as above
+# Optional: who confirms what a product asks before it goes on (https://realtimeagents.github.io/tide/direct.html#when-a-product-asks-first).
+# Tasks with a "not yet" in them ask for one with a small model. That is one on the OpenRouter account
+# above, or the one named here, whose key is in the usual variable, such as ANTHROPIC_API_KEY.
+# simulated_user:
+#   model: anthropic/claude-haiku-5.5
+#   api_key_name: MY_KEY                   # optional: another variable; env_file as above
+#   base_url: http://localhost:11434/v1    # optional: a model that runs here, as openai/NAME
+#   waits_s: 1

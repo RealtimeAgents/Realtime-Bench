@@ -1,0 +1,4 @@
+serve:
+  image: ../../desktop_bridge/image/frozen_bubble.def
+  command: [python3, /opt/desktop-bridge/serve.py, frozen_bubble, level50]
+  begin: /begin
