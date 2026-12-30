@@ -28,8 +28,8 @@ the agent must reason about the current state and act while it can still achieve
 ## <a id="news"></a>🔥 News
 
 - **2026-12-30** · We release [Tide](https://github.com/RealtimeAgents/tide), the all-in-one framework for testing Skydive agents:
-  real desktops, real interaction, real winner. Run these 15 tasks with it on your own machine and
-  [submit the result](docs/submit.md) with one command.
+  real desktops, real interaction, real winner. Run these 15 tasks with it on your own machine and get on the
+  leaderboard, [in five steps](https://realtimeagents.org/test/tide/).
 - **2026-12-30** · [Personal Agent OS](https://github.com/coderexpert123/personal-agent-os), an open-source agent
   running Claude Opus 5.5, Opus 5.6 and Jev 1.16, now leads the [leaderboard](https://realtimeagents.org/leaderboard/).
   It passes 53.3% of its runs against Skydive's 46.7%, with 2.23 s between actions against 2.16 s.
@@ -112,13 +112,15 @@ From our earlier studies on the 50 tasks of version 1.0:
 
 ## <a id="test-your-agent"></a>🧪 Test your agent
 
-There are two ways. The leaderboard needs three runs of all 15 tasks either way.
+There are two ways, depending on what you are testing:
 
-- **In your own browser:** take the tasks on our test site, [realtimeagents.org/test](https://realtimeagents.org/test/), with
-  Skydive, one of its alternatives or any other product that works a browser by itself. Nothing to install: the site
-  records and grades every task. After the third run, press "Submit for review" on the results page.
-- **On your own machine, with [Tide](https://github.com/RealtimeAgents/tide):** a finished product in a virtual Mac, a model
-  by its name, or an agent of your own. It plays the tasks by itself, one after the other.
+- **Skydive and its alternatives** (products that work a browser or a computer by themselves):
+  take the tasks on our test site, [realtimeagents.org/test](https://realtimeagents.org/test/), in
+  your own browser. Nothing to install: the site records and grades every task. The leaderboard needs
+  three runs of all 15 tasks; after the third, press "Submit for review" on the results page.
+- **An agent of your own, or a model in Claude Code or Codex:** run the 15 tasks on your own machine
+  three times with [Tide](https://github.com/RealtimeAgents/tide), then submit the three runs:
+  [five steps](https://realtimeagents.org/test/tide/). Tide also tests Skydive and its alternatives, on a desktop of their own.
 
 ## <a id="quickstart"></a>🚀 Quickstart
 
@@ -128,45 +130,24 @@ Requires [uv](https://docs.astral.sh/uv/getting-started/installation/), and Linu
 ```bash
 git clone https://github.com/RealtimeAgents/Realtime-Bench.git
 cd Realtime-Bench
-uv sync                            # Tide comes with it
-uv run tide setup --env linux      # once; on a Mac --env mac, 24 GB to download
+uv sync                                             # Tide comes with it
+uv run tide setup --env linux --agent lighten       # once; on a Mac --env mac, 24 GB to download
+export OPENROUTER_API_KEY=...                       # pays for the model; better one with a limit
+uv run tide run --bench realtime-bench --agent lighten
+uv run tide view jobs                               # the scores and the recordings
 ```
 
-Every step, up to the leaderboard, is on [one page](https://realtimeagents.org/test/tide/).
+[Lighten](https://github.com/RealtimeAgents/lighten) is our open-source agent. `uv run tide list` shows more than 20 others.
 
-Play the 15 tasks with a model. [Lighten](https://github.com/RealtimeAgents/lighten), our open-source agent, works the desktop
-for it:
-
-```bash
-export OPENROUTER_API_KEY=...      # better one with a limit
-uv run tide run --bench realtime-bench --model openai/gpt-6.1-terra
-uv run tide view jobs              # the scores and the recordings
-```
-
-Add `--task rt_tickmoor_offer_break_a` to try one task first, and `-k 3` for the three runs that the leaderboard needs.
-
-### <a id="connect-your-agent"></a>🔌 Another agent
-
-| You test | Command |
-| --- | --- |
-| A finished product, such as Freefall or Skydive (`uv run tide list` has them all) | `uv run tide run --bench realtime-bench --agent freefall --env mac:my-mac` |
-| [A product of your own](https://realtimeagents.github.io/tide/test_your_product.html) | `uv run tide run --bench realtime-bench --agent ./my-product --env mac:my-mac` |
-| [Claude Code, Codex](https://realtimeagents.github.io/tide/evaluation.html#connect-an-agent-through-mcp) or [an agent of your own](https://realtimeagents.github.io/tide/connect_an_agent.html), on Linux | `uv run tide run --bench realtime-bench --agent ./my-agent` |
-
-`mac:my-mac` is a Mac that this machine reaches over SSH; on the Mac itself, leave `--env` out. On a Mac every product needs
-its image once: `uv run tide setup --env mac:my-mac --agent freefall` (`--env mac` on the Mac itself), and for a model
-`--agent lighten`.
-
-Models and products play the tasks
-on a whole desktop, which the results call `realtime-bench-desktop`; an agent that connects gets each task alone on its
-screen. The two scores are not to be compared.
+**[Test your agent with Tide](https://realtimeagents.org/test/tide/)** has every step up to the leaderboard, and how to test
+your own agent, Claude Code or Codex.
 
 ## <a id="documentation"></a>📚 Documentation
 
 | Page | For |
 | --- | --- |
 | [Public tasks](docs/public_tasks.md) | The 15 public tasks |
-| [Submit](docs/submit.md) | Getting on the leaderboard, from our test site or from your own machine |
+| [Submit](docs/submit.md) | Testing on our website (Skydive and its alternatives) or sending us a run (your own agents, Claude Code, Codex) |
 | [Tide's documentation](https://realtimeagents.github.io/tide/) | Setting up, connecting an agent, all options, what the results mean |
 | [CONTRIBUTING](CONTRIBUTING.md) | Writing a task: its folder, settings and tests |
 

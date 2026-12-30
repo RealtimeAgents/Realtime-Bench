@@ -31,7 +31,7 @@ launcher was used, because an agent without it has to remember an instruction it
 
 ## Run the tasks on your own machine
 
-[Set it up](../README.md#quickstart) and play all 15 tasks three times, with the default settings and the same agent, model
+[Every step on one page](https://realtimeagents.org/test/tide/). In short: [set it up](../README.md#quickstart) and play all 15 tasks three times, with the default settings and the same agent, model
 and version. Then pack the runs and upload the package:
 
 ```bash
