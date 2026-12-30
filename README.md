@@ -125,15 +125,14 @@ There are two ways:
 
 ## <a id="quickstart"></a>🚀 Quickstart
 
-Requires [uv](https://docs.astral.sh/uv/getting-started/installation/), and Linux on x86-64 with
-[Apptainer](https://apptainer.org/docs/admin/main/installation.html) 1.4 and 5 GB of free disk space, or a Mac with
-Apple silicon and 60 GB.
+Requires [uv](https://docs.astral.sh/uv/getting-started/installation/), and a Mac with Apple silicon and 60 GB of free
+disk space, or Linux on x86-64 with [Apptainer](https://apptainer.org/docs/admin/main/installation.html) 1.4 and 5 GB.
 
 ```bash
 git clone https://github.com/RealtimeAgents/Realtime-Bench.git
 cd Realtime-Bench
 uv sync                                             # Tide comes with it
-uv run tide setup --env linux --agent lighten       # once; on a Mac --env mac, 24 GB to download
+uv run tide setup --env mac --agent lighten         # once, 24 GB to download; on Linux --env linux
 export OPENROUTER_API_KEY=...                       # pays for the model; better one with a limit
 uv run tide run --bench realtime-bench --agent lighten
 uv run tide view jobs                               # the scores and the recordings
