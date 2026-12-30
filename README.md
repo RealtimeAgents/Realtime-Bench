@@ -29,7 +29,7 @@ the agent must reason about the current state and act while it can still achieve
 
 - **2026-12-30** · We release [Tide](https://github.com/RealtimeAgents/tide), the all-in-one framework for testing Skydive agents:
   real desktops, real interaction, real winner. Run these 15 tasks with it on your own machine and get on the
-  leaderboard, [in five steps](https://realtimeagents.org/test/tide/).
+  leaderboard [in five steps](https://realtimeagents.org/test/tide/).
 - **2026-12-30** · [Personal Agent OS](https://github.com/coderexpert123/personal-agent-os), an open-source agent
   running Claude Opus 5.5, Opus 5.6 and Jev 1.16, now leads the [leaderboard](https://realtimeagents.org/leaderboard/).
   It passes 53.3% of its runs against Skydive's 46.7%, with 2.23 s between actions against 2.16 s.
@@ -118,14 +118,16 @@ There are two ways:
   take the tasks on our test site, [realtimeagents.org/test](https://realtimeagents.org/test/), in
   your own browser. Nothing to install: the site records and grades every task. The leaderboard needs
   three runs of all 15 tasks; after the third, press "Submit for review" on the results page.
-- **On your own machine, with [Tide](https://github.com/RealtimeAgents/tide):** test Freefall, Skydive, Agent S and
-  20 more agents as the apps they are, on a native macOS desktop, or on Windows and Linux. Claude Code, Codex and an
-  agent of your own can be tested, too. Run the 15 tasks three times and submit them, [in five steps](https://realtimeagents.org/test/tide/).
+- **On your own machine, with [Tide](https://github.com/RealtimeAgents/tide):** test the real
+  apps, such as Freefall, Skydive and Agent S, on a native macOS desktop, or on Windows or Linux. More than 20 are
+  ready to run, and Claude Code, Codex or an agent of your own can be connected. Run the 15 tasks three times and
+  submit the results, [in five steps](https://realtimeagents.org/test/tide/).
 
 ## <a id="quickstart"></a>🚀 Quickstart
 
 Requires [uv](https://docs.astral.sh/uv/getting-started/installation/), and Linux on x86-64 with
-[Apptainer](https://apptainer.org/docs/admin/main/installation.html) 1.4 or a Mac with Apple silicon.
+[Apptainer](https://apptainer.org/docs/admin/main/installation.html) 1.4 and 5 GB of free disk space, or a Mac with
+Apple silicon and 60 GB.
 
 ```bash
 git clone https://github.com/RealtimeAgents/Realtime-Bench.git

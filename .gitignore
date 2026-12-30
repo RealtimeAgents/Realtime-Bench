@@ -47,6 +47,8 @@ htmlcov/
 # Temporary files
 temp/
 jobs/
+/packages/
+/accounts.yaml
 
 # Operating system files
 .DS_Store
