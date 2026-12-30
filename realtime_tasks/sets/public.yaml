@@ -1,6 +1,6 @@
 suite_id: public
 version: "1.5"
-suite_hash: aee2fb0b513417e7bae7c3e007503a9f641baf1f7c4d41e9fed3b1b20991ea40
+suite_hash: 78aea71866062db936a9336a02bbb5344d99d9c05f485b8736a8751ae78bab31
 expected_total: 15
 expected_counts:
   work: 5
