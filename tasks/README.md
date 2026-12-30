@@ -5,7 +5,7 @@ The [public tasks](../docs/public_tasks.md) of Realtime-Bench 1.5 once more, eac
 anybody: a finished product, a model by its name, an agent of your own, or yourself.
 
 ```bash
-uv run tide run --mac my-mac --product freefall --task tasks/web --task tasks/game
+uv run tide run --env mac:my-mac --agent freefall --task tasks/web --task tasks/game
 uv run tide run --model openai/gpt-6.1-terra --task tasks/web/rt_tickmoor_offer_break_a
 uv run tide human --task tasks/game/nibbles_level1_eat3
 ```
