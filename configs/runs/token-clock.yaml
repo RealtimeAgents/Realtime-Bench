@@ -1,8 +1,7 @@
 # The token clock at 64 output tokens per frame, a comparison setting.
 suite: public
 agents:
-  - card: configs/agents/claude-opus-5.yaml
-    command: realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}
+  - configs/agents/claude-opus-5.yaml
 runtime:
   seed: 42
   clock_mode: token

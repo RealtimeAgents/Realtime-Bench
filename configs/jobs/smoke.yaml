@@ -1,4 +1,4 @@
-# Harbor job configuration: `uv run tide run -c configs/jobs/smoke.yaml --agent-card CARD`.
+# Harbor job configuration: `uv run tide run -c configs/jobs/smoke.yaml --agent AGENT`.
 # tide supplies the agent, environment and results directory when omitted.
 datasets:
   - path: realtime_tasks/game

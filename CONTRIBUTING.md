@@ -155,9 +155,7 @@ Add it to `realtime_tasks/sets/public.yaml`, updating the counts, and to [docs/p
    end unsolved without a setup or verifier error.
 
    ```bash
-   uv run tide run --agent-card examples/waiting_agent/card.yaml \
-     --agent-command "python examples/waiting_agent/agent.py --env {address} --token {token}" \
-     -i <task-id>
+   uv run tide run --bench realtime-bench --task <task-id> --agent examples/waiting_agent
    ```
 
 4. **Run a strong model** and read its trajectory in the viewer
@@ -165,9 +163,7 @@ Add it to `realtime_tasks/sets/public.yaml`, updating the counts, and to [docs/p
 
    ```bash
    uv run realtime-agent card --model "provider/model-id" --output configs/agents/strong.yaml
-   uv run tide run --agent-card configs/agents/strong.yaml \
-     --agent-command "realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}" \
-     -i <task-id>
+   uv run tide run --bench realtime-bench --task <task-id> --agent configs/agents/strong.yaml
    uv run tide view ./temp/harbor-jobs --port 18081
    ```
 

@@ -45,8 +45,7 @@ Make the card of a model, run the public suite with it, then view the results:
 
 ```bash
 uv run realtime-agent card --model gemini-3.8-flash --output configs/agents/gemini-3.8-flash.yaml
-uv run tide run --bench realtime-bench --agent-card configs/agents/gemini-3.8-flash.yaml \
-  --agent-command "realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}"
+uv run tide run --bench realtime-bench --agent configs/agents/gemini-3.8-flash.yaml
 uv run tide view ./temp/harbor-jobs --port 18081
 ```
 
@@ -61,8 +60,7 @@ waits at every decision, so each task ends unsolved (reward 0) at no cost.
 ```bash
 uv run tide run --bench realtime-bench \
   --task nibbles_level1_eat3 --task rt_campfinch_fernbar_cue_split_a \
-  --agent-card examples/waiting_agent/card.yaml \
-  --agent-command "python examples/waiting_agent/agent.py --env {address} --token {token}"
+  --agent examples/waiting_agent
 ```
 
 ## Documentation

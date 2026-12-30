@@ -1,0 +1,10 @@
+# examples/waiting_agent/agent.py as an agent: no model, the default page structure, no tools.
+name: waiting-agent
+version: "1.0"
+models: []
+observation: som
+reports_output_tokens: false
+tools: []
+settings:
+  action: wait 1 s at every decision
+command: python {folder}/agent.py --env {address} --token {token}

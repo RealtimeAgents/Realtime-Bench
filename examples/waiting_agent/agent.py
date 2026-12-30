@@ -3,9 +3,8 @@ and answers every turn-based decision with a one-second wait, until the episode 
 model and costs nothing, so it checks that a task sets up, runs and is scored; it never solves
 one (reward 0).
 
-    uv run tide run --agent-card examples/waiting_agent/card.yaml \
-      --agent-command "python examples/waiting_agent/agent.py --env {address} --token {token}" \
-      -i nibbles_level1_eat3
+    uv run tide run --bench realtime-bench --task nibbles_level1_eat3 \
+      --agent examples/waiting_agent
 
 It uses only the standard library and speaks Tide's environment protocol (tide/protocol,
 tide/interface/server.py) over HTTP.

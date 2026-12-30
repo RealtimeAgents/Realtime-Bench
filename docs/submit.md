@@ -27,9 +27,7 @@ Make your agent's card ([README](../README.md#quickstart)), then run the public 
 default settings:
 
 ```bash
-CARD=configs/agents/my-model.yaml
-AGENT="realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}"
-uv run tide run --bench realtime-bench@1.5 --agent-card $CARD --agent-command "$AGENT" --job-name my-model
+uv run tide run --bench realtime-bench@1.5 --agent configs/agents/my-model.yaml --job-name my-model
 ```
 
 Submit the run as it is. A trial that ends in `error` counts as a failure. A trial that never

@@ -107,3 +107,4 @@ settings:
   provider_output_limit:
     parameter: max_tokens
     uncapped_value: 128000
+command: realtime-agent run --env {address} --token {token} --run-dir {agent_dir} --card {card}
