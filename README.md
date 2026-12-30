@@ -68,6 +68,7 @@ uv run tide run --bench realtime-bench \
 | Page | For |
 | --- | --- |
 | [Public tasks](docs/public_tasks.md) | The 15 public tasks |
+| [Tasks as folders](tasks/README.md) | The same 15 for a finished product on your own machine, a model by its name, or a person |
 | [Submit](docs/submit.md) | Testing on our website (Skydive and its alternatives) or submitting a run (models and your own agents) |
 | [CONTRIBUTING](CONTRIBUTING.md) | Writing a task: its package, `[metadata.tide]` and tests |
 | Tide: [running evaluations][tide-eval], [reference][tide-ref] | Running an agent, run options, clocks, lanes, results |

@@ -1,0 +1,4 @@
+serve:
+  image: ../../desktop_bridge/image/quadrapassel.def
+  command: [python3, /opt/desktop-bridge/serve.py, quadrapassel, d5_seed7]
+  begin: /begin

@@ -5,6 +5,9 @@ the other licences are in `LICENSES/`. Where a task package's `PROVENANCE.md` sa
 this project's own files, this notice applies: the packages of release 1.5 are kept byte for byte
 so that its `suite_hash` stays the same.
 
+`tasks/web/` and `tasks/game/` have the same tasks once more, as task folders. What is said here of a file
+under `realtime_tasks/web/` or `realtime_tasks/game/` holds for the one of the same name there, too.
+
 ## This project's files under another licence
 
 | Files | Licence | Why |
