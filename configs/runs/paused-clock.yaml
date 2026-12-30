@@ -1,10 +1,11 @@
-# The pause clock: the token clock with tokens_per_frame unlimited, a comparison setting.
-suite: public
+# The pause clock: the world waits while the agent thinks. For comparisons.
+datasets:
+  - name: realtime-bench
 agents:
-  - configs/agents/claude-opus-5.yaml
-runtime:
-  seed: 42
-  clock_mode: token
-  fps: 1
-  duration_minutes: 5
+  - name: configs/agents/claude-opus-5.yaml
+tide:
+  clock: token
   tokens_per_frame: unlimited
+  duration_minutes: 5
+  fps: 1
+  seed: 42

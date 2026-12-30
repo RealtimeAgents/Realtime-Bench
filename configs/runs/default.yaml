@@ -1,15 +1,13 @@
-# Default evaluation plan: the public suite on the wall clock, the leaderboard's settings.
-# Each agent is its file, as for tide run --agent; make one with
-# `realtime-agent card --model MODEL --output configs/agents/MODEL.yaml` (README.md).
-# See paused-clock.yaml and token-clock.yaml for comparison protocols.
-
-suite: public
-
+# The whole bench on the wall clock, with the leaderboard's settings.
+#   uv run tide run -c configs/runs/default.yaml
+# Make your agent's file with `realtime-agent card --model MODEL --output configs/agents/my-model.yaml` (README.md).
+# paused-clock.yaml and token-clock.yaml are for comparisons.
+datasets:
+  - name: realtime-bench
 agents:
-  - configs/agents/my-model.yaml
-
-runtime:
-  seed: 42
-  clock_mode: wall
-  fps: 1
+  - name: configs/agents/my-model.yaml
+tide:
+  clock: wall
   duration_minutes: 5
+  fps: 1
+  seed: 42

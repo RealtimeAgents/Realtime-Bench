@@ -1,0 +1,7 @@
+# Two tasks, a game and a web page, to see that everything works.
+#   uv run tide run -c configs/runs/smoke.yaml
+datasets:
+  - name: realtime-bench
+    task_names: [nibbles_level1_eat3, rt_campfinch_fernbar_cue_split_a]
+agents:
+  - name: configs/agents/my-model.yaml

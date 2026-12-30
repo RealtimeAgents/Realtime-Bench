@@ -1,10 +1,11 @@
-# The token clock at 64 output tokens per frame, a comparison setting.
-suite: public
+# The token clock: a frame lasts 64 output tokens. For comparisons.
+datasets:
+  - name: realtime-bench
 agents:
-  - configs/agents/claude-opus-5.yaml
-runtime:
-  seed: 42
-  clock_mode: token
-  fps: 1
-  duration_minutes: 5
+  - name: configs/agents/claude-opus-5.yaml
+tide:
+  clock: token
   tokens_per_frame: 64
+  duration_minutes: 5
+  fps: 1
+  seed: 42

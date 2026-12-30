@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# The agent the run plans in configs/ launch: `uv sync --extra agent`.
+# The agent that the files in configs/runs name: `uv sync --extra agent`.
 agent = [
     "realtime-agent @ git+https://github.com/RealtimeAgents/realtime-agent.git@e7e7129570de4c693da7e8958b17fad8ad0f9fbd",
 ]

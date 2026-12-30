@@ -33,7 +33,7 @@ Requires Linux, [uv](https://docs.astral.sh/uv/), and Apptainer with fakeroot.
 ```bash
 git clone https://github.com/RealtimeAgents/Realtime-Bench.git realtime-bench
 cd realtime-bench
-uv sync --extra agent  # Tide, and realtime-agent for the run plans in configs/
+uv sync --extra agent  # Tide, and realtime-agent for the files in configs/runs
 uv run tide setup      # build the sandbox, the web tasks' server image and the games' images; takes a while
 cp .env.example .env   # then add your provider's API key
 ```
@@ -50,8 +50,8 @@ uv run tide view ./temp/harbor-jobs --port 18081
 ```
 
 `--model` takes one of realtime-agent's presets, your own model in `configs/models/<name>.yaml`
-([write a preset][agent-preset]), or a LiteLLM `provider/model-id`. The run plans in
-[`configs/runs/`](configs/runs) name the suite, the run settings and the agents
+([write a preset][agent-preset]), or a LiteLLM `provider/model-id`. The files in
+[`configs/runs/`](configs/runs) have a whole run each: the tasks, the agent and the settings
 (`uv run tide run -c configs/runs/default.yaml`).
 
 To check the setup without a model, run the scripted [waiting agent](examples/waiting_agent): it
