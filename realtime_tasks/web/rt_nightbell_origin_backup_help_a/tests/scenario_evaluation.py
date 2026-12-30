@@ -35,7 +35,8 @@ def primary_paged(world, env, task, facts, decline):
                     delivery_at = at
             continue
 
-        delivered = delivery_at == at
+        # A notification's time went through the epoch and back, which rounds a fractional `at`.
+        delivered = delivery_at == env.now_at(world, at) - world["epoch"]
         delivery_at = None
         if record["kind"] == "command":
             if record["name"] == "add_responders":
