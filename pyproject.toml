@@ -5,7 +5,7 @@ description = "Realtime-Bench's tasks: real-time web and game environments, run 
 requires-python = ">=3.12"
 dependencies = [
     # The harness: sandbox, runner, clock referee and records, and the `tide` command.
-    "realtime-tide @ git+https://github.com/RealtimeAgents/tide.git@c7e12cdcccbf0f6e658b52ebb6ac9f3f7b922115",
+    "realtime-tide @ git+https://github.com/RealtimeAgents/tide.git@6f758cc3e8e456b878ce7d978182daf3c8c6b598",
     # The web tasks' server (realtime_tasks/web/app.py), which realtime_tasks/preview.py also
     # starts on the host; its image pins its own (realtime_tasks/web/image/).
     "Flask==3.1.1",
