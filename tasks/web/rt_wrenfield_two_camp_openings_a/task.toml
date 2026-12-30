@@ -11,6 +11,7 @@ build_timeout_sec = 600
 network_mode = "public"
 
 [metadata]
+category = "life"
 task_id = "rt_wrenfield_two_camp_openings_a"
 scenario = "rt_wrenfield_two_camp_openings_a"
 description = "A parent wants full-day attendance in two separately opening camp terms, each receiving its own competing demand."

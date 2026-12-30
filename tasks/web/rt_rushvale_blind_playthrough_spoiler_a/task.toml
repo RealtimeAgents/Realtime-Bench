@@ -11,6 +11,7 @@ build_timeout_sec = 600
 network_mode = "public"
 
 [metadata]
+category = "work"
 task_id = "rt_rushvale_blind_playthrough_spoiler_a"
 scenario = "rt_rushvale_blind_playthrough_spoiler_a"
 description = "The broadcaster has put chat aside for a blind kart run. A moderator removes a held shortcut spoiler before anyone sees it in chat."

@@ -11,6 +11,7 @@ build_timeout_sec = 600
 network_mode = "public"
 
 [metadata]
+category = "life"
 task_id = "rt_tickmoor_offer_break_a"
 scenario = "rt_tickmoor_offer_break_a"
 description = "A momentum trader wants an entry after the breakout while the regular session is still open. The inside offer steps higher within the cap."

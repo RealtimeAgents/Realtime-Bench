@@ -11,6 +11,7 @@ build_timeout_sec = 600
 network_mode = "public"
 
 [metadata]
+category = "work"
 task_id = "rt_skyfold_reverse_taxi_a"
 scenario = "rt_skyfold_reverse_taxi_a"
 description = "The 19R tailwind builds past the runway-change threshold as the last departure rolls. The close arrival may go around behind it. Keep the climb-outs separated, move the 19R taxi queue to 1L, and protect the first landing on 1L."

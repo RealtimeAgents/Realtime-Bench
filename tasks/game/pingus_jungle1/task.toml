@@ -1,7 +1,7 @@
 schema_version = "1.4"
 
 [metadata]
-category = "game"
+category = "play"
 source = "pingus 0.7.6-6+b1, pingus-data 0.7.6-6 (Debian trixie); https://github.com/Pingus/pingus/tree/v0.7.6"
 
 [metadata.tide]

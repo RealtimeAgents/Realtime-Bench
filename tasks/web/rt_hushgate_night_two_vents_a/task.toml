@@ -11,6 +11,7 @@ build_timeout_sec = 600
 network_mode = "public"
 
 [metadata]
+category = "life"
 task_id = "rt_hushgate_night_two_vents_a"
 scenario = "rt_hushgate_night_two_vents_a"
 description = "Two separate rooms each have a contact change during the same Night countdown. At completion, only the two actually opened windows are excluded."

@@ -1,7 +1,7 @@
 schema_version = "1.4"
 
 [metadata]
-category = "game"
+category = "play"
 source = "gnome-nibbles 1:4.2.2-1 (Debian trixie, snapshot 2026-12-09); https://gitlab.gnome.org/GNOME/gnome-nibbles/-/tree/4.2.2"
 
 [metadata.tide]
