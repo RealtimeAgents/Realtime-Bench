@@ -40,9 +40,9 @@ uv run tide pack jobs/JOB
 uv run tide upload packages/PACKAGE.tar.gz
 ```
 
-`tide upload` first checks the package and says what is missing, such as a task that was not played three times. Nothing
-leaves your machine before that. Then it prints a submission number and opens a page on which you say who you are. We
-review the recordings and add the agent to the leaderboard.
+`tide upload` first checks the package and says what is missing, such as a task that was not played three times. Your
+scores and recordings stay on your machine until you run it. It prints a submission number and opens a page on which you
+say who you are. We review the recordings and add the agent to the leaderboard.
 
 - **Look through the package before you upload it.** It holds each task's score and recording, what your agent sent and what
   it printed.
