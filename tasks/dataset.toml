@@ -1,0 +1,8 @@
+# Which bench this folder is, in Harbor's form: `tide run --bench realtime-bench` plays it with a finished product.
+[dataset]
+name = "realtimeagents/realtime-bench-desktop"
+version = "1.5"
+description = "The 15 public tasks of Realtime-Bench 1.5 on a whole desktop, for finished products"
+
+[metadata.tide]
+hash = "sha256:646fa9754f198df4a7ba140f77cbdb8d7e1197b5ca528bd55c56fdd179553363"  # of the tasks as released; `tide suites` prints today's

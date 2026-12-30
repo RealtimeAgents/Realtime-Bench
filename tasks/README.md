@@ -5,7 +5,7 @@ The [public tasks](../docs/public_tasks.md) of Realtime-Bench 1.5 once more, eac
 anybody: a finished product, a model by its name, an agent of your own, or yourself.
 
 ```bash
-uv run tide run --env mac:my-mac --agent freefall --task tasks/web --task tasks/game
+uv run tide run --env mac:my-mac --agent freefall --bench realtime-bench -k 3
 uv run tide run --model openai/gpt-6.1-terra --task tasks/web/rt_tickmoor_offer_break_a
 uv run tide human --task tasks/game/nibbles_level1_eat3
 ```
@@ -18,5 +18,10 @@ uv run tide human --task tasks/game/nibbles_level1_eat3
 What is asked, the time there is and what counts as done are the same as in the packages of release 1.5
 (`realtime_tasks/`). What stands around the task is not: here it lies in an ordinary Chrome window on a whole
 desktop, its world runs in real time alone, and a game that was not won still has the share of its goal that
-was reached. So do not set a score from here beside one from there. The leaderboard's runs
-(`tide run --bench realtime-bench`) are played with the packages, which stay as they are.
+was reached. So do not set a score from here beside one from there: the results call these tasks
+`realtime-bench-desktop`. `tide run --bench realtime-bench` plays them with a finished product, which lives on a
+desktop, and the packages with a model or an agent that connects; `--bench realtime-bench-desktop`, or the path of this
+folder, is these for anybody.
+
+[`dataset.toml`](dataset.toml) says so, with a hash of the tasks as released. After a change to a task `tide suites`
+prints another; a new release writes it there, with its version.
