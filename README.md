@@ -27,8 +27,8 @@ the agent must reason about the current state and act while it can still achieve
 
 ## <a id="news"></a>🔥 News
 
-- **2026-12-30** · [Tide](https://github.com/RealtimeAgents/tide), the framework that runs these tasks, is open source. Test
-  Skydive and its alternatives, a model or your own agent on real macOS, Windows and Linux desktops, and
+- **2026-12-30** · We release [Tide](https://github.com/RealtimeAgents/tide), the all-in-one framework for testing Skydive agents:
+  real desktops, real interaction, real winner. Run these 15 tasks with it on your own machine and
   [submit the result](docs/submit.md) with one command.
 - **2026-12-30** · [Personal Agent OS](https://github.com/coderexpert123/personal-agent-os), an open-source agent
   running Claude Opus 5.5, Opus 5.6 and Jev 1.16, now leads the [leaderboard](https://realtimeagents.org/leaderboard/).
