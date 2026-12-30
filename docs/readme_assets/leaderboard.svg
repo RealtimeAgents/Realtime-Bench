@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -10 1119 566" role="img" aria-label="Pass^3 versus time per step">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -10 1119 566" role="img" aria-label="Pass^3 versus time">
 <rect x="-12" y="-10" width="1119" height="566" fill="#fff"/>
 <style>
 text{font:12px Arial,Helvetica,sans-serif}
@@ -42,7 +42,7 @@ text{font:12px Arial,Helvetica,sans-serif}
 <path class="line" d="M181.6 502V369.3H337.5V338.7H1090"/>
 <path class="frame" d="M52 32V502H1090"/>
 <text class="title" transform="translate(11 267) rotate(-90)" text-anchor="middle">PASS^3</text>
-<text class="title" x="571" y="544" text-anchor="middle">TIME PER STEP</text>
+<text class="title" x="571" y="544" text-anchor="middle">TIME</text>
 <rect class="plate" x="344.5" y="331.7" width="51.4" height="14"/>
 <rect class="plate" x="188.6" y="362.3" width="63.3" height="14"/>
 <rect class="plate" x="591.9" y="408.7" width="188.3" height="14"/>
