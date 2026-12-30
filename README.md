@@ -28,7 +28,7 @@ the agent must reason about the current state and act while it can still achieve
 ## <a id="news"></a>🔥 News
 
 - **2026-12-30** · [Tide](https://github.com/RealtimeAgents/tide), the framework that runs these tasks, is open source. Test
-  Skydive and its alternatives, a model or your own agent on real macOS and Linux desktops, and
+  Skydive and its alternatives, a model or your own agent on real macOS, Windows and Linux desktops, and
   [submit the result](docs/submit.md) with one command.
 - **2026-12-30** · [Personal Agent OS](https://github.com/coderexpert123/personal-agent-os), an open-source agent
   running Claude Opus 5.5, Opus 5.6 and Jev 1.16, now leads the [leaderboard](https://realtimeagents.org/leaderboard/).
@@ -148,8 +148,8 @@ Add `--task rt_tickmoor_offer_break_a` to try one task first, and `-k 3` for the
 | You test | Command |
 | --- | --- |
 | A finished product, such as Freefall or Skydive (`uv run tide list` has them all) | `uv run tide run --bench realtime-bench --agent freefall --env mac:my-mac` |
-| [A product of your own](https://realtimeagents.github.io/tide/test_your_product/) | `uv run tide run --bench realtime-bench --agent ./my-product --env mac:my-mac` |
-| [Claude Code, Codex](https://realtimeagents.github.io/tide/evaluation/#connect-an-agent-through-mcp) or [an agent of your own](https://realtimeagents.github.io/tide/connect_an_agent/) | `uv run tide run --bench realtime-bench --agent ./my-agent` |
+| [A product of your own](https://realtimeagents.github.io/tide/test_your_product.html) | `uv run tide run --bench realtime-bench --agent ./my-product --env mac:my-mac` |
+| [Claude Code, Codex](https://realtimeagents.github.io/tide/evaluation.html#connect-an-agent-through-mcp) or [an agent of your own](https://realtimeagents.github.io/tide/connect_an_agent.html) | `uv run tide run --bench realtime-bench --agent ./my-agent` |
 
 `mac:my-mac` is a Mac that this machine reaches over SSH; on the Mac itself leave `--env` out. Models and products play the tasks
 on a whole desktop, which the results call `realtime-bench-desktop`; an agent that connects gets each task alone on its
