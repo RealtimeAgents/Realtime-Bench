@@ -151,7 +151,10 @@ Add `--task rt_tickmoor_offer_break_a` to try one task first, and `-k 3` for the
 | [A product of your own](https://realtimeagents.github.io/tide/test_your_product.html) | `uv run tide run --bench realtime-bench --agent ./my-product --env mac:my-mac` |
 | [Claude Code, Codex](https://realtimeagents.github.io/tide/evaluation.html#connect-an-agent-through-mcp) or [an agent of your own](https://realtimeagents.github.io/tide/connect_an_agent.html) | `uv run tide run --bench realtime-bench --agent ./my-agent` |
 
-`mac:my-mac` is a Mac that this machine reaches over SSH; on the Mac itself leave `--env` out. Models and products play the tasks
+`mac:my-mac` is a Mac that this machine reaches over SSH; on the Mac itself leave `--env` out. On a Mac every product needs
+its image once: `uv run tide setup --agent freefall --env mac:my-mac`, and for a model `--agent lighten`.
+
+Models and products play the tasks
 on a whole desktop, which the results call `realtime-bench-desktop`; an agent that connects gets each task alone on its
 screen. The two scores are not to be compared.
 
