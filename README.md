@@ -132,6 +132,8 @@ uv sync                            # Tide comes with it
 uv run tide setup --env linux      # once; on a Mac --env mac, 24 GB to download
 ```
 
+Every step, up to the leaderboard, is on [one page](https://realtimeagents.org/test/tide/).
+
 Play the 15 tasks with a model. [Lighten](https://github.com/RealtimeAgents/lighten), our open-source agent, works the desktop
 for it:
 
