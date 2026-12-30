@@ -29,7 +29,7 @@ the agent must reason about the current state and act while it can still achieve
 
 - **2026-12-30** · [Personal Agent OS](https://github.com/coderexpert123/personal-agent-os), an open-source agent
   running Claude Opus 5.5, Opus 5.6 and Jev 1.16, now leads the [leaderboard](https://realtimeagents.org/leaderboard/).
-  It passes 53.3% of its runs against Skydive's 46.7%, with 2.23 s between actions against 2.16 s.
+  It passes 55.6% of its runs against Skydive's 46.7%, with 2.23 s between actions against 2.16 s.
 - **2026-12-29** · The [test site's launcher](examples/desktop_agents/README.md) now tracks the tokens each task uses, and
   the cost when the provider reports it. Testing an agent with it? Please update first: pull the latest
   `launch.py` if you keep a copy, and add [`usage_proxy` or `usage_file`](examples/desktop_agents/README.md#tokens-and-cost)
