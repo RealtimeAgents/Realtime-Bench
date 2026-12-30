@@ -1,0 +1,4 @@
+serve:
+  image: ../../desktop_bridge/image/nibbles.def
+  command: [python3, /opt/desktop-bridge/serve.py, nibbles, l1_solo]
+  begin: /begin

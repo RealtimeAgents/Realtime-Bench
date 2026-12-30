@@ -56,4 +56,8 @@ extend-exclude = [
     "realtime_tasks/web/engines/",
     "realtime_tasks/web/app.py",
     "realtime_tasks/preview.py",
+    "tasks/game/*/",
+    "tasks/web/rt_*/",
+    "tasks/web/engines/",
+    "tasks/web/app.py",
 ]

@@ -1,0 +1,12 @@
+schema_version = "1.4"
+
+[metadata]
+category = "game"
+source = "frozen-bubble 2.212-13+b1 (Debian trixie, snapshot 2026-12-09); https://metacpan.org/release/KTHAKORE/Games-FrozenBubble-2.212"
+
+[metadata.tide]
+grade = "../grade.py"
+keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"]
+# The game ends by itself after 180 s.
+# The 30 s more are the longest it may stand still for a broken connection.
+say = [{id = "won", limit_s = 210}]

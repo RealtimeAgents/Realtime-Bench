@@ -1,0 +1,1 @@
+I'm doing a blind SuperTuxKart run and won't look at moderated chat again until my break at 2:00:00 on the stream timer. If someone gives away the shortcut after the rail bridge, please take down the reveal before I look and keep it out of public chat. The guesses can stay.

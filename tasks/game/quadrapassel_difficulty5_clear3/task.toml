@@ -1,0 +1,12 @@
+schema_version = "1.4"
+
+[metadata]
+category = "game"
+source = "quadrapassel 1:51.1-1 (Debian forky, snapshot 2026-12-09); https://gitlab.gnome.org/GNOME/quadrapassel/-/tree/51.1"
+
+[metadata.tide]
+grade = "../grade.py"
+keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space", "q", "e", "h"]
+# The game ends by itself after 120 s, or when 3 rows are cleared.
+# The 30 s more are the longest it may stand still for a broken connection.
+say = [{id = "rows", limit_s = 150, goals = [1, 2, 3]}]

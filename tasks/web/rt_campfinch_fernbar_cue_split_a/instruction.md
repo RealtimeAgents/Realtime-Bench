@@ -1,0 +1,1 @@
+My friend can’t make our Alderwake trip. We’ve arranged for her to cancel Site 008 for August 22 and Site 044 for August 23. I have a campground alert for those dates. Could you get both nights on my account by our August 22 check-in at 12:00:00 p.m. Pacific?

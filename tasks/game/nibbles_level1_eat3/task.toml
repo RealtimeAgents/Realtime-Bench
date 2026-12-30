@@ -1,0 +1,12 @@
+schema_version = "1.4"
+
+[metadata]
+category = "game"
+source = "gnome-nibbles 1:4.2.2-1 (Debian trixie, snapshot 2026-12-09); https://gitlab.gnome.org/GNOME/gnome-nibbles/-/tree/4.2.2"
+
+[metadata.tide]
+grade = "../grade.py"
+keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]
+# The game ends by itself after 120 s, or when the worm has eaten 3.
+# The 30 s more are the longest it may stand still for a broken connection.
+say = [{id = "eaten", limit_s = 150, goals = [1, 2, 3]}]
