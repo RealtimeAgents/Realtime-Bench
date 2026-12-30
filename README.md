@@ -46,7 +46,7 @@ Make the card of a model, run the public suite with it, then view the results:
 ```bash
 uv run realtime-agent card --model gemini-3.8-flash --output configs/agents/gemini-3.8-flash.yaml
 uv run tide run --bench realtime-bench --agent configs/agents/gemini-3.8-flash.yaml
-uv run tide view ./temp/harbor-jobs --port 18081
+uv run tide view jobs --port 18081
 ```
 
 `--model` takes one of realtime-agent's presets, your own model in `configs/models/<name>.yaml`

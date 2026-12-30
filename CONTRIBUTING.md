@@ -164,7 +164,7 @@ Add it to `realtime_tasks/sets/public.yaml`, updating the counts, and to [docs/p
    ```bash
    uv run realtime-agent card --model "provider/model-id" --output configs/agents/strong.yaml
    uv run tide run --bench realtime-bench --task <task-id> --agent configs/agents/strong.yaml
-   uv run tide view ./temp/harbor-jobs --port 18081
+   uv run tide view jobs --port 18081
    ```
 
 ## Submit your task

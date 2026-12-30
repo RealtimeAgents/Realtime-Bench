@@ -37,7 +37,7 @@ started, for example because its sandbox failed, leaves the job incomplete, as `
 ### Submit to the leaderboard
 
 1. **Email the run** to **realtime-agents@utlists.utexas.edu**: the model's name, your organization and the job's
-   folder, `temp/harbor-jobs/my-model`, or a link to it. Look through it first: it holds the screen of every task
+   folder, `jobs/my-model`, or a link to it. Look through it first: it holds the screen of every task
    and what the agent wrote down.
 2. **Open a pull request** to [realtime-agent](https://github.com/RealtimeAgents/realtime-agent)
    that adds the [preset](https://github.com/RealtimeAgents/realtime-agent/blob/e7e7129/docs/evaluation.md#write-a-preset)
