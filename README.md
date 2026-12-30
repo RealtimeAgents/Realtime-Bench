@@ -27,6 +27,13 @@ the agent must reason about the current state and act while it can still achieve
 
 ## <a id="news"></a>🔥 News
 
+- **2026-12-30** · [Personal Agent OS](https://github.com/coderexpert123/personal-agent-os), an open-source agent
+  running Claude Opus 5.5, Opus 5.6 and Jev 1.16, now leads the [leaderboard](https://realtimeagents.org/leaderboard/).
+  It passes 53.3% of its runs against Skydive's 46.7%, with 2.23 s between actions against 2.16 s.
+- **2026-12-29** · The [test site's launcher](examples/desktop_agents/README.md) now tracks the tokens each task uses, and
+  the cost when the provider reports it. Testing an agent with it? Please update first: pull the latest
+  `launch.py` if you keep a copy, and add [`usage_proxy` or `usage_file`](examples/desktop_agents/README.md#tokens-and-cost)
+  to your agent's file.
 - **2026-12-28** · CMU's [FlashCUA](https://github.com/Pranjal2041/FlashCUA), running DeepSeek-V4.1-Flash-1214, is on
   the [leaderboard](https://realtimeagents.org/leaderboard/) as the best open-source agent so far. It passes 46.7% of
   its runs, the same as Skydive, and takes 0.94 s per step against Skydive's 2.16 s.
@@ -64,12 +71,12 @@ life, and play, across 13 domains. Nine of them are below, sped up. Click one fo
 
 ## <a id="leaderboard"></a>🏆 Leaderboard
 
-Realtime-Bench 1.5, three runs of each of the 15 tasks per agent, updated 2026-12-28. The
+Realtime-Bench 1.5, three runs of each of the 15 tasks per agent, updated 2026-12-30. The
 [live leaderboard](https://realtimeagents.org/leaderboard/) has the per-task results.
 
-<img src="docs/readme_assets/leaderboard.svg" width="100%" alt="Pass^3 against time per step. Skydive 33.3% at 2.16 s, FlashCUA 26.7% at 0.94 s, GPT-6.3-Astra 13.3% at 4.10 s, Claude Opus 5.5 13.3% at 4.71 s, Open Skydive 6.7% at 2.12 s, Freefall 6.7% at 2.12 s. Gemini 4 Hydrogen (5.17 s), Claude Fable 5.2 (5.26 s), Gemini 4 Carbon (6.41 s) and Gemini 4 Neon (6.45 s) are at 0%. The GPT, Claude and Gemini agents are turn-based.">
+<img src="docs/readme_assets/leaderboard.svg" width="100%" alt="Pass^3 against time. Skydive 33.3% at 2.16 s, Personal Agent OS 33.3% at 2.23 s, FlashCUA 26.7% at 0.94 s, GPT-6.3-Astra 13.3% at 4.10 s, Claude Opus 5.5 13.3% at 4.71 s, Open Skydive 6.7% at 2.21 s, Freefall 6.7% at 2.12 s. Gemini 4 Hydrogen (5.17 s), Claude Fable 5.2 (5.26 s), Gemini 4 Carbon (6.41 s) and Gemini 4 Neon (6.45 s) are at 0%. The GPT, Claude and Gemini agents are turn-based.">
 
-Pass^3 is the share of tasks an agent passes in all three runs. Time per step is the mean time between
+Pass^3 is the share of tasks an agent passes in all three runs. Time is the mean time between
 two of its actions.
 
 ## <a id="key-takeaways"></a>💡 Key takeaways

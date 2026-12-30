@@ -1,6 +1,8 @@
 """The launcher against a stand-in site and a stand-in agent: python3 -m unittest test_launch.py"""
 
+import base64
 import contextlib
+import hashlib
 import io
 import json
 import sys
@@ -8,10 +10,12 @@ import tempfile
 import threading
 import time
 import unittest
+import zipfile
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
+from urllib.parse import parse_qsl, urlsplit
 
 import launch
 
@@ -36,8 +40,17 @@ def told(state, number=None):
 class Launch(unittest.TestCase):
     def go(self, script, agent, polls=None, **more):
         """Play `script`: (state, number, seconds) in turn. Returns the exit code, what was said, and the run folder."""
-        begun, self.sent = [], []
-        sent = self.sent
+        begun, self.sent, self.arrived = [], [], []
+        self.site_has = getattr(self, "site_has", {})
+        test, sent, site_has = self, self.sent, self.site_has
+
+        def state_now():
+            left = time.monotonic() - begun[0]
+            for state, number, seconds in script:
+                if left < seconds:
+                    break
+                left -= seconds
+            return state, number
 
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, *args):
@@ -45,14 +58,30 @@ class Launch(unittest.TestCase):
 
             def do_POST(self):
                 body = self.rfile.read(int(self.headers["Content-Length"]))
-                sent.append((self.path, json.loads(body)))
-                self.send_response(200)
+                if "/trajectory/" not in self.path:
+                    sent.append((self.path, json.loads(body)))
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b"{}")
+                    return
+                url = urlsplit(self.path)
+                name, query = url.path.rpartition("/")[2], dict(parse_qsl(url.query))
+                have = site_has.setdefault(name, bytearray())
+                follows = len(have) == int(query["offset"])
+                if follows:
+                    have += body
+                if len(have) == int(query["size"]):
+                    test.assertEqual(hashlib.sha256(have).hexdigest(), query["sha256"])
+                test.arrived.append((state_now()[0], name, follows))
+                self.send_response(200 if follows else 409)
                 self.end_headers()
-                self.wfile.write(b"{}")
+                self.wfile.write(json.dumps({"have": len(have)}).encode())
 
             def do_GET(self):
-                begun.append(time.monotonic())
+                if "/watch/" in self.path:
+                    begun.append(time.monotonic())
                 left = time.monotonic() - begun[0]
+                state, number = script[-1][:2]
                 for state, number, seconds in script:
                     if left < seconds:
                         break
@@ -61,12 +90,20 @@ class Launch(unittest.TestCase):
                     502
                     if state == "broken"
                     else 200
-                    if self.headers["Authorization"] == f"Bearer {KEY}"
+                    if "/watch/" not in self.path
+                    or self.headers["Authorization"] == f"Bearer {KEY}"
                     else 404
                 )
                 self.send_response(code)
                 self.end_headers()
-                self.wfile.write(json.dumps(told(state, number)).encode())
+                answer = json.dumps(told(state, number)).encode()
+                if "/result/" in self.path:
+                    plays = [("t1", "ended", "p1"), ("t2", "running", "p2")]
+                    tasks = [{"task": t, "state": s, "play": {"id": p, "has": ["events"]}} for t, s, p in plays]  # fmt: skip
+                    answer = json.dumps({"tasks": tasks}).encode()
+                elif "/review-files/plays/p1/" in self.path:
+                    answer = b'{"t": 0.0, "type": "click", "on": "Buy"}\n{"t": 99, "type": "key"}\n'
+                self.wfile.write(answer)
 
         server = HTTPServer(("127.0.0.1", 0), Handler)
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -347,6 +384,211 @@ class Metering(unittest.TestCase):
                 )
                 with self.assertRaises(SystemExit):
                     launch.read_config(Path(tmp) / "a.toml")
+
+    def kept(self, folder):
+        return [json.loads(x) for x in (Path(folder) / "trajectory.jsonl").read_text().splitlines()]
+
+    def test_a_trajectory_holds_each_message_and_picture_once_and_no_key(self):
+        picture = b"\x89PNG" + bytes(2000)
+        code = base64.b64encode(picture).decode()
+        shots = [
+            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{code}"}},
+            {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": code}},
+        ]  # fmt: skip
+        talk = [{"role": "user", "content": [shot]} for shot in shots]
+        with tempfile.TemporaryDirectory() as tmp:
+            self.meter.trajectory = launch.Trajectory(Path(tmp))
+            self.answer = (
+                200,
+                "application/json",
+                b'{"choices": [{"message": {"content": "KEY-12345678"}}]}',
+            )
+            for n in (1, 2):
+                body = json.dumps(
+                    {"model": "m", "messages": talk[:n], "tools": ["t" * 2000]}
+                ).encode()
+                connection = HTTPConnection("127.0.0.1", self.port, timeout=5)
+                self.addCleanup(connection.close)
+                headers = {"Authorization": "Bearer KEY-12345678"}
+                connection.request(
+                    "POST", "/BASE/chat/completions?key=OTHER-87654321", body, headers
+                )
+                self.assertEqual(json.loads(connection.getresponse().read())["choices"][0]["message"],
+                                 {"content": "KEY-12345678"})  # fmt: skip
+            self.assertEqual(self.seen[1][2], body)  # what goes on to the API is untouched
+            self.meter.usage.settle()
+            self.meter.trajectory.close()
+            one, two = self.kept(tmp)
+            text = (Path(tmp) / "trajectory.jsonl").read_text()
+            self.assertNotIn("KEY-12345678", text)
+            self.assertNotIn("OTHER-87654321", text)
+            self.assertEqual((len(one["saw"]), two["saw"]), (1, []))
+            self.assertEqual((Path(tmp) / one["saw"][0]).read_bytes(), picture)
+            self.assertEqual(one["request"]["messages"], {"parts": [[1, 1]]})
+            self.assertEqual(one["request"]["tools"], two["request"]["tools"])
+            self.assertEqual(two["request"]["messages"], {"parts": [[1, 1], [3, 3]]})
+            self.assertEqual((list(one["new_parts"]), list(two["new_parts"])), (["1", "2"], ["3"]))
+            self.assertEqual((one["status"], one["complete"]), (200, True))
+            self.assertLessEqual(one["sent"], one["first_byte"])
+
+    def test_failed_and_cut_calls_are_in_the_trajectory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.meter.trajectory = kept = launch.Trajectory(Path(tmp))
+            self.answer = (429, "application/json", b'{"error": "slow down"}')
+            self.call()
+            self.meter.usage.settle()
+            self.gate.clear()
+            self.answer = (200, "text/event-stream", sse({"choices": [{"index": 0, "delta": {"content": "Hel"}}]}, {"a": "b" * 200}))  # fmt: skip
+            connection = HTTPConnection("127.0.0.1", self.port, timeout=5)
+            connection.request("POST", "/BASE/chat/completions", b"{}")
+            connection.getresponse().read1(10)
+            kept.close()  # the task is over while the model still answers
+            self.gate.set()
+            connection.close()
+            failed, cut = self.kept(tmp)
+            self.assertEqual((failed["status"], failed["answer"]), (429, {"error": "slow down"}))
+            self.assertEqual(kept.failed, {"HTTP 429": 1})
+            self.assertEqual((cut["status"], cut["complete"]), (200, False))
+            self.assertEqual(cut["answer"]["choices"][0]["message"]["content"], "Hel")
+
+    def test_a_streamed_answer_becomes_one(self):
+        def piece(**delta):
+            return {"id": "x", "choices": [{"index": 0, "delta": delta}]}
+
+        def call(text, **more):
+            return {"index": 0, **more, "function": {"arguments": text}}
+
+        chat = launch.answer_of([
+            piece(role="assistant", content="Cl"), piece(role="assistant", content="ick"),
+            piece(tool_calls=[call('{"x"', id="c", type="function")]), piece(tool_calls=[call(": 1}")]),
+        ])  # fmt: skip
+        message = chat["choices"][0]["message"]
+        self.assertEqual((message["role"], message["content"]), ("assistant", "Click"))
+        self.assertEqual(message["tool_calls"], [call('{"x": 1}', id="c", type="function")])
+        claude = launch.answer_of([
+            {"type": "message_start", "message": {"content": [], "usage": {"input_tokens": 3}}},
+            {"type": "content_block_start", "index": 0, "content_block": {"type": "tool_use", "name": "click", "input": {}}},
+            {"type": "content_block_delta", "index": 0, "delta": {"type": "input_json_delta", "partial_json": '{"x"'}},
+            {"type": "content_block_delta", "index": 0, "delta": {"type": "input_json_delta", "partial_json": ": 1}"}},
+            {"type": "message_delta", "delta": {"stop_reason": "tool_use"}, "usage": {"output_tokens": 9}},
+        ])  # fmt: skip
+        self.assertEqual(claude["content"][0]["input_json"], '{"x": 1}')
+        self.assertEqual(claude["usage"], {"input_tokens": 3, "output_tokens": 9})
+        done = launch.answer_of([{"type": "response.output_text.delta", "delta": "a"}, {"type": "response.completed", "response": {"output": [1]}}])  # fmt: skip
+        self.assertEqual(done, {"output": [1]})
+        part = {"candidates": [{"content": {"parts": [{"text": "a"}]}}]}
+        parts = launch.answer_of([part, part])["candidates"][0]["content"]["parts"]
+        self.assertEqual(parts, [{"text": "a"}, {"text": "a"}])
+        self.assertIsNone(launch.answer_of([{"type": "content_block_delta", "index": 0}]))
+
+
+class Timeline(unittest.TestCase):
+    go = Launch.go
+
+    ASKS = """import json, os, sys, time, urllib.request
+time.sleep(0.5)
+urllib.request.urlopen(os.environ["BASE"] + "/chat/completions", b'{"messages": [{"role": "user"}]}').read()
+time.sleep(60)"""
+
+    def api(self):
+        class Api(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(
+                    b'{"choices": [{"message": {"content": "hi"}}], "usage": {"prompt_tokens": 1}}'
+                )
+
+        api = ThreadingHTTPServer(("127.0.0.1", 0), Api)
+        threading.Thread(target=api.serve_forever, daemon=True).start()
+        self.addCleanup(api.server_close)
+        self.addCleanup(api.shutdown)
+        return {"BASE": f"http://127.0.0.1:{api.server_port}"}
+
+    def test_calls_and_clicks_are_in_one_order(self):
+        script = [("ready", 1, 0.3), ("playing", 1, 1.2), ("finished", None, 9)]
+        code, said, folder = self.go(script, self.ASKS, usage_proxy=self.api())
+        self.assertEqual(code, 0, said)
+        rows = [
+            json.loads(x) for x in (folder / "01-t1" / "timeline.jsonl").read_text().splitlines()
+        ]
+        self.assertEqual([r["from"] for r in rows], ["launcher", "page", "model", "page"], said)
+        self.assertEqual((rows[1]["on"], rows[2]["answer"]), ("Buy", {"content": "hi"}))
+        self.assertLess(rows[0]["started_error_s"], 0.2)
+        self.assertLessEqual(abs(rows[0]["site_clock_ahead_s"]), 0.6)
+        with zipfile.ZipFile(io.BytesIO(self.site_has["01-t1"])) as sent:
+            self.assertEqual(sent.namelist(), ["prompt.txt", "trajectory.jsonl", "timeline.jsonl"])
+            self.assertEqual(
+                sent.read("timeline.jsonl"), (folder / "01-t1" / "timeline.jsonl").read_bytes()
+            )
+        self.assertFalse((folder / "01-t1" / "trajectory.zip").exists())
+
+    def test_each_task_is_sent_after_it_and_never_while_one_is_played(self):
+        script = [
+            ("ready", 1, 0.3),
+            ("playing", 1, 1),
+            ("waiting", 2, 0.5),
+            ("ready", 2, 0.5),
+            ("playing", 2, 1),
+            ("finished", None, 9),
+        ]
+        self.site_has = {"01-t1": bytearray()}
+        with mock.patch.object(launch, "PIECE", 100):
+            code, said, _ = self.go(script, self.ASKS, usage_proxy=self.api())
+        self.assertEqual(code, 0, said)
+        self.assertEqual(sorted(self.site_has), ["01-t1", "02-t2"])
+        self.assertNotIn("playing", {state for state, _, _ in self.arrived})
+        self.assertEqual({n for s, n, _ in self.arrived if s in ("waiting", "ready")}, {"01-t1"})
+        self.assertGreater(len(self.arrived), 4)
+
+    def test_what_did_not_fit_between_two_tasks_goes_later(self):
+        script = [
+            ("ready", 1, 0.3),
+            ("playing", 1, 1),
+            ("ready", 2, 0.5),
+            ("playing", 2, 1),
+            ("finished", None, 9),
+        ]
+        with mock.patch.object(launch, "SEND_S", -1):
+            code, said, _ = self.go(script, self.ASKS, usage_proxy=self.api())
+        self.assertEqual((code, {s for s, _, _ in self.arrived}), (0, {"finished"}), said)
+        self.assertEqual(sorted(self.site_has), ["01-t1", "02-t2"])
+
+    def test_a_cut_upload_goes_on_where_it_stopped(self):
+        class Halting:
+            clock, have, offsets = launch.Clock(), 0, []
+
+            def send(self, name, mark, size, offset, piece):
+                self.offsets.append(offset)
+                if len(self.offsets) == 2:
+                    raise launch.error.URLError("gone")
+                self.have = offset + len(piece)
+                return self.have
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(launch, "PIECE", 100):
+            (Path(tmp) / "trajectory.jsonl").write_bytes(bytes(range(256)) * 2)
+            kept = launch.Trajectories(site := Halting(), {})
+            kept.unsent.append(Path(tmp))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertFalse(kept.send())
+                self.assertTrue(kept.send())
+            self.assertEqual(site.offsets[:3], [0, 100, 100])
+            self.assertFalse(kept.waiting())
+
+    def test_a_trajectory_stays_here_when_the_agents_file_says_so(self):
+        script = [("ready", 1, 0.3), ("playing", 1, 1), ("finished", None, 9)]
+        proxy = self.api()
+        code, said, folder = self.go(script, self.ASKS, usage_proxy=proxy, trajectory="local")
+        self.assertTrue((folder / "01-t1" / "timeline.jsonl").exists(), said)
+        self.assertEqual((code, self.arrived), (0, []))
+        code, said, folder = self.go(script, self.ASKS, usage_proxy=proxy, trajectory=False)
+        self.assertEqual(
+            {p.name for p in (folder / "01-t1").iterdir()}, {"prompt.txt", "output.log"}
+        )
+        self.assertEqual((code, self.arrived), (0, []))
 
 
 if __name__ == "__main__":
