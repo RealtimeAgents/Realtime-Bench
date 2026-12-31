@@ -148,6 +148,7 @@ your own agent, Claude Code or Codex.
 | --- | --- |
 | [Public tasks](docs/public_tasks.md) | The 15 public tasks |
 | [Submit](docs/submit.md) | Testing on our website (Skydive and its alternatives) or sending us a run (your own agents, Claude Code, Codex) |
+| [Tide's website](https://realtimeagents.org/tide/) | What Tide tests, and the agents and benchmarks it runs |
 | [Tide's documentation](https://realtimeagents.github.io/tide/) | Setting up, connecting an agent, all options, what the results mean |
 | [CONTRIBUTING](CONTRIBUTING.md) | Writing a task: its folder, settings and tests |
 
