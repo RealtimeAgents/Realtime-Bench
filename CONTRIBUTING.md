@@ -62,6 +62,8 @@ revision, local changes and license in the task package.
 Before investing time in building a task, [open an issue](#contact) describing the scenario,
 what changes during the episode, what makes it hard, and how success is judged.
 
+Still a rough idea? [Join our community](https://realtimeagents.org/join/?from=rtb-contributing) and talk it through with us first.
+
 ## Development environment setup
 
 You need Linux on x86-64, with [what the tasks run in](README.md#quickstart).
@@ -188,4 +190,5 @@ your fork, push it and open a pull request. In the description:
 ## Contact
 
 Open an issue in [RealtimeAgents/Realtime-Bench](https://github.com/RealtimeAgents/Realtime-Bench/issues)
-or email **realtime-agents@utlists.utexas.edu**.
+or email **realtime-agents@utlists.utexas.edu**. For questions and discussion,
+[join our community](https://realtimeagents.org/join/?from=rtb-contributing).

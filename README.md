@@ -7,8 +7,7 @@
   <a href="https://realtimeagents.org/"><img src="https://img.shields.io/badge/Website-realtimeagents.org-2370cd?style=flat-square&logo=googlechrome&logoColor=white" alt="Website realtimeagents.org"></a>
   <a href="https://realtimeagents.org/leaderboard/"><img src="https://img.shields.io/badge/Leaderboard-Live-2370cd?style=flat-square" alt="Leaderboard Live"></a>
   <a href="https://realtimeagents.org/blog/introducing-realtime-bench-1-5/"><img src="https://img.shields.io/badge/Blog-Realtime--Bench_1.5-2370cd?style=flat-square" alt="Blog Realtime--Bench_1.5"></a><br>
-  <a href="https://kordi.ai/g/kordi_gi_mdQJBEmHErtKzx7YUltcjjZUrPSCb5Oxjy1qFpAAotw"><img src="https://img.shields.io/badge/Kordi-Join-6a4ce2?style=flat-square" alt="Kordi Join"></a>
-  <a href="#community"><img src="https://img.shields.io/badge/WeChat-Join-07c160?style=flat-square&logo=wechat&logoColor=white" alt="WeChat Join"></a>
+  <a href="https://realtimeagents.org/join/?from=rtb-readme"><img src="https://img.shields.io/badge/Kordi-Join-6a4ce2?style=flat-square" alt="Kordi Join"></a>
   <a href="https://x.com/RealtimeAIAgent"><img src="https://img.shields.io/badge/X-@RealtimeAIAgent-191919?style=flat-square&logo=x&logoColor=white" alt="X @RealtimeAIAgent"></a>
   <a href="https://www.linkedin.com/company/realtimeagents"><img src="https://img.shields.io/badge/LinkedIn-Follow-0a66c2?style=flat-square" alt="LinkedIn Follow"></a>
 </p>
@@ -156,20 +155,11 @@ your own agent, Claude Code or Codex.
 
 Have an idea for a task, or one already in progress? Join us and help shape the next version.
 
-<table>
-<tr>
-<td align="center" width="200"><img src="docs/readme_assets/wechat-group.png" width="170" alt="QR code to join the Realtime-Bench WeChat group"><br><b>WeChat group</b></td>
-<td>
-
-- **Kordi:** [join the Realtime Agent group](https://kordi.ai/g/kordi_gi_mdQJBEmHErtKzx7YUltcjjZUrPSCb5Oxjy1qFpAAotw)
+- **Kordi:** [join the Realtime Agent group](https://realtimeagents.org/join/?from=rtb-readme)
 - **X:** [@RealtimeAIAgent](https://x.com/RealtimeAIAgent)
 - **LinkedIn:** [Realtime Agents](https://www.linkedin.com/company/realtimeagents)
 - **Email:** [realtime-agents@utlists.utexas.edu](mailto:realtime-agents@utlists.utexas.edu)
 - **Write a task:** [CONTRIBUTING](CONTRIBUTING.md)
-
-</td>
-</tr>
-</table>
 
 ## <a id="citation"></a>📝 Citation
 

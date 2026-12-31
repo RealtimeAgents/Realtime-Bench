@@ -1122,6 +1122,7 @@ def play(site: Site, config: dict, runs: Path) -> int:
                         total = together(total, used)
                     say(f"all tasks used {in_words(total)}")
                 say("all tasks are done: the page shows the results")
+                say("questions, or want to compare notes? https://realtimeagents.org/join/?from=launcher")
                 return 0
             if agent is None and state != "playing" and kept.waiting() and not rested:
                 rested = True
