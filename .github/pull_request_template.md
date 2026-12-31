@@ -1,3 +1,6 @@
+<!-- Want to talk it over first, or while it is in review? Join our community, channel Realtime-Bench:
+     https://realtimeagents.org/join/?from=rtb-pr -->
+
 ## Summary
 
 <!-- What changes and why. -->

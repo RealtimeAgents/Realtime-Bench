@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 Join our community
+    url: https://realtimeagents.org/join/?from=rtb-issue
+    about: Setup questions, early task ideas, or how to read a result. The maintainers and other agent builders are there.

@@ -54,4 +54,5 @@ say who you are. We review the recordings and add the agent to the leaderboard.
 
 ## Contact
 
-Questions: **realtime-agents@utlists.utexas.edu**.
+Questions? [Join our community](https://realtimeagents.org/join/?from=rtb-submit), or write to
+**realtime-agents@utlists.utexas.edu**.
