@@ -1,0 +1,55 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A short, concrete idea is enough. See the [task guidelines](https://github.com/RealtimeAgents/Realtime-Bench/blob/main/CONTRIBUTING.md#requirements) and the [public tasks](https://github.com/RealtimeAgents/Realtime-Bench/blob/main/docs/public_tasks.md) first.
+        Want to talk it over before writing it down? [Join our community](https://realtimeagents.org/join/?from=rtb-proposal).
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      description: "Work: doing a job, paid or not. Life: looking after one's own affairs. Play: playing an open-source game."
+      options:
+        - Work
+        - Life
+        - Play
+    validations:
+      required: true
+  - type: input
+    id: subdomain
+    attributes:
+      label: Subdomain
+      description: "One from [the table](https://github.com/RealtimeAgents/Realtime-Bench/blob/main/CONTRIBUTING.md#domain-and-subdomain). If none fits, write `Other:` and a name of your own."
+      placeholder: Travel
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario
+      description: Who needs what, in which app or game, and why it is urgent. For a game, link its source and license.
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What changes during the episode
+    validations:
+      required: true
+  - type: textarea
+    id: hard
+    attributes:
+      label: What makes it hard
+    validations:
+      required: true
+  - type: textarea
+    id: judged
+    attributes:
+      label: How success is judged
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Links, sketches, questions for us.
