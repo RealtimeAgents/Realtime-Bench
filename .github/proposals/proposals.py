@@ -35,8 +35,8 @@ LIST = {"type": "array", "items": TEXT}
 FIELDS = {
     "verdict": {"type": "string", "enum": list(ICONS)},
     "reason": TEXT,
-    "duplicates": {"type": "string", "enum": ["new", "overlap", "duplicate"]},
-    "duplicates_note": TEXT,
+    "duplicate": {"type": "boolean"},
+    "duplicate_of": TEXT,
     "domain": {"type": "string", "enum": ["Work", "Life", "Play"]},
     "subdomain": TEXT,
     "domain_check": {"type": "string", "enum": ["fits", "does not fit", "missing"]},
@@ -211,7 +211,7 @@ def clean(text):
 
 
 def render(review):
-    r = {k: [clean(x) for x in v] if isinstance(v, list) else clean(v) for k, v in review.items()}
+    r = {k: [clean(x) for x in v] if isinstance(v, list) else clean(str(v)) for k, v in review.items()}
     domain = f"{r['domain']} / {r['subdomain']}"
     if r["domain_check"] == "fits":
         domain += ", as proposed"
@@ -223,11 +223,10 @@ def render(review):
         "## Proposal review",
         "",
         f"**Verdict:** {ICONS[review['verdict']]} **{r['verdict']}.** {r['reason']}",
-        "",
-        f"**Duplicates:** {r['duplicates']}. {r['duplicates_note']}",
-        "",
-        f"**Domain:** {domain}",
     ]
+    if review["duplicate"]:
+        lines += ["", f"**Duplicate:** {r['duplicate_of']}"]
+    lines += ["", f"**Domain:** {domain}"]
     if r["must_change"]:
         lines += ["", "**Must change**", ""] + [f"{i}. {x}" for i, x in enumerate(r["must_change"], 1)]
     lines += ["", "<details>", "<summary>Full review</summary>", "", f"**What works:** {r['works']}"]
@@ -237,7 +236,7 @@ def render(review):
     lines += ["", f"**Abilities it mainly tests:** {', '.join(r['abilities'])}", "", "</details>", ""]
     lines += [
         f"> 🤖 An automatic review by `{MODEL}`, as advice. The maintainers decide. Edit your proposal to get "
-        f"a new review in this comment. [Guidelines]({GUIDE}#requirements)"
+        f"a new review in this comment. [Guidelines]({GUIDE}#task-guidelines)"
     ]
     return "\n".join(lines)
 
@@ -263,7 +262,9 @@ def review(repo, discussion, asked):
         return
     owner, name = repo.split("/")
     answer = ask(request(title, body, other_proposals(owner, name, discussion["number"])))
-    text = f"<!-- {MARK} {version} {count + 1} -->\n{render(answer)}"
+    author = (discussion.get("user") or {}).get("login")
+    hello = f"@{author}, thank you for the proposal.\n\n" if author else ""  # so that the author is notified
+    text = f"<!-- {MARK} {version} {count + 1} -->\n{hello}{render(answer)}"
     if comment:
         update(comment, text)
     else:

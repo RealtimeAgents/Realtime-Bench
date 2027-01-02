@@ -42,15 +42,54 @@ Every task must meet all three:
 
 ### Quality
 
-A good task has:
+This is the whole standard: proposals and tasks are reviewed against it, by the automatic review as well
+as by us. An **event** is something the world does without the agent causing it. A **window** runs from the
+moment a decision becomes possible to the last moment acting on it still helps.
 
-- a scenario that reflects a real need, the way people actually use such an app or play such a
-  game, rather than a contrived setup built only to be hard;
-- an `instruction.md` that states everything that is scored and nothing that is not;
-- a success criterion that passes if and only if the instruction was followed;
-- content that depends on the task seed, so it cannot be memorized, and is reproducible for a
-  given seed;
-- no shortcut through browser chrome, URL changes or reading hidden state.
+1. **A real need.** The task starts from something people really want, in the same situation and with the
+   same urgency, not from what a product can do. In a game, the goal is the player's own, such as clearing
+   the level.
+   - Good: "Our flight was just cancelled. Rebook us on the earliest flight that still has two seats
+     together, before other passengers take them."
+   - Bad: "My manager checks the dashboard 11 seconds after the alert fires; star the alert before then."
+     The person is invented to make a feature urgent.
+2. **The world moves on its own.** Other people and systems change the situation on their own schedule, and
+   nothing done before the event can stand in for what it brings. A countdown over a screen where nothing
+   else changes does not count. The reason to wait is in what the user said or what the screen shows: no
+   task punishes an agent for not foreseeing the future.
+3. **Decisions in seconds.** Each decision usually gets a few seconds to a few tens of seconds, and no less
+   than people with this need really have. Allow about 4 seconds for each click or typed field, 2 for a
+   professional. Below about 2 seconds a task tests reflexes. An episode normally lasts at most 5 minutes.
+4. **Something to think about at the moment.** There is a real wrong choice when the moment comes: an event
+   that does not meet the condition, something that looks right but is not, a value that has changed.
+   - Good: book the first table for four that frees up, while a table for two frees up first.
+   - Bad: the first table to free up always seats four, so reacting on sight passes.
+5. **Honest windows.** Both sides cost the user something real. Too early gives up something they still
+   need; too late loses something that really happens then: a courier leaves, someone takes the last seat.
+   A deadline that the user can know is shown ("check-in closes at 14:20"). What other people will do is a
+   risk with no time given ("before someone else books it").
+6. **Realistic difficulty.** What makes it hard are complications that people with this need really meet: an
+   order only partly filled, a price that changes while a form is open, two records that look alike. No
+   puzzles, misleading wording or piled-up exceptions.
+7. **Time is what makes it hard.** With every event already on the page, a capable agent should pass the
+   same task. If it is hard there too, it tests the workflow and not time.
+8. **Feasible and fair.** The right person could do it: anybody for an everyday task, a professional for a
+   professional one. Everything needed can be seen on the screen, and nothing, such as a page title or a
+   URL, gives the answer away. Only a mistake that is final in the real product ends the task.
+9. **A natural instruction.** `instruction.md` is the message the user would send a capable colleague, with
+   one reading. It states everything that is scored and nothing that is not. It does not announce the
+   events that will test the agent, or explain the strategy.
+10. **Judged by the outcome.** The result is read from how the world ends up, not from how it was done. It
+    passes every outcome the user would accept and no other.
+
+A task also needs:
+
+- content that depends on the task seed, so it cannot be memorized, and is reproducible for a given seed;
+- no shortcut through browser chrome, URL changes or reading hidden state, and none through doing nothing,
+  acting at once on the first screen, or waiting for everything and then acting;
+- not to be a duplicate: one of the [public tasks](docs/public_tasks.md) or the other
+  [proposals](https://github.com/RealtimeAgents/Realtime-Bench/discussions/categories/task-proposals) with
+  the same need, the same change and the same decision. Being similar to one is fine.
 
 ### Domain and subdomain
 
