@@ -14,7 +14,7 @@
 - [ ] No change to task content, scoring, timing or harness behavior, **or** `uv run tide suites`
       output is attached.
 
-New or changed task (delete otherwise):
+New or changed task (delete otherwise; for a new one, `tide submit` writes the description):
 
 - Domain (Work, Life or Play):
 - Subdomain:
