@@ -52,6 +52,23 @@ A good task has:
   given seed;
 - no shortcut through browser chrome, URL changes or reading hidden state.
 
+### Domain and subdomain
+
+Every proposal and every new task names one domain and one subdomain from this table.
+
+| Domain | The user is | Subdomains |
+| --- | --- | --- |
+| Work | doing a job, paid or not | IT operations; Public safety; Healthcare; Transport and aviation; Logistics and shipping; Commerce; Hospitality and food service; Media and live production; Community moderation; Professional finance |
+| Life | looking after their own affairs | Travel; Outdoors; Home and security; Education; Shopping and tickets; Personal finance; Food and dining; Personal health |
+| Play | playing an open-source game | Puzzle; Arcade and action; Board and card; Strategy and simulation; Racing and sports; Typing and words |
+
+Go by what the user is doing, not by the product: buying shares for oneself is Life, Personal finance;
+buying them for a client is Work, Professional finance. If two subdomains fit, take the one closest to
+what the user has to decide. If none fits, write `Other: ` and a name of your own.
+
+You choose, we check, and the maintainers settle it when the task is merged. A wrong choice never
+counts against a task.
+
 ### Games
 
 Games must come from sources whose license allows redistribution. Record the upstream URL,
@@ -60,7 +77,8 @@ revision, local changes and license in the task package.
 ## Propose your task
 
 Before investing time in building a task, [open an issue](#contact) describing the scenario,
-what changes during the episode, what makes it hard, and how success is judged.
+what changes during the episode, what makes it hard, and how success is judged. Name its
+[domain and subdomain](#domain-and-subdomain) as well.
 
 Still a rough idea? [Join our community](https://realtimeagents.org/join/?from=rtb-contributing) and talk it through with us first.
 
