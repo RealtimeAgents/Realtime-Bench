@@ -8,18 +8,19 @@ submitting a task. This repository holds the tasks. The harness that runs them c
 
 1. **Calibrate:** read the [task guidelines](#task-guidelines) and the [public tasks](docs/public_tasks.md).
 2. **Propose:** share the idea with us before building it ([propose your task](#propose-your-task)).
-3. **Create:** [implement](#create-your-task) the task and [test](#test-your-task) it locally.
-4. **Submit:** [open a pull request](#submit-your-task).
+3. **Create:** [build](#create-your-task) the task with Tide, including any simulated user.
+4. **Validate:** [three checks](#validate-your-task): a frontier model fails it, the review bot approves it, Skydive fails it three times.
+5. **Submit:** [`tide submit`](#submit-your-task) opens the pull request.
 
 ## Table of contents
 
 - [Task guidelines](#task-guidelines)
 - [Propose your task](#propose-your-task)
-- [Development environment setup](#development-environment-setup)
 - [Create your task](#create-your-task)
-- [Test your task](#test-your-task)
+- [Validate your task](#validate-your-task)
 - [Submit your task](#submit-your-task)
 - [What to expect after submitting](#what-to-expect-after-submitting)
+- [Into the released bench](#into-the-released-bench)
 - [Other contributions](#other-contributions)
 - [Contact](#contact)
 
@@ -121,7 +122,41 @@ the episode, what makes it hard, and how success is judged.
 
 Still a rough idea? [Join our community](https://realtimeagents.org/join/?from=rtb-contributing) and talk it through with us first.
 
-## Development environment setup
+## Create your task
+
+Build it as a [task folder](https://realtimeagents.github.io/tide/write_a_task.html) of
+[Tide](https://github.com/RealtimeAgents/tide), the harness that runs it. A user who interrupts or answers questions is
+part of the task: you build that simulated user too, and it has to work before you go on.
+
+## Validate your task
+
+A task has to pass three checks, in this order:
+
+1. **A frontier model fails it.** Run the strongest turn-based model, at present GPT-6.3-Astra.
+2. **The review bot approves it.** `tide review` reads the task and the failed run, and says what to change.
+3. **Skydive fails it three times.**
+
+[Contribute a task](https://realtimeagents.github.io/tide/contribute_a_task.html) has the command for each.
+
+## Submit your task
+
+`tide submit` checks that all is there and opens the pull request from your fork. It puts the task into
+`contributions/<task-id>/` and writes the description: domain, subdomain, proposal, runs and review. The recordings go to the
+maintainers alone. [How to submit](https://realtimeagents.github.io/tide/contribute_a_task.html#5-submit-it)
+
+## What to expect after submitting
+
+1. CI checks run on every push.
+2. A maintainer reviews the task, plays it, and approves or requests changes. After a change, submit it again: it goes into
+   the same pull request.
+3. A maintainer merges it, and takes it into the bench with a release.
+
+## Into the released bench
+
+For maintainers: how a merged task from `contributions/` comes into the installed packages. The suite version and the hash
+locks change with the release.
+
+### Development environment setup
 
 You need Linux on x86-64, with [what the tasks run in](README.md#quickstart).
 
@@ -132,9 +167,9 @@ You need Linux on x86-64, with [what the tasks run in](README.md#quickstart).
 After you add or change a Web task, run `uv run tide setup --env linux` again: it rebuilds the web tasks' image,
 which holds the tasks.
 
-## Create your task
+### Create the package
 
-### 1. Create a task directory
+#### 1. Create a task directory
 
 ```bash
 cp -r realtime_tasks/web/<similar-task> realtime_tasks/web/<task-id>   # or realtime_tasks/game/
@@ -153,7 +188,7 @@ realtime_tasks/<web|game>/<task-id>/
     └── test.sh          # Harbor verifier entry point (keep as copied)
 ```
 
-### 2. task.toml
+#### 2. task.toml
 
 Keep the copied `[agent]`, `[verifier]` and `[environment]` sections. In `[metadata]`, set
 `task_id` to the directory name and write a one-paragraph `description` for reviewers.
@@ -174,25 +209,25 @@ prints its schema):
 
 The adapter and the harness report any missing or invalid field when the suite loads.
 
-### 3. instruction.md
+#### 3. instruction.md
 
 The model's only prompt: the goal, the deadline and any irreversible step. Write it yourself and
 include all the information the model needs and nothing more.
 
-### 4. Environment
+#### 4. Environment
 
 Build `environment/` however suits your task. Keep task-specific code inside the task directory
 rather than in shared sources, and draw every content-affecting random value from the task seed.
 
-### 5. tests/evaluation.py
+#### 5. tests/evaluation.py
 
 The success criterion, evaluated on the task state frozen when the episode ends.
 
-### 6. List the task
+#### 6. List the task
 
 Add it to `realtime_tasks/sets/public.yaml`, updating the counts, and to [docs/public_tasks.md](docs/public_tasks.md).
 
-## Test your task
+### Test the package
 
 1. **Preview** it in a browser and play it yourself: check reset, live updates, deadlines,
    terminal conditions, and that doing nothing fails.
@@ -217,23 +252,6 @@ Add it to `realtime_tasks/sets/public.yaml`, updating the counts, and to [docs/p
    uv run tide run --bench realtime-bench --task <task-id> --agent ../tide/examples/claude_code.yaml --model MODEL
    uv run tide view jobs --port 18081
    ```
-
-## Submit your task
-
-Copy the task's folder and your changes to `public.yaml` and `docs/public_tasks.md` into a branch of
-your fork, push it and open a pull request. In the description:
-
-1. Fill out the checklist in the [pull request template](.github/pull_request_template.md).
-2. Summarize earlier feedback from the proposal, and link it.
-3. Explain the model run: why it failed or succeeded, and why the failure reflects the task's
-   difficulty rather than a specification problem.
-
-## What to expect after submitting
-
-1. CI checks run on every push: the task must be listed in `public.yaml` with the required
-   metadata, and paths must be unique without regard to case.
-2. A maintainer reviews the task, plays it, and approves or requests changes.
-3. A maintainer merges it and handles the suite version and hash locks for the next release.
 
 ## Other contributions
 

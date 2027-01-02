@@ -289,7 +289,7 @@ def decide(repo, discussion, name, note):
         text = (
             f"## ✅ Proposal approved\n\nHi @{author}, you are welcome to build this task.\n\n"
             f"1. Follow the [contributing guide]({GUIDE}#create-your-task).\n"
-            "2. Open a pull request and link this discussion in it.\n\n"
+            "2. Validate it and hand it in with `tide submit`, which links this discussion in the pull request.\n\n"
             "The task itself is reviewed there; an approved idea is not yet an accepted task."
         )
     else:
