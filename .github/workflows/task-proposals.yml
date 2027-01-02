@@ -1,0 +1,38 @@
+name: Task proposals
+
+# Reviews a proposal when it is opened or edited, and runs the maintainers' commands: a comment that
+# starts with /review, /approve or /decline. See .github/proposals/proposals.py.
+
+on:
+  discussion:
+    types: [created, edited, category_changed]
+  discussion_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: proposal-${{ github.event.discussion.number }}-${{ github.event.comment.id || 'text' }}
+  cancel-in-progress: true
+
+jobs:
+  proposal:
+    if: >-
+      github.event.discussion.category.name == 'Task Proposals' &&
+      (github.event_name == 'discussion' ||
+       startsWith(github.event.comment.body, '/review') ||
+       startsWith(github.event.comment.body, '/approve') ||
+       startsWith(github.event.comment.body, '/decline'))
+    runs-on: ubuntu-latest
+    environment: task-proposals  # holds the key, for main only
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 .github/proposals/proposals.py event
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
