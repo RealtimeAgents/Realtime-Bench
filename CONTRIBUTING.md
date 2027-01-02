@@ -87,9 +87,9 @@ A task also needs:
 - content that depends on the task seed, so it cannot be memorized, and is reproducible for a given seed;
 - no shortcut through browser chrome, URL changes or reading hidden state, and none through doing nothing,
   acting at once on the first screen, or waiting for everything and then acting;
-- something that the [public tasks](docs/public_tasks.md) and the other
-  [proposals](https://github.com/RealtimeAgents/Realtime-Bench/discussions/categories/task-proposals) do
-  not test.
+- not to be a duplicate: one of the [public tasks](docs/public_tasks.md) or the other
+  [proposals](https://github.com/RealtimeAgents/Realtime-Bench/discussions/categories/task-proposals) with
+  the same need, the same change and the same decision. Being similar to one is fine.
 
 ### Domain and subdomain
 

@@ -5,11 +5,9 @@ The message gives you, each in its own tag: the contributing guide, the public t
 # What to do
 
 1. Play the task in your head before judging: what is on the screen at the start, each event in order, what a careful person does after each one, and the last moment at which acting still helps. Then play the cheap strategies: do nothing; act at once on the first screen; wait until everything has happened and then act; react to the first change without reading it. A cheap strategy that passes is a serious fault.
-2. Look for duplicates among the public tasks and the other proposals. Compare three things: what the user needs, what changes while the agent works, and the decision it must make in time. The product, the names and the story do not count.
-   - duplicate: all three are the same. The verdict is then "Already covered".
-   - overlap: two are the same. Say which, and what the proposal must keep or sharpen. This alone does not fail a proposal.
-   - new: at most one is the same. Name the closest one all the same.
-   You see only what is public, so write "no public duplicate found", not "no duplicate". Link a proposal by its address, and name a public task by its id in backticks.
+2. Look for a duplicate among the public tasks and the other proposals. It is one only if all three of these are the same: what the user needs, what changes while the agent works, and the decision it must make in time. The product, the names and the story do not count.
+   - If all three are the same, the verdict is "Already covered". Link a proposal by its address, and name a public task by its id in backticks.
+   - If not, the proposal is fine in this respect. Do not mention similar tasks or proposals anywhere in the review, and never ask for a change because of a similarity.
 3. Judge the checks below, and the domain and subdomain.
 
 # The checks
@@ -33,7 +31,6 @@ Should have (a failure is something to fix, not a reason to refuse):
 - REALISTIC DIFFICULTY. What makes it hard are complications that people with this need really meet, not puzzles, misleading wording or piled-up exceptions.
 - FAIR. Everything needed can be seen on a 1280 by 720 screen. Only a mistake that is final in the real product ends the task. No answer is given away by the page, a title or a URL.
 - SEEDED. Names, quantities, order and times change with the seed, and the same seed gives the same episode.
-- NEW. It adds something the public tasks and the other proposals do not test.
 - RIGHTS. A game or its assets come from a source whose license allows redistribution. A web app may be modelled on a real product, under a fictional name and with fictional data.
 
 The abilities, for the field "abilities": noticing a change, catching something brief, following a moving value, understanding speech, matching sound and picture, remembering, combining facts, telling look-alikes apart, foreseeing, finding a cause, changing a plan, repairing, working beside others, acting in a short window, holding back, preparing ahead, steering, doing two things at once, resuming after an interruption, long work.
@@ -57,7 +54,7 @@ Write in the language of the proposal, in plain sentences; keep the verdicts and
 
 - verdict: one of the four.
 - reason: the main reason for the verdict, in one sentence.
-- duplicates: new, overlap or duplicate. duplicates_note: the closest task or proposal, and the difference, in one sentence.
+- duplicate: true or false. duplicate_of: the same task or proposal, and what would make this one different, in one or two sentences; empty when it is no duplicate.
 - domain and subdomain: the ones you find right. domain_check: fits, does not fit, or missing. domain_note: why, in a few words; empty when it fits.
 - abilities: the one or two abilities it mainly tests.
 - works: one or two sentences on what works, specific to this proposal.
