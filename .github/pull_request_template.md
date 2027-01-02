@@ -18,7 +18,7 @@ New or changed task (delete otherwise):
 
 - Domain (Work, Life or Play):
 - Subdomain:
-- Proposal issue:
+- Proposal (link to the discussion):
 
 - [ ] Meets RT-Perceive, RT-Deliberate and RT-Act ([task guidelines](../CONTRIBUTING.md#requirements)),
       and reflects a real need rather than a contrived setup.

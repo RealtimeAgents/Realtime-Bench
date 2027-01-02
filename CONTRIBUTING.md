@@ -76,9 +76,9 @@ revision, local changes and license in the task package.
 
 ## Propose your task
 
-Before investing time in building a task, [open an issue](#contact) describing the scenario,
-what changes during the episode, what makes it hard, and how success is judged. Name its
-[domain and subdomain](#domain-and-subdomain) as well.
+Before investing time in building a task, [propose it in Discussions](https://github.com/RealtimeAgents/Realtime-Bench/discussions/new?category=task-proposals).
+The form asks for its [domain and subdomain](#domain-and-subdomain), the scenario, what changes during
+the episode, what makes it hard, and how success is judged.
 
 Still a rough idea? [Join our community](https://realtimeagents.org/join/?from=rtb-contributing) and talk it through with us first.
 
@@ -185,7 +185,7 @@ Copy the task's folder and your changes to `public.yaml` and `docs/public_tasks.
 your fork, push it and open a pull request. In the description:
 
 1. Fill out the checklist in the [pull request template](.github/pull_request_template.md).
-2. Summarize earlier feedback from the proposal issue.
+2. Summarize earlier feedback from the proposal, and link it.
 3. Explain the model run: why it failed or succeeded, and why the failure reflects the task's
    difficulty rather than a specification problem.
 
