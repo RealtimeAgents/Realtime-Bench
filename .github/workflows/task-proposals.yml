@@ -26,13 +26,13 @@ jobs:
        startsWith(github.event.comment.body, '/approve') ||
        startsWith(github.event.comment.body, '/decline'))
     runs-on: ubuntu-latest
+    environment: task-proposals  # holds the key, for main only
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m pip install --quiet anthropic==2.25.0
       - run: python3 .github/proposals/proposals.py event
         env:
           GH_TOKEN: ${{ github.token }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

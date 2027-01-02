@@ -13,12 +13,16 @@ import os
 import re
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 CATEGORY = "Task Proposals"
-MODEL = "claude-opus-5-6"
+API = "https://openrouter.ai/api/v1/chat/completions"
+MODEL = "anthropic/claude-opus-5.6"
 MAX_REVIEWS = 8  # automatic ones for one proposal; a maintainer's /review is always run
 MARK = "realtime-bench-proposal-review"
 BOT = "github-actions"
@@ -165,26 +169,40 @@ def request(title, body, others):
 
 
 def ask(text):
-    import anthropic
-
-    client = anthropic.Anthropic()
-    for _ in range(2):
-        with client.beta.messages.stream(
-            model=MODEL,
-            max_tokens=32000,
-            system=(HERE / "prompt.md").read_text(),
-            thinking={"type": "adaptive"},
-            output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}},
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            messages=[{"role": "user", "content": text}],
-        ) as stream:
-            answer = stream.get_final_message()
-        if answer.stop_reason == "end_turn":
-            return json.loads("".join(b.text for b in answer.content if b.type == "text")), answer.model
-        if answer.stop_reason != "schema_enforcement_failed":
+    """The model's review, through OpenRouter and from the model's own maker only."""
+    body = {
+        "model": MODEL,
+        "provider": {"only": ["anthropic"], "allow_fallbacks": False, "require_parameters": True},
+        "max_tokens": 32000,
+        "reasoning": {"effort": "high"},
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {"name": "review", "strict": True, "schema": SCHEMA},
+        },
+        "messages": [
+            {"role": "system", "content": (HERE / "prompt.md").read_text()},
+            {"role": "user", "content": text},
+        ],
+    }
+    headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}", "Content-Type": "application/json"}
+    call = urllib.request.Request(API, json.dumps(body).encode(), headers)
+    for wait in (10, 30, None):
+        try:
+            with urllib.request.urlopen(call, timeout=240) as response:
+                answer = json.load(response)
+            error = answer.get("error")
+        except urllib.error.HTTPError as e:
+            error = {"code": e.code, "message": e.read().decode(errors="replace")[:500]}
+        if not error:
             break
-    raise RuntimeError(f"the model stopped with {answer.stop_reason}")
+        if wait is None or error.get("code") not in (408, 429, 500, 502, 503, 529):
+            raise RuntimeError(f"OpenRouter: {error.get('code')} {error.get('message')}")
+        time.sleep(wait)
+    choice = answer["choices"][0]
+    if choice["finish_reason"] != "stop":
+        raise RuntimeError(f"the model stopped with {choice['finish_reason']}")
+    print(f"reviewed by {answer['model']} from {answer.get('provider')}, cost {answer.get('usage', {}).get('cost')} USD")
+    return json.loads(choice["message"]["content"])
 
 
 def clean(text):
@@ -192,7 +210,7 @@ def clean(text):
     return re.sub(r"@(?=\w)", "@\u200b", text).replace("<", "&lt;").strip()
 
 
-def render(review, model):
+def render(review):
     r = {k: [clean(x) for x in v] if isinstance(v, list) else clean(v) for k, v in review.items()}
     domain = f"{r['domain']} / {r['subdomain']}"
     if r["domain_check"] == "fits":
@@ -218,7 +236,7 @@ def render(review, model):
             lines += ["", f"**{title}**", ""] + [f"- {x}" for x in r[key]]
     lines += ["", f"**Abilities it mainly tests:** {', '.join(r['abilities'])}", "", "</details>", ""]
     lines += [
-        f"> 🤖 An automatic review by `{model}`, as advice. The maintainers decide. Edit your proposal to get "
+        f"> 🤖 An automatic review by `{MODEL}`, as advice. The maintainers decide. Edit your proposal to get "
         f"a new review in this comment. [Guidelines]({GUIDE}#requirements)"
     ]
     return "\n".join(lines)
@@ -234,8 +252,8 @@ def earlier_review(discussion):
 
 
 def review(repo, discussion, asked):
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("::warning::ANTHROPIC_API_KEY is not set: no review")
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        print("::warning::OPENROUTER_API_KEY is not set: no review")
         return
     title, body = discussion["title"], discussion["body"] or ""
     version = hashlib.sha256(f"{title}\n{body}".encode()).hexdigest()[:12]
@@ -244,8 +262,8 @@ def review(repo, discussion, asked):
         print(f"nothing to do: version {version}, {count} reviews so far")
         return
     owner, name = repo.split("/")
-    answer, model = ask(request(title, body, other_proposals(owner, name, discussion["number"])))
-    text = f"<!-- {MARK} {version} {count + 1} -->\n{render(answer, model)}"
+    answer = ask(request(title, body, other_proposals(owner, name, discussion["number"])))
+    text = f"<!-- {MARK} {version} {count + 1} -->\n{render(answer)}"
     if comment:
         update(comment, text)
     else:
@@ -312,7 +330,7 @@ def main():
         title, _, body = Path(sys.argv[2]).read_text().partition("\n")
         print(request(title.lstrip("# "), body, []))
     elif sys.argv[1:2] == ["show"] and len(sys.argv) == 4:
-        print(render(json.loads(Path(sys.argv[3]).read_text()), MODEL))
+        print(render(json.loads(Path(sys.argv[3]).read_text())))
     else:
         sys.exit(__doc__)
 
