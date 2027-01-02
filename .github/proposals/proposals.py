@@ -237,7 +237,7 @@ def render(review):
     lines += ["", f"**Abilities it mainly tests:** {', '.join(r['abilities'])}", "", "</details>", ""]
     lines += [
         f"> 🤖 An automatic review by `{MODEL}`, as advice. The maintainers decide. Edit your proposal to get "
-        f"a new review in this comment. [Guidelines]({GUIDE}#requirements)"
+        f"a new review in this comment. [Guidelines]({GUIDE}#task-guidelines)"
     ]
     return "\n".join(lines)
 
@@ -263,7 +263,9 @@ def review(repo, discussion, asked):
         return
     owner, name = repo.split("/")
     answer = ask(request(title, body, other_proposals(owner, name, discussion["number"])))
-    text = f"<!-- {MARK} {version} {count + 1} -->\n{render(answer)}"
+    author = (discussion.get("user") or {}).get("login")
+    hello = f"@{author}, thank you for the proposal.\n\n" if author else ""  # so that the author is notified
+    text = f"<!-- {MARK} {version} {count + 1} -->\n{hello}{render(answer)}"
     if comment:
         update(comment, text)
     else:

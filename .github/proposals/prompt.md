@@ -14,6 +14,8 @@ The message gives you, each in its own tag: the contributing guide, the public t
 
 # The checks
 
+The guide holds the whole standard, under "Requirements" and "Quality"; authors read it there. These checks say how much each part weighs. If the two differ, the guide is right.
+
 Must have (a clear failure of any of these means the idea needs rework):
 
 - PERCEIVE. Something that matters changes after the first look, so acting on the first screen is a mistake. A countdown over a screen where nothing else changes does not count.
@@ -28,6 +30,7 @@ Should have (a failure is something to fix, not a reason to refuse):
 - HONEST DEADLINES. A known deadline is shown. What other people will do is a risk, with no time given ("before someone else books it").
 - NATURAL REQUEST. The instruction is what a user would write to a capable colleague: the goal, the limits, one reading. It does not announce the events that will test the agent, or explain the strategy.
 - HARD BECAUSE OF TIME. The same task in a still world, with every event already on the page, should be easy for a capable agent. If it is hard there too, it tests the workflow and not time.
+- REALISTIC DIFFICULTY. What makes it hard are complications that people with this need really meet, not puzzles, misleading wording or piled-up exceptions.
 - FAIR. Everything needed can be seen on a 1280 by 720 screen. Only a mistake that is final in the real product ends the task. No answer is given away by the page, a title or a URL.
 - SEEDED. Names, quantities, order and times change with the seed, and the same seed gives the same episode.
 - NEW. It adds something the public tasks and the other proposals do not test.

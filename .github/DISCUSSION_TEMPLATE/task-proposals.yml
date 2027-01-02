@@ -2,7 +2,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        A short, concrete idea is enough. See the [task guidelines](https://github.com/RealtimeAgents/Realtime-Bench/blob/main/CONTRIBUTING.md#requirements) and the [public tasks](https://github.com/RealtimeAgents/Realtime-Bench/blob/main/docs/public_tasks.md) first.
+        A short, concrete idea is enough. See the [task guidelines](https://github.com/RealtimeAgents/Realtime-Bench/blob/main/CONTRIBUTING.md#task-guidelines) and the [public tasks](https://github.com/RealtimeAgents/Realtime-Bench/blob/main/docs/public_tasks.md) first.
         Want to talk it over before writing it down? [Join our community](https://realtimeagents.org/join/?from=rtb-proposal).
   - type: dropdown
     id: domain
